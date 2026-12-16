@@ -160,20 +160,6 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 .pcard .kind { display: inline-block; margin-top: 8px; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: var(--orange); }
 .pcard p { margin-top: 8px; font-size: 14px; line-height: 1.5; color: rgba(255, 243, 230, .78); max-width: 340px; }
 
-/* ---------- any update ---------- */
-.update { background: var(--cream); color: var(--maroon); padding: clamp(70px, 9vw, 150px) var(--pad); display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 5vw, 90px); align-items: center; position: relative; z-index: 3; }
-.quote { font-family: var(--serif); font-style: italic; font-size: clamp(54px, 8vw, 140px); color: var(--orange); line-height: .9; }
-.update h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(28px, 3.6vw, 56px); line-height: 1.02; margin-top: 22px; max-width: 560px; }
-.update-copy > p:last-child { margin-top: 16px; font-size: 14px; line-height: 1.65; max-width: 460px; }
-.status-card { background: #fffaf3; border-radius: 16px; padding: clamp(18px, 2vw, 30px); max-width: 540px; width: 100%; justify-self: end; box-shadow: 0 20px 50px rgba(74, 20, 38, .15); border: 2px solid var(--maroon); }
-.status-head { display: flex; justify-content: space-between; align-items: center; font-family: var(--serif); font-size: 26px; margin-bottom: 14px; }
-.status-head strong { font-weight: 400; }
-.chip { font-family: var(--sans); font-size: 11px; background: #dff3e6; color: #2c8a52; padding: 5px 12px; border-radius: 999px; font-weight: 600; }
-.row { display: flex; justify-content: space-between; gap: 16px; padding: 13px 10px; border-top: 1px solid #f1dccb; font-size: 12px; }
-.row dt { color: #8a6f6a; }
-.row dd { font-weight: 600; text-align: right; }
-.row.hl { background: var(--butter); border-radius: 6px; border-top-color: transparent; }
-
 /* ---------- after hours ---------- */
 .aside { background: var(--pink); color: var(--maroon); padding: clamp(50px, 6vw, 100px) 0; position: relative; z-index: 3; overflow: hidden; }
 .aside-title { font-family: var(--sans); font-weight: 700; text-transform: uppercase; font-size: clamp(14px, 1.8vw, 24px); letter-spacing: .02em; padding: 0 var(--pad) clamp(16px, 2vw, 30px); }
@@ -205,11 +191,10 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
   .about-panel { padding-top: 40px; }
   .about-copy { margin: 0; }
   .about-copy .script { margin-left: 0; }
-  .update, .work-head { grid-template-columns: 1fr; }
+  .work-head { grid-template-columns: 1fr; }
   .panel { grid-template-columns: 1fr; min-height: 0; }
   .num-big { display: none; }
   .flow-prog { display: none; }
-  .status-card { justify-self: stretch; }
 }
 @media (prefers-reduced-motion: reduce) {
   .marquee-track, .d-burst, .hero-title .row { animation: none !important; }

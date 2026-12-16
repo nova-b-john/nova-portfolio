@@ -33,15 +33,6 @@ const projects = [
   { title: 'Jeeva Milk', kind: 'Dairy management', text: 'The daily milk round, turned into a workflow people can follow.', art: <JeevaArt /> },
 ]
 
-const status = [
-  ['Finished', 'Checkout flow and product page'],
-  ['Next step', 'Handoff to development'],
-  ['Who has it', 'Design team'],
-  ['Blocked by', 'Nothing right now'],
-  ['Waiting on you', 'Approve the final copy'],
-  ['Payment', 'Second milestone invoiced'],
-]
-
 const steps = [
   ['Find the problem', 'Who is stuck, what it costs them, and whether an app is the answer.', '#d8a4e4'],
   ['Clarify the requirements', 'I turn stakeholder conversations into a scope everyone can agree on.', '#f5522a'],
@@ -213,29 +204,6 @@ export default function App() {
             </article>
           ))}
         </Marquee>
-      </section>
-
-      {/* --------------------------------------------------- any update */}
-      <section className="update" data-nav="light">
-        <div className="update-copy">
-          <p className="quote">&ldquo;Any update?&rdquo;</p>
-          <h2>Clients keep asking because they can&rsquo;t see the answer.</h2>
-          <p>While working on Woodenclouds Connect, I noticed that most follow-up messages come from missing visibility, so this concept puts every answer on one card.</p>
-        </div>
-        <div className="status-card">
-          <div className="status-head">
-            <strong>Website redesign</strong>
-            <span className="chip">On track</span>
-          </div>
-          <dl>
-            {status.map(([k, v]) => (
-              <div className={`row${k === 'Waiting on you' ? ' hl' : ''}`} key={k}>
-                <dt>{k}</dt>
-                <dd>{v}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
       </section>
 
       {/* ---------------------------------------------------- after hours */}
