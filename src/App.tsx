@@ -118,7 +118,7 @@ function AsideVisual({ kind }: { kind: (typeof asideCards)[number]['visual'] }) 
   return (
     <svg className="aside-visual" viewBox="0 0 200 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <rect width="200" height="220" fill="#fff3e6" />
-      <text x="24" y="108" fill="#5c0008" fontSize="48" fontFamily="Georgia, serif" fontStyle="italic">Aa</text>
+      <text x="24" y="108" fill="#5c0008" fontSize="48" fontFamily="Georgia, serif">Aa</text>
       <text x="100" y="160" fill="#5c0008" fontSize="22" fontFamily="Arial, sans-serif" fontWeight="700">TYPE</text>
     </svg>
   )
@@ -353,7 +353,7 @@ export default function App() {
               >
                 <p className="work-lines">
                   <span>{cell.project.lines[0]}</span>
-                  <em>{cell.project.lines[1]}</em>
+                  <span>{cell.project.lines[1]}</span>
                   <span>{cell.project.lines[2]}</span>
                 </p>
                 <span className="work-arrow" aria-hidden="true">→</span>

@@ -161,7 +161,6 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
   font-size: clamp(22px, 2.4vw, 42px); line-height: 1.08; letter-spacing: -.01em;
   display: flex; flex-direction: column; gap: .04em; max-width: 14ch;
 }
-.work-lines em { font-style: italic; font-weight: 400; }
 .work-arrow {
   font-family: var(--sans); font-size: clamp(18px, 1.6vw, 26px); line-height: 1;
   align-self: flex-start; margin-top: auto;
@@ -305,7 +304,7 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
   padding: clamp(24px, 4vw, 48px);
 }
 .pd-pull {
-  font-family: var(--serif); font-style: italic;
+  font-family: var(--serif);
   font-size: clamp(28px, 4.2vw, 56px); line-height: 1.08;
   color: #2a1016; max-width: 18ch; text-align: center; margin: 0;
 }
@@ -342,7 +341,7 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 .connect { position: relative; background: #9e2a2b; min-height: 90svh; display: grid; place-items: center; overflow: hidden; z-index: 3; }
 .connect-inner { position: relative; z-index: 1; text-align: center; padding: 60px var(--pad); display: grid; justify-items: center; gap: 26px; }
 .connect-inner h2 { font-family: var(--serif); font-weight: 400; text-transform: uppercase; color: var(--cream); font-size: clamp(80px, 17vw, 310px); line-height: .84; background: #9e2a2b; padding: .06em .18em .02em; }
-.connect-inner h2 span { display: block; font-style: italic; color: var(--butter); text-transform: lowercase; }
+.connect-inner h2 span { display: block; color: var(--butter); text-transform: lowercase; }
 .connect-inner p { font-family: var(--serif); font-size: clamp(22px, 2.4vw, 36px); line-height: 1.12; color: var(--cream); background: #9e2a2b; max-width: 620px; padding: 6px 12px; }
 
 /* ---------- footer ---------- */
