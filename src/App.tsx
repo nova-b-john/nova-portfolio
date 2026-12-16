@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react'
-import { KokoArt, LazzaArt, D2DArt, VQArt, HostelArt, JeevaArt } from './art/CardArt'
+import { KokoArt, LazzaArt, D2DArt, VQArt } from './art/CardArt'
 import lilies from './assets/lilies.jpg'
 import Flow from './components/Flow'
 import Cursor from './components/Cursor'
@@ -29,8 +29,6 @@ const projects = [
   { title: 'Lazza', lines: ['From the floor', 'to the office', 'in one system'] as const, tone: '#9fae10', art: <LazzaArt /> },
   { title: 'D2D', lines: ['Plan, track', 'and hand over', 'every delivery'] as const, tone: '#c4a484', art: <D2DArt /> },
   { title: 'VQ Buildware', lines: ['One product', 'for worker, owner', 'and retailer'] as const, tone: '#c4e04f', art: <VQArt /> },
-  { title: 'Hostel Mate', lines: ["Working women's", 'hostels, run', 'day to day'] as const, tone: '#a9c7fb', art: <HostelArt /> },
-  { title: 'Jeeva Milk', lines: ['The daily round', 'turned into', 'a clear workflow'] as const, tone: '#fbc3a6', art: <JeevaArt /> },
 ]
 
 /** Checkerboard cells: text | art on even rows, art | text on odd rows. */
