@@ -386,7 +386,31 @@ export default function App() {
           <div className="about-copy">
             <p className="script">problem first, pixels second</p>
             <h2>
-              I work on SaaS, business software and AI products that people can actually use. I connect what a business needs with what people can use. I studied animation and graphic design, then spent the last two-plus years designing digital products. Along the way I picked up the parts around design too: requirements, planning, client conversations and keeping projects moving. I don&rsquo;t pretend to know everything. I learn by trying the tool, building the thing and seeing what breaks.
+              I work on SaaS, business software and AI products that people can actually use. I connect what a business needs with what people can use. I studied animation and graphic design, then spent the last two-plus years designing digital products. Along the way I picked up the parts around design too:{' '}
+              <span className="scribble">
+                <span className="scribble-ink" aria-hidden="true">
+                  <svg className="scribble-frame f1" viewBox="0 0 420 56" preserveAspectRatio="none">
+                    <path fill="#f4b4a0" d="M8 18c42-10 96-12 148-8 52 4 108 6 160 2 28-2 52 4 68 10l6 8c-18 12-48 16-86 18-58 4-122 2-178-2-48-4-92-2-118 4l-8-10c8-10 22-16 40-22z" />
+                    <path fill="none" stroke="#e89a84" strokeWidth="3.2" strokeLinecap="round" d="M14 28c70-8 150-6 220 2 48 6 96 4 140-2" />
+                    <path fill="none" stroke="#e89a84" strokeWidth="2.4" strokeLinecap="round" d="M22 38c60-4 140 2 210 0 50-2 100-6 140 2" />
+                    <path fill="none" stroke="#f0a890" strokeWidth="2" strokeLinecap="round" d="M30 46c80 2 160-4 240-2 40 1 80 4 110 0" />
+                  </svg>
+                  <svg className="scribble-frame f2" viewBox="0 0 420 56" preserveAspectRatio="none">
+                    <path fill="#f4b4a0" d="M6 20c48-12 102-8 154-10 50-2 110 8 162 4 30-2 56 2 70 12l4 6c-16 14-50 18-90 16-62-2-128 4-184 2-46-2-88-6-116 2l-6-12c10-8 24-14 42-20z" />
+                    <path fill="none" stroke="#e89a84" strokeWidth="3.2" strokeLinecap="round" d="M12 30c76-6 148 2 224-2 46-2 98 6 138 4" />
+                    <path fill="none" stroke="#e89a84" strokeWidth="2.4" strokeLinecap="round" d="M18 40c66 2 136-4 204 2 52 4 98-2 144-4" />
+                    <path fill="none" stroke="#f0a890" strokeWidth="2" strokeLinecap="round" d="M28 48c74-4 158 2 236 0 42-1 84 2 116 4" />
+                  </svg>
+                  <svg className="scribble-frame f3" viewBox="0 0 420 56" preserveAspectRatio="none">
+                    <path fill="#f4b4a0" d="M10 16c40-8 98-14 152-6 54 8 106 2 158 6 26 2 54 0 66 12v8c-20 10-46 14-82 16-60 4-126-2-184-4-44-2-90 4-112 8l-4-14c12-12 28-18 46-26z" />
+                    <path fill="none" stroke="#e89a84" strokeWidth="3.2" strokeLinecap="round" d="M16 26c68-10 156-2 228 4 44 4 92 0 132-6" />
+                    <path fill="none" stroke="#e89a84" strokeWidth="2.4" strokeLinecap="round" d="M24 36c58 0 148 6 216-2 46-6 102 2 136 4" />
+                    <path fill="none" stroke="#f0a890" strokeWidth="2" strokeLinecap="round" d="M34 44c86 4 164-6 244-2 38 2 78 6 106-2" />
+                  </svg>
+                </span>
+                <span className="scribble-txt">requirements, planning, client conversations and keeping projects moving</span>
+              </span>
+              . I don&rsquo;t pretend to know everything. I learn by trying the tool, building the thing and seeing what breaks.
             </h2>
             <h3>Where I&rsquo;m most useful</h3>
             <ul className="chips">
