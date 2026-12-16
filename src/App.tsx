@@ -64,41 +64,11 @@ const steps = [
 ]
 
 const asideCards = [
-  {
-    title: 'The messy tabs, always open',
-    blurb: 'Research rabbit holes, half-built frames, and twenty references fighting for attention.',
-    tone: '#f5522a',
-    rotate: -7,
-    visual: 'tabs',
-  },
-  {
-    title: 'Winning 3D forest in Figma Jam',
-    blurb: 'A playful scene that somehow turned into my favourite jam win.',
-    tone: '#f4a5c2',
-    rotate: 3,
-    visual: 'forest',
-  },
-  {
-    title: 'Anime and movies after hours',
-    blurb: 'Story, framing, and colour — then stealing those beats for product screens.',
-    tone: '#e23d3d',
-    rotate: 8,
-    visual: 'reel',
-  },
-  {
-    title: 'Vibe coding my prototypes',
-    blurb: 'Shipping rough interactive builds so ideas can be felt, not just imagined.',
-    tone: '#fdf9b5',
-    rotate: -4,
-    visual: 'code',
-  },
-  {
-    title: 'Late-night type experiments',
-    blurb: 'Posters, wordmarks, and one more “final” kerning pass at midnight.',
-    tone: '#f79a3d',
-    rotate: 5,
-    visual: 'type',
-  },
+  { title: 'The messy tabs, always open', tone: '#e8b84a', rotate: 4, visual: 'tabs', ribbon: 'bottom-left' },
+  { title: 'Winning 3D forest in Figma Jam', tone: '#e85a7a', rotate: -5, visual: 'forest', ribbon: 'bottom-right' },
+  { title: 'Anime and movies after hours', tone: '#8f9a4e', rotate: 6, visual: 'reel', ribbon: 'bottom-center' },
+  { title: 'Vibe coding my prototypes', tone: '#f07a3a', rotate: -4, visual: 'code', ribbon: 'bottom-right' },
+  { title: 'Late-night type experiments', tone: '#f4a0c8', rotate: 5, visual: 'type', ribbon: 'bottom-left' },
 ] as const
 
 const useful = ['SaaS and enterprise products', 'Dashboards and internal tools', 'Product audits and redesigns', 'Startup MVPs and AI products']
@@ -106,53 +76,54 @@ const useful = ['SaaS and enterprise products', 'Dashboards and internal tools',
 function AsideVisual({ kind }: { kind: (typeof asideCards)[number]['visual'] }) {
   if (kind === 'tabs') {
     return (
-      <svg className="aside-visual" viewBox="0 0 160 120" aria-hidden="true">
-        <rect x="8" y="28" width="110" height="78" rx="8" fill="#fff3e6" />
-        <rect x="22" y="18" width="110" height="78" rx="8" fill="#fdf9b5" />
-        <rect x="36" y="8" width="110" height="78" rx="8" fill="#5c0008" />
-        <circle cx="52" cy="28" r="4" fill="#f5522a" />
-        <circle cx="66" cy="28" r="4" fill="#c4e04f" />
-        <circle cx="80" cy="28" r="4" fill="#a9c7fb" />
+      <svg className="aside-visual" viewBox="0 0 200 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="200" height="220" fill="#5c0008" />
+        <rect x="18" y="56" width="140" height="140" rx="10" fill="#fff3e6" />
+        <rect x="32" y="40" width="140" height="140" rx="10" fill="#fdf9b5" />
+        <rect x="46" y="24" width="140" height="140" rx="10" fill="#fbc3a6" />
+        <circle cx="62" cy="46" r="5" fill="#f5522a" />
+        <circle cx="78" cy="46" r="5" fill="#c4e04f" />
+        <circle cx="94" cy="46" r="5" fill="#a9c7fb" />
       </svg>
     )
   }
   if (kind === 'forest') {
     return (
-      <svg className="aside-visual" viewBox="0 0 160 120" aria-hidden="true">
-        <rect width="160" height="120" fill="#335c67" />
-        <circle cx="40" cy="78" r="28" fill="#1b4332" />
-        <circle cx="78" cy="70" r="34" fill="#2d6a4f" />
-        <circle cx="120" cy="82" r="26" fill="#40916c" />
-        <rect x="74" y="88" width="10" height="24" fill="#5c0008" />
+      <svg className="aside-visual" viewBox="0 0 200 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="200" height="220" fill="#335c67" />
+        <circle cx="48" cy="150" r="40" fill="#1b4332" />
+        <circle cx="100" cy="130" r="52" fill="#2d6a4f" />
+        <circle cx="156" cy="156" r="38" fill="#40916c" />
+        <rect x="94" y="168" width="14" height="40" fill="#5c0008" />
       </svg>
     )
   }
   if (kind === 'reel') {
     return (
-      <svg className="aside-visual" viewBox="0 0 160 120" aria-hidden="true">
-        <rect width="160" height="120" fill="#1a1410" />
-        <rect x="18" y="24" width="124" height="72" rx="6" fill="#fff3e6" />
-        <polygon points="68,44 98,60 68,76" fill="#e23d3d" />
-        <circle cx="30" cy="18" r="5" fill="#f5522a" />
-        <circle cx="130" cy="102" r="5" fill="#c4e04f" />
+      <svg className="aside-visual" viewBox="0 0 200 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="200" height="220" fill="#1a1410" />
+        <rect x="22" y="48" width="156" height="110" rx="8" fill="#fff3e6" />
+        <polygon points="84,78 126,103 84,128" fill="#e23d3d" />
+        <circle cx="36" cy="34" r="6" fill="#f5522a" />
+        <circle cx="164" cy="182" r="6" fill="#c4e04f" />
       </svg>
     )
   }
   if (kind === 'code') {
     return (
-      <svg className="aside-visual" viewBox="0 0 160 120" aria-hidden="true">
-        <rect width="160" height="120" fill="#0f0f0f" />
-        <text x="18" y="40" fill="#c4e04f" fontSize="14" fontFamily="monospace">{'<nova />'}</text>
-        <text x="18" y="64" fill="#a9c7fb" fontSize="14" fontFamily="monospace">const vibe = true</text>
-        <text x="18" y="88" fill="#f5522a" fontSize="14" fontFamily="monospace">ship()</text>
+      <svg className="aside-visual" viewBox="0 0 200 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="200" height="220" fill="#0f0f0f" />
+        <text x="22" y="78" fill="#c4e04f" fontSize="16" fontFamily="ui-monospace, monospace">{'<nova />'}</text>
+        <text x="22" y="112" fill="#a9c7fb" fontSize="15" fontFamily="ui-monospace, monospace">const vibe = true</text>
+        <text x="22" y="146" fill="#f5522a" fontSize="16" fontFamily="ui-monospace, monospace">ship()</text>
       </svg>
     )
   }
   return (
-    <svg className="aside-visual" viewBox="0 0 160 120" aria-hidden="true">
-      <rect width="160" height="120" fill="#fff3e6" />
-      <text x="16" y="58" fill="#5c0008" fontSize="28" fontFamily="Georgia, serif" fontStyle="italic">Aa</text>
-      <text x="70" y="86" fill="#5c0008" fontSize="18" fontFamily="Arial, sans-serif" fontWeight="700">TYPE</text>
+    <svg className="aside-visual" viewBox="0 0 200 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <rect width="200" height="220" fill="#fff3e6" />
+      <text x="24" y="108" fill="#5c0008" fontSize="48" fontFamily="Georgia, serif" fontStyle="italic">Aa</text>
+      <text x="100" y="160" fill="#5c0008" fontSize="22" fontFamily="Arial, sans-serif" fontWeight="700">TYPE</text>
     </svg>
   )
 }
@@ -344,14 +315,15 @@ export default function App() {
             <article
               key={card.title}
               className="aside-card"
-              style={{ background: card.tone, ['--tilt' as string]: `${card.rotate}deg` }}
+              style={{ background: card.tone, ['--tilt' as string]: `${card.rotate}deg`, ['--tone' as string]: card.tone }}
             >
-              <h3>{card.title}</h3>
-              <div className="aside-media">
-                <AsideVisual kind={card.visual} />
+              <div className="aside-card-top">
+                <h3>{card.title}</h3>
               </div>
-              <p>{card.blurb}</p>
-              <span className="aside-cta">Peek in →</span>
+              <div className="aside-card-media">
+                <AsideVisual kind={card.visual} />
+                <span className={`aside-ribbon ${card.ribbon}`}>Learn more</span>
+              </div>
             </article>
           ))}
         </div>
