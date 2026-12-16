@@ -165,7 +165,7 @@ export default function App() {
                 <li key={u}>{u}</li>
               ))}
             </ul>
-            <a className="pill" href="#work">See what I&rsquo;ve built</a>
+            <a className="pill" href="#work">Know About Me</a>
           </div>
         </div>
       </section>
