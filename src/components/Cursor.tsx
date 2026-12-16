@@ -4,7 +4,7 @@ import gsap from 'gsap'
 /* Custom cursor (dot + trailing ring) and magnetic pull on key controls.
    Only active for fine pointers (mouse / trackpad) and when motion is allowed. */
 
-const MAGNETS = '.burger, .ticket, .menu a, .footer a, .prog-count'
+const MAGNETS = '.burger, .ticket, .menu a, .prog-count'
 
 export default function Cursor() {
   const dot = useRef<HTMLDivElement>(null)
