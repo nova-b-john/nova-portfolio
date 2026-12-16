@@ -60,7 +60,7 @@ export default function Flow({ steps }: { steps: Step[] }) {
 
       if (!reduce) {
         gsap.to('.flow-head .mega', {
-          yPercent: -22, scale: 1.06, transformOrigin: '0% 100%', ease: 'none',
+          yPercent: 8, scale: 1.04, transformOrigin: '0% 100%', ease: 'none',
           scrollTrigger: { trigger: '.flow-head', start: 'top 80%', end: 'bottom top', scrub: true },
         })
       }
