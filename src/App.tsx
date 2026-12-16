@@ -146,18 +146,6 @@ export default function App() {
             </span>
           </span>
         </h1>
-        <a className="badge" href="#work" aria-label="See the work">
-          <svg viewBox="0 0 200 200" aria-hidden="true">
-            <defs>
-              <path id="circ" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0" />
-            </defs>
-            <circle cx="100" cy="100" r="98" fill="#fff3e6" />
-            <text className="badge-text" textLength="440" lengthAdjust="spacing">
-              <textPath href="#circ" startOffset="0" textLength="440" lengthAdjust="spacing">SEE THE WORK · SEE THE WORK · </textPath>
-            </text>
-            <path d="M82 70 L134 100 L82 130 Z" fill="#5c0008" />
-          </svg>
-        </a>
       </section>
 
       {/* --------------------------------------------------------- about */}
