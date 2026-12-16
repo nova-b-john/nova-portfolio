@@ -61,11 +61,11 @@ const steps = [
 ]
 
 const asideCards = [
-  { title: 'Too many tabs open, always exploring something new.', tone: '#86a6d7', rotate: -6, scale: 0.94, visual: 'tabs' as const, image: null },
-  { title: 'Anime and movies, once the work is done.', tone: '#f5522a', rotate: 5, scale: 1.1, visual: 'reel' as const, image: null },
-  { title: "If you catch me quiet, I'm probably mid-song.", tone: '#7b7748', rotate: -5, scale: 0.98, visual: 'music' as const, image: midSong },
-  { title: "Exploring LinkedIn for ideas, people and what's new.", tone: '#f482b5', rotate: 3, scale: 1.04, visual: 'network' as const, image: null },
-  { title: 'Vibe coding prototypes to see what AI can really do.', tone: '#e9a93d', rotate: 7, scale: 1.14, visual: 'code' as const, image: null },
+  { title: 'Too many tabs open, always exploring something new.', tone: '#86a6d7', rotate: -3, scale: 0.96, visual: 'tabs' as const, image: null },
+  { title: 'Anime and movies, once the work is done.', tone: '#f5522a', rotate: 2.5, scale: 1.04, visual: 'reel' as const, image: null },
+  { title: "If you catch me quiet, I'm probably mid-song.", tone: '#7b7748', rotate: -2, scale: 1, visual: 'music' as const, image: midSong },
+  { title: "Exploring LinkedIn for ideas, people and what's new.", tone: '#f482b5', rotate: 2, scale: 1.02, visual: 'network' as const, image: null },
+  { title: 'Vibe coding prototypes to see what AI can really do.', tone: '#e9a93d', rotate: 3.5, scale: 1.06, visual: 'code' as const, image: null },
 ]
 
 const useful = ['SaaS and enterprise products', 'Dashboards and internal tools', 'Product audits and redesigns', 'Startup MVPs and AI products']
