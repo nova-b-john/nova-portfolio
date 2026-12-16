@@ -115,8 +115,8 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 .seal .seal-mark { font-family: 'Nothing You Could Do', cursive; font-size: 62px; font-weight: 400; }
 
 /* ---------- flow (sticky stacked panels) ---------- */
-.flow { background: #fff3e5; }
-.flow-head { padding: clamp(30px, 5vw, 80px) var(--pad) clamp(20px, 3vw, 40px); color: var(--wine); }
+.flow { background: #541623; }
+.flow-head { padding: clamp(30px, 5vw, 80px) var(--pad) clamp(20px, 3vw, 40px); color: var(--cream); }
 .flow-head .mega { color: var(--peri); }
 .panels { position: relative; }
 .panel {

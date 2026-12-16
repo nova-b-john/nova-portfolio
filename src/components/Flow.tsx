@@ -71,7 +71,7 @@ export default function Flow({ steps }: { steps: Step[] }) {
   }, [steps])
 
   return (
-    <section className="flow" id="process" data-nav="light" ref={root}>
+    <section className="flow" id="process" data-nav="dark" ref={root}>
       <div className="flow-head">
         <p className="eyebrow">How a project</p>
         <h2 className="mega">FLOWS</h2>
