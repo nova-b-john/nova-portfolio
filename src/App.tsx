@@ -333,7 +333,12 @@ export default function App() {
 
       {/* ---------------------------------------------------- after hours */}
       <section className="aside" data-nav="dark">
-        <p className="aside-title">Things I do&hellip; ah&hellip; after hours</p>
+        <div className="aside-intro">
+          <h2 className="aside-title">Things I do&hellip; ah&hellip; after hours</h2>
+          <p className="aside-lead">
+            A little obsessed with play. It&rsquo;s how the work people remember starts — late tabs, Figma jams, anime stills, and prototypes that only make sense after midnight.
+          </p>
+        </div>
         <div className="aside-deck">
           {asideCards.map((card) => (
             <article
