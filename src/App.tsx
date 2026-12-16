@@ -235,7 +235,10 @@ export default function App() {
       </section>
 
       <footer className="footer" data-nav="dark">
-        <div className="foot-big" aria-hidden="true">nova.</div>
+        <div className="foot-brand">
+          <div className="foot-big" aria-hidden="true">nova.</div>
+          <p className="foot-copy">All rights reserved © {new Date().getFullYear()}</p>
+        </div>
         <div className="footer-links">
           <a href="#">LinkedIn</a>
           <a href="#">Instagram</a>
