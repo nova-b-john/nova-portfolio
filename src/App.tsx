@@ -198,37 +198,8 @@ export default function App() {
         </h1>
       </section>
 
-      {/* --------------------------------------------------------- about */}
-      <section className="about" id="about" data-nav="light">
-        <div className="about-art">
-          <img src={lilies} alt="" />
-        </div>
-        <div className="about-panel">
-          <div className="about-copy">
-            <p className="script">problem first, pixels second</p>
-            <h2>I work on SaaS, business software and AI products that people can actually use.</h2>
-            <p>I connect what a business needs with what people can use. I studied animation and graphic design, then spent the last two-plus years designing digital products. Along the way I picked up the parts around design too: requirements, planning, client conversations and keeping projects moving.</p>
-            <p>I don&rsquo;t pretend to know everything. I learn by trying the tool, building the thing and seeing what breaks.</p>
-            <h3>Where I&rsquo;m most useful</h3>
-            <ul className="chips">
-              {useful.map((u) => (
-                <li key={u}>{u}</li>
-              ))}
-            </ul>
-            <a className="pill" href="#work">Know About Me</a>
-          </div>
-        </div>
-      </section>
-
-      {/* ------------------------------------------------------- process */}
-      <Flow steps={steps as [string, string, string][]} />
-
       {/* ----------------------------------------------------------- work */}
       <section className="work" id="work" data-nav="dark">
-        <div className="work-head">
-          <h2 className="mega small-mega">What I&rsquo;ve been building</h2>
-          <p>Mostly the software businesses run on: estates, factories, deliveries, building sites, hostels and dairies.</p>
-        </div>
         <div className="work-grid" style={{ '--work-cols': workCols } as CSSProperties}>
           {workCells(workCols).map((cell) =>
             cell.kind === 'text' ? (
@@ -254,6 +225,31 @@ export default function App() {
           )}
         </div>
       </section>
+
+      {/* --------------------------------------------------------- about */}
+      <section className="about" id="about" data-nav="light">
+        <div className="about-art">
+          <img src={lilies} alt="" />
+        </div>
+        <div className="about-panel">
+          <div className="about-copy">
+            <p className="script">problem first, pixels second</p>
+            <h2>I work on SaaS, business software and AI products that people can actually use.</h2>
+            <p>I connect what a business needs with what people can use. I studied animation and graphic design, then spent the last two-plus years designing digital products. Along the way I picked up the parts around design too: requirements, planning, client conversations and keeping projects moving.</p>
+            <p>I don&rsquo;t pretend to know everything. I learn by trying the tool, building the thing and seeing what breaks.</p>
+            <h3>Where I&rsquo;m most useful</h3>
+            <ul className="chips">
+              {useful.map((u) => (
+                <li key={u}>{u}</li>
+              ))}
+            </ul>
+            <a className="pill" href="#about">Know About Me</a>
+          </div>
+        </div>
+      </section>
+
+      {/* ------------------------------------------------------- process */}
+      <Flow steps={steps as [string, string, string][]} />
 
       {/* ---------------------------------------------------- after hours */}
       <section className="aside" data-nav="light">
