@@ -64,11 +64,41 @@ const steps = [
 ]
 
 const asideCards = [
-  { title: 'The messy tabs, always open', tone: '#e8b84a', rotate: 4, visual: 'tabs', ribbon: 'bottom-left' },
-  { title: 'Winning 3D forest in Figma Jam', tone: '#e85a7a', rotate: -5, visual: 'forest', ribbon: 'bottom-right' },
-  { title: 'Anime and movies after hours', tone: '#8f9a4e', rotate: 6, visual: 'reel', ribbon: 'bottom-center' },
-  { title: 'Vibe coding my prototypes', tone: '#f07a3a', rotate: -4, visual: 'code', ribbon: 'bottom-right' },
-  { title: 'Late-night type experiments', tone: '#f4a0c8', rotate: 5, visual: 'type', ribbon: 'bottom-left' },
+  {
+    title: 'The messy tabs, always open',
+    blurb: 'Research rabbit holes, half-built frames, and twenty references fighting for attention.',
+    tone: '#f5522a',
+    rotate: -6,
+    visual: 'tabs',
+  },
+  {
+    title: 'Winning 3D forest in Figma Jam',
+    blurb: 'A playful scene that somehow turned into my favourite jam win.',
+    tone: '#f4a5c2',
+    rotate: 4,
+    visual: 'forest',
+  },
+  {
+    title: 'Anime and movies after hours',
+    blurb: 'Story, framing, and colour — then stealing those beats for product screens.',
+    tone: '#e23d3d',
+    rotate: 7,
+    visual: 'reel',
+  },
+  {
+    title: 'Vibe coding my prototypes',
+    blurb: 'Shipping rough interactive builds so ideas can be felt, not just imagined.',
+    tone: '#fdf9b5',
+    rotate: -3,
+    visual: 'code',
+  },
+  {
+    title: 'Late-night type experiments',
+    blurb: 'Posters, wordmarks, and one more “final” kerning pass at midnight.',
+    tone: '#f79a3d',
+    rotate: 5,
+    visual: 'type',
+  },
 ] as const
 
 const useful = ['SaaS and enterprise products', 'Dashboards and internal tools', 'Product audits and redesigns', 'Startup MVPs and AI products']
@@ -315,15 +345,14 @@ export default function App() {
             <article
               key={card.title}
               className="aside-card"
-              style={{ background: card.tone, ['--tilt' as string]: `${card.rotate}deg`, ['--tone' as string]: card.tone }}
+              style={{ background: card.tone, ['--tilt' as string]: `${card.rotate}deg` }}
             >
-              <div className="aside-card-top">
-                <h3>{card.title}</h3>
-              </div>
-              <div className="aside-card-media">
+              <h3>{card.title}</h3>
+              <div className="aside-media">
                 <AsideVisual kind={card.visual} />
-                <span className={`aside-ribbon ${card.ribbon}`}>Learn more</span>
               </div>
+              <p>{card.blurb}</p>
+              <span className="aside-cta">Peek in →</span>
             </article>
           ))}
         </div>

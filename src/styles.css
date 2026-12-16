@@ -171,68 +171,58 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 
 /* ---------- after hours ---------- */
 .aside {
-  background: #541623; color: var(--cream); padding: clamp(56px, 7vw, 110px) var(--pad);
-  position: relative; z-index: 3; overflow: hidden;
+  background: #541623; color: var(--cream); padding: clamp(64px, 8vw, 120px) var(--pad);
+  position: relative; z-index: 3; overflow-x: clip; overflow-y: visible;
 }
 .aside-intro {
-  text-align: center; max-width: 920px; margin: 0 auto clamp(36px, 5vw, 64px);
+  text-align: center; max-width: 920px; margin: 0 auto clamp(40px, 5vw, 68px);
   display: grid; gap: clamp(16px, 2vw, 24px); justify-items: center;
 }
 .aside-title {
   font-family: var(--serif); font-weight: 400; text-transform: uppercase;
-  font-size: clamp(36px, 6.5vw, 92px); line-height: .95; letter-spacing: -.02em;
-  color: var(--cream); max-width: 18ch;
+  font-size: clamp(32px, 5.4vw, 72px); line-height: 1.02; letter-spacing: -.02em;
+  color: var(--cream); max-width: 16ch;
 }
 .aside-lead {
   font-family: var(--sans); font-size: clamp(14px, 1.35vw, 18px); line-height: 1.55;
   color: rgba(255, 243, 230, .88); max-width: 58ch;
 }
 .aside-deck {
-  display: flex; align-items: center; justify-content: center;
-  gap: clamp(6px, 1vw, 14px); min-height: clamp(420px, 58vw, 560px); padding: 28px 0 18px;
+  display: flex; align-items: flex-end; justify-content: center;
+  gap: clamp(12px, 1.6vw, 22px); min-height: clamp(380px, 50vw, 520px); padding: 24px 0 12px;
 }
 .aside-card {
-  --card-w: clamp(168px, 15.5vw, 220px);
-  width: var(--card-w); min-width: var(--card-w); flex: 0 0 auto;
-  display: grid; grid-template-rows: 38% 1fr;
-  height: calc(var(--card-w) * 1.55); border-radius: 12px; overflow: hidden;
-  color: #3a1018; box-shadow: 0 16px 36px rgba(0, 0, 0, .3);
+  width: min(220px, 17.5vw); min-width: 168px; flex: 0 0 auto;
+  display: flex; flex-direction: column; gap: 12px;
+  padding: 18px 16px 16px; border-radius: 22px;
+  color: #1a1410; box-shadow: 0 18px 40px rgba(0, 0, 0, .28);
   transform: rotate(var(--tilt, 0deg)) translateY(0);
   transition: transform .35s cubic-bezier(.2, .7, .2, 1), box-shadow .35s ease;
 }
-.aside-card:nth-child(1) { margin-top: 18px; }
-.aside-card:nth-child(2) { margin-top: -8px; }
-.aside-card:nth-child(3) { margin-top: 22px; }
-.aside-card:nth-child(4) { margin-top: -4px; }
-.aside-card:nth-child(5) { margin-top: 16px; }
+.aside-card:nth-child(odd) { margin-bottom: 26px; }
+.aside-card:nth-child(even) { margin-bottom: 0; }
 .aside-card:hover {
-  transform: rotate(var(--tilt, 0deg)) translateY(-12px) scale(1.02);
-  box-shadow: 0 26px 48px rgba(0, 0, 0, .4);
+  transform: rotate(var(--tilt, 0deg)) translateY(-14px) scale(1.03);
+  box-shadow: 0 28px 50px rgba(0, 0, 0, .38);
   z-index: 2;
 }
-.aside-card-top { padding: 16px 14px 10px; display: flex; align-items: flex-start; }
-.aside-card-top h3 {
-  font-family: var(--serif); font-weight: 400; font-size: clamp(17px, 1.35vw, 23px);
-  line-height: 1.05; letter-spacing: -.015em; margin: 0;
+.aside-card h3 {
+  font-family: var(--serif); font-weight: 400; font-size: clamp(20px, 1.7vw, 28px);
+  line-height: 1.05; letter-spacing: -.01em; min-height: 2.2em;
 }
-.aside-card-media {
-  position: relative; min-height: 0; overflow: hidden;
-  border-radius: 10px 10px 10px 10px; margin: 0 8px 8px;
-  background: #1a1410;
+.aside-media {
+  border-radius: 14px; overflow: hidden; aspect-ratio: 4 / 3;
+  background: rgba(0, 0, 0, .08); border: 2px solid rgba(26, 20, 16, .12);
 }
-.aside-visual { width: 100%; height: 100%; display: block; object-fit: cover; }
-.aside-ribbon {
-  position: absolute; z-index: 1; display: inline-block;
-  padding: 7px 16px 7px 12px;
-  background: var(--tone, #f5522a); color: #5c0008;
-  font-family: var(--sans); font-size: 9px; font-weight: 800;
-  letter-spacing: .06em; text-transform: uppercase; white-space: nowrap;
-  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%, 7px 50%);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, .2);
+.aside-visual { width: 100%; height: 100%; display: block; }
+.aside-card p { font-size: 12px; line-height: 1.45; opacity: .85; flex: 1; }
+.aside-cta {
+  display: inline-flex; align-items: center; justify-content: center;
+  align-self: stretch; margin-top: 4px; padding: 10px 12px; border-radius: 999px;
+  background: rgba(26, 20, 16, .92); color: var(--cream);
+  font-family: var(--sans); font-size: 11px; font-weight: 700;
+  letter-spacing: .08em; text-transform: uppercase;
 }
-.aside-ribbon.bottom-left { left: 10px; bottom: 12px; }
-.aside-ribbon.bottom-right { right: 10px; bottom: 12px; }
-.aside-ribbon.bottom-center { left: 50%; bottom: 12px; transform: translateX(-50%); }
 
 /* ---------- connect ---------- */
 .connect { position: relative; background: #9e2a2b; min-height: 90svh; display: grid; place-items: center; overflow: hidden; z-index: 3; }
@@ -266,10 +256,11 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
   .flow-prog { display: none; }
   .aside-deck {
     justify-content: flex-start; overflow-x: auto; scroll-snap-type: x mandatory;
-    min-height: 0; padding: 24px 0 18px; gap: 14px; align-items: stretch;
+    min-height: 0; padding-bottom: 18px; gap: 16px;
   }
   .aside-card {
-    --card-w: min(210px, 70vw); scroll-snap-align: center; margin-top: 0 !important;
+    width: min(240px, 72vw); min-width: min(240px, 72vw); scroll-snap-align: center;
+    margin-bottom: 0 !important;
   }
 }
 @media (prefers-reduced-motion: reduce) {
