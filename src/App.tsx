@@ -75,22 +75,25 @@ function Ticket({ href, children, tone = 'orange' }: { href: string; children: R
 
 export default function App() {
   const [menu, setMenu] = useState(false)
-  const [theme, setTheme] = useState<'dark' | 'light'>('dark')
+  const [navHidden, setNavHidden] = useState(false)
 
   useEffect(() => {
+    let last = window.scrollY
     const onScroll = () => {
-      const els = Array.from(document.querySelectorAll<HTMLElement>('[data-nav]'))
-      let t: 'dark' | 'light' = 'dark'
-      for (const el of els) {
-        const r = el.getBoundingClientRect()
-        if (r.top <= 36 && r.bottom > 36) t = el.dataset.nav as 'dark' | 'light'
+      const y = window.scrollY
+      if (menu) {
+        setNavHidden(false)
+        last = y
+        return
       }
-      setTheme(t)
+      if (y < 24) setNavHidden(false)
+      else if (y > last + 6) setNavHidden(true)
+      else if (y < last - 6) setNavHidden(false)
+      last = y
     }
-    onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
-  }, [])
+  }, [menu])
 
   useEffect(() => {
     document.body.style.overflow = menu ? 'hidden' : ''
@@ -110,7 +113,7 @@ export default function App() {
     <>
       <Cursor />
 
-      <header className={`bar ${menu ? 'dark' : theme}`}>
+      <header className={`bar${navHidden ? ' bar-hide' : ''}${menu ? ' bar-menu' : ''}`}>
         <a className="logo" href="#top">nova.</a>
         <nav className="topnav" aria-label="Primary">
           <a href="#top">Home</a>
@@ -119,9 +122,12 @@ export default function App() {
           <a href="#about">About</a>
           <a href="#connect">Contact</a>
         </nav>
-        <button className="burger" aria-label={menu ? 'Close menu' : 'Open menu'} aria-expanded={menu} onClick={() => setMenu(!menu)}>
-          <span /><span /><span />
-        </button>
+        <div className="bar-end">
+          <a className="bar-cta" href="#about">Know About Me</a>
+          <button className="burger" aria-label={menu ? 'Close menu' : 'Open menu'} aria-expanded={menu} onClick={() => setMenu(!menu)}>
+            <span /><span /><span />
+          </button>
+        </div>
       </header>
 
       <nav className={`menu${menu ? ' open' : ''}`} aria-label="Primary" aria-hidden={!menu}>
