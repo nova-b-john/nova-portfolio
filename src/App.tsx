@@ -25,10 +25,10 @@ function LiveChecker({ a, b }: { a?: string; b?: string }) {
 }
 
 const projects = [
-  { title: 'Koko Spices', lines: ['People, plots', 'and paperwork', 'on one estate'] as const, tone: '#d8a4e4', art: <KokoArt /> },
-  { title: 'Lazza', lines: ['From the floor', 'to the office', 'in one system'] as const, tone: '#9fae10', art: <LazzaArt /> },
-  { title: 'D2D', lines: ['Plan, track', 'and hand over', 'every delivery'] as const, tone: '#c4a484', art: <D2DArt /> },
-  { title: 'VQ Buildware', lines: ['One product', 'for worker, owner', 'and retailer'] as const, tone: '#c4e04f', art: <VQArt /> },
+  { title: 'Koko Spices', lines: ['People, plots', 'and paperwork', 'on one estate'] as const, art: <KokoArt /> },
+  { title: 'Lazza', lines: ['From the floor', 'to the office', 'in one system'] as const, art: <LazzaArt /> },
+  { title: 'D2D', lines: ['Plan, track', 'and hand over', 'every delivery'] as const, art: <D2DArt /> },
+  { title: 'VQ Buildware', lines: ['One product', 'for worker, owner', 'and retailer'] as const, art: <VQArt /> },
 ]
 
 /** Checkerboard cells: text | art on even rows, art | text on odd rows. */
@@ -233,7 +233,6 @@ export default function App() {
                 key={cell.key}
                 className="work-cell work-cell-text"
                 href="#connect"
-                style={{ background: cell.project.tone }}
                 data-cursor-label="View"
                 aria-label={cell.project.title}
               >

@@ -155,7 +155,7 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 .work-cell { position: relative; aspect-ratio: 1; min-height: 0; overflow: hidden; }
 .work-cell-text {
   display: flex; flex-direction: column; justify-content: space-between;
-  padding: clamp(16px, 2vw, 28px); color: var(--wine); text-decoration: none;
+  padding: clamp(16px, 2vw, 28px); background: #d0e0f6; color: var(--wine); text-decoration: none;
   transition: filter .25s ease;
 }
 .work-cell-text:hover { filter: brightness(1.04); }
