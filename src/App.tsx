@@ -385,7 +385,9 @@ export default function App() {
         <div className="about-panel">
           <div className="about-copy">
             <p className="script">problem first, pixels second</p>
-            <h2>I work on SaaS, business software and AI products that people can actually use.</h2>
+            <h2>
+              I work on SaaS, business software and AI products that people can actually use. I connect what a business needs with what people can use. I studied animation and graphic design, then spent the last two-plus years designing digital products. Along the way I picked up the parts around design too: requirements, planning, client conversations and keeping projects moving. I don&rsquo;t pretend to know everything. I learn by trying the tool, building the thing and seeing what breaks.
+            </h2>
             <h3>Where I&rsquo;m most useful</h3>
             <ul className="chips">
               {useful.map((u) => (
