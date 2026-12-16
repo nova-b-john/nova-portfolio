@@ -161,8 +161,8 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 .work-cell-text:hover { filter: brightness(1.04); }
 .work-lines {
   font-family: var(--serif); font-weight: 400; text-transform: uppercase;
-  font-size: clamp(18px, 1.85vw, 34px); line-height: 1.05; letter-spacing: -.01em;
-  display: flex; flex-direction: column; gap: .02em; max-width: 12ch;
+  font-size: clamp(22px, 2.4vw, 42px); line-height: 1.08; letter-spacing: -.01em;
+  display: flex; flex-direction: column; gap: .04em; max-width: 14ch;
 }
 .work-lines em { font-style: italic; font-weight: 400; }
 .work-arrow {
@@ -208,7 +208,7 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
   .about-copy { margin: 0; }
   .about-copy .script { margin-left: 0; }
   .work-head { grid-template-columns: 1fr; }
-  .work-lines { font-size: clamp(20px, 4.2vw, 28px); max-width: 14ch; }
+  .work-lines { font-size: clamp(24px, 5vw, 34px); max-width: 16ch; }
   .panel { grid-template-columns: 1fr; min-height: 0; }
   .num-big { display: none; }
   .flow-prog { display: none; }
