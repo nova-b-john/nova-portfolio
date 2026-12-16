@@ -1,6 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react'
 import lilies from './assets/lilies.jpg'
-import midSong from './assets/aside/mid-song.png'
+import midSong from './assets/aside/mid-song-sos.png'
 import { projects, projectBySlug, type Project } from './data/projects'
 import Flow from './components/Flow'
 import Cursor from './components/Cursor'
