@@ -19,8 +19,8 @@
   --pink: var(--lilac);
   --red: var(--indigo);
   --serif: 'Instrument Serif', 'Times New Roman', serif;
-  --sans: 'Inter', system-ui, sans-serif;
-  --logo: 'Archivo Black', 'Inter', sans-serif;
+  --sans: 'SF Pro Text', 'SF Pro Display', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --logo: 'Archivo Black', 'SF Pro Text', -apple-system, BlinkMacSystemFont, sans-serif;
   --pad: clamp(18px, 3.4vw, 56px);
 }
 
