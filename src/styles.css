@@ -147,18 +147,30 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 .prog-fill { position: absolute; left: 0; top: 0; width: 100%; background: #fff; transition: height .5s cubic-bezier(.2, .7, .2, 1); }
 
 /* ---------- work ---------- */
-.work { background: #541623; padding: clamp(70px, 9vw, 150px) 0 clamp(70px, 9vw, 140px); position: relative; z-index: 3; }
+.work { background: #541623; padding: clamp(70px, 9vw, 150px) 0 0; position: relative; z-index: 3; }
 .work-head { padding: 0 var(--pad); display: grid; grid-template-columns: 1.4fr 1fr; gap: 30px; align-items: end; margin-bottom: clamp(36px, 5vw, 80px); }
 .work-head .mega { color: var(--cream); }
 .work-head p { font-family: var(--serif); font-size: clamp(20px, 2vw, 30px); line-height: 1.15; color: var(--peri); max-width: 420px; }
-.cards-marquee .marquee-group { gap: clamp(16px, 2vw, 30px); padding-right: clamp(16px, 2vw, 30px); }
-.cards-marquee:hover .marquee-track { animation-play-state: paused; }
-.pcard { width: clamp(260px, 26vw, 420px); flex-shrink: 0; }
-.pcard-art { aspect-ratio: 1 / 1.1; border-radius: 22px; overflow: hidden; border: 3px solid var(--cream); }
-.pcard-art svg { width: 100%; height: 100%; }
-.pcard h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 3vw, 48px); margin-top: 16px; line-height: 1; }
-.pcard .kind { display: inline-block; margin-top: 8px; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: var(--orange); }
-.pcard p { margin-top: 8px; font-size: 14px; line-height: 1.5; color: rgba(255, 243, 230, .78); max-width: 340px; }
+.work-grid { display: grid; grid-template-columns: repeat(var(--work-cols, 4), 1fr); gap: 0; }
+.work-cell { position: relative; aspect-ratio: 1; min-height: 0; overflow: hidden; }
+.work-cell-text {
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: clamp(16px, 2vw, 28px); color: var(--wine); text-decoration: none;
+  transition: filter .25s ease;
+}
+.work-cell-text:hover { filter: brightness(1.04); }
+.work-lines {
+  font-family: var(--serif); font-weight: 400; text-transform: uppercase;
+  font-size: clamp(18px, 1.85vw, 34px); line-height: 1.05; letter-spacing: -.01em;
+  display: flex; flex-direction: column; gap: .02em; max-width: 12ch;
+}
+.work-lines em { font-style: italic; font-weight: 400; }
+.work-arrow {
+  font-family: var(--sans); font-size: clamp(18px, 1.6vw, 26px); line-height: 1;
+  align-self: flex-start; margin-top: auto;
+}
+.work-cell-art { background: #1a1410; }
+.work-cell-art svg { width: 100%; height: 100%; display: block; }
 
 /* ---------- after hours ---------- */
 .aside { background: var(--pink); color: var(--maroon); padding: clamp(50px, 6vw, 100px) 0; position: relative; z-index: 3; overflow: hidden; }
@@ -196,6 +208,7 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
   .about-copy { margin: 0; }
   .about-copy .script { margin-left: 0; }
   .work-head { grid-template-columns: 1fr; }
+  .work-lines { font-size: clamp(20px, 4.2vw, 28px); max-width: 14ch; }
   .panel { grid-template-columns: 1fr; min-height: 0; }
   .num-big { display: none; }
   .flow-prog { display: none; }

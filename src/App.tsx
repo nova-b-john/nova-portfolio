@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { lazy, Suspense, useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react'
 import { KokoArt, LazzaArt, D2DArt, VQArt, HostelArt, JeevaArt } from './art/CardArt'
 import lilies from './assets/lilies.jpg'
 import Flow from './components/Flow'
@@ -25,13 +25,33 @@ function LiveChecker({ a, b }: { a?: string; b?: string }) {
 }
 
 const projects = [
-  { title: 'Koko Spices', kind: 'Estate management', text: 'One system for the people, plots and paperwork behind a spice estate.', art: <KokoArt /> },
-  { title: 'Lazza', kind: 'Factory management', text: 'Software for running an ice-cream factory, from the floor to the office.', art: <LazzaArt /> },
-  { title: 'D2D', kind: 'Medical logistics', text: 'Getting medical deliveries planned, tracked and handed over.', art: <D2DArt /> },
-  { title: 'VQ Buildware', kind: 'Construction and retail', text: 'Worker, owner, franchise and retailer tools that share one product.', art: <VQArt /> },
-  { title: 'Hostel Mate', kind: 'Hostel management', text: "Day-to-day operations for working women's hostels.", art: <HostelArt /> },
-  { title: 'Jeeva Milk', kind: 'Dairy management', text: 'The daily milk round, turned into a workflow people can follow.', art: <JeevaArt /> },
+  { title: 'Koko Spices', lines: ['People, plots', 'and paperwork', 'on one estate'] as const, tone: '#d8a4e4', art: <KokoArt /> },
+  { title: 'Lazza', lines: ['From the floor', 'to the office', 'in one system'] as const, tone: '#9fae10', art: <LazzaArt /> },
+  { title: 'D2D', lines: ['Plan, track', 'and hand over', 'every delivery'] as const, tone: '#c4a484', art: <D2DArt /> },
+  { title: 'VQ Buildware', lines: ['One product', 'for worker, owner', 'and retailer'] as const, tone: '#c4e04f', art: <VQArt /> },
+  { title: 'Hostel Mate', lines: ["Working women's", 'hostels, run', 'day to day'] as const, tone: '#a9c7fb', art: <HostelArt /> },
+  { title: 'Jeeva Milk', lines: ['The daily round', 'turned into', 'a clear workflow'] as const, tone: '#fbc3a6', art: <JeevaArt /> },
 ]
+
+/** Checkerboard cells: text | art on even rows, art | text on odd rows. */
+function workCells(cols: number) {
+  const cells: { key: string; kind: 'text' | 'art'; project: (typeof projects)[number] }[] = []
+  projects.forEach((project, i) => {
+    let textFirst = true
+    if (cols <= 1) textFirst = true
+    else if (cols === 2) textFirst = i % 2 === 0
+    else textFirst = Math.floor((i * 2) / cols) % 2 === 0
+
+    if (textFirst) {
+      cells.push({ key: `${project.title}-text`, kind: 'text', project })
+      cells.push({ key: `${project.title}-art`, kind: 'art', project })
+    } else {
+      cells.push({ key: `${project.title}-art`, kind: 'art', project })
+      cells.push({ key: `${project.title}-text`, kind: 'text', project })
+    }
+  })
+  return cells
+}
 
 const steps = [
   ['Find the problem', 'Who is stuck, what it costs them, and whether an app is the answer.', '#d8a4e4'],
@@ -68,6 +88,20 @@ export default function App() {
   const [menu, setMenu] = useState(false)
   const [theme, setTheme] = useState<'dark' | 'light'>('dark')
   const [navHidden, setNavHidden] = useState(false)
+  const [workCols, setWorkCols] = useState(4)
+
+  useEffect(() => {
+    const mqTablet = window.matchMedia('(max-width: 860px)')
+    const mqPhone = window.matchMedia('(max-width: 520px)')
+    const sync = () => setWorkCols(mqPhone.matches ? 1 : mqTablet.matches ? 2 : 4)
+    sync()
+    mqTablet.addEventListener('change', sync)
+    mqPhone.addEventListener('change', sync)
+    return () => {
+      mqTablet.removeEventListener('change', sync)
+      mqPhone.removeEventListener('change', sync)
+    }
+  }, [])
 
   useEffect(() => {
     let lastY = window.scrollY
@@ -194,16 +228,31 @@ export default function App() {
           <h2 className="mega small-mega">What I&rsquo;ve been building</h2>
           <p>Mostly the software businesses run on: estates, factories, deliveries, building sites, hostels and dairies.</p>
         </div>
-        <Marquee className="cards-marquee" dur={60}>
-          {projects.map((p) => (
-            <article className="pcard" key={p.title} data-cursor-label="View">
-              <div className="pcard-art">{p.art}</div>
-              <h3>{p.title}</h3>
-              <span className="kind">{p.kind}</span>
-              <p>{p.text}</p>
-            </article>
-          ))}
-        </Marquee>
+        <div className="work-grid" style={{ '--work-cols': workCols } as CSSProperties}>
+          {workCells(workCols).map((cell) =>
+            cell.kind === 'text' ? (
+              <a
+                key={cell.key}
+                className="work-cell work-cell-text"
+                href="#connect"
+                style={{ background: cell.project.tone }}
+                data-cursor-label="View"
+                aria-label={cell.project.title}
+              >
+                <p className="work-lines">
+                  <span>{cell.project.lines[0]}</span>
+                  <em>{cell.project.lines[1]}</em>
+                  <span>{cell.project.lines[2]}</span>
+                </p>
+                <span className="work-arrow" aria-hidden="true">→</span>
+              </a>
+            ) : (
+              <div key={cell.key} className="work-cell work-cell-art" aria-hidden="true">
+                {cell.project.art}
+              </div>
+            ),
+          )}
+        </div>
       </section>
 
       {/* ---------------------------------------------------- after hours */}
