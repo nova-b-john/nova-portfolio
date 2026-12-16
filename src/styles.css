@@ -111,35 +111,6 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 .about-copy { max-width: 540px; margin: 0 auto; }
 .about-copy .script { font-family: 'Nothing You Could Do', cursive; font-size: clamp(20px, 2vw, 28px); transform: rotate(-2deg); margin: 0 0 8px 26px; }
 .about-copy h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(18px, 2vw, 28px); line-height: 1.32; letter-spacing: -.01em; margin-bottom: 18px; }
-.scribble {
-  position: relative; display: inline; white-space: normal;
-  -webkit-box-decoration-break: clone; box-decoration-break: clone;
-}
-.scribble-ink {
-  position: absolute; left: -0.12em; right: -0.12em; top: 0.15em; bottom: -0.08em;
-  pointer-events: none; z-index: 0;
-}
-.scribble-frame {
-  position: absolute; inset: 0; width: 100%; height: 100%;
-  opacity: 0;
-}
-.scribble-frame.f1 { animation: scribble-boil-1 0.45s steps(1) infinite; }
-.scribble-frame.f2 { animation: scribble-boil-2 0.45s steps(1) infinite; }
-.scribble-frame.f3 { animation: scribble-boil-3 0.45s steps(1) infinite; }
-@keyframes scribble-boil-1 {
-  0%, 33.32% { opacity: 1; }
-  33.33%, 100% { opacity: 0; }
-}
-@keyframes scribble-boil-2 {
-  0%, 33.32% { opacity: 0; }
-  33.33%, 66.65% { opacity: 1; }
-  66.66%, 100% { opacity: 0; }
-}
-@keyframes scribble-boil-3 {
-  0%, 66.65% { opacity: 0; }
-  66.66%, 100% { opacity: 1; }
-}
-.scribble-txt { position: relative; z-index: 1; }
 .about-copy p:not(.script) { font-size: 14px; line-height: 1.6; margin-top: 10px; }
 .about-copy h3 { font-family: var(--serif); font-weight: 400; font-size: 22px; margin-top: 22px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 24px; }
@@ -419,8 +390,6 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
   .aside-card, .aside-card:hover { transition: none; transform: none; }
   .bar { transition: color .3s ease, background .3s ease, border-color .3s ease; }
   .bar.is-hidden { transform: translateY(0); opacity: 0; }
-  .scribble-frame { animation: none !important; opacity: 0; }
-  .scribble-frame.f1 { opacity: 1; }
 }
 
 /* ---------- custom cursor ---------- */
