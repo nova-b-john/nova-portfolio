@@ -58,7 +58,7 @@ function Board({ a, b }: { a: string; b: string }) {
   const uniforms = useMemo(
     () => ({
       uRes: { value: new THREE.Vector2(1, 1) },
-      uCell: { value: new THREE.Vector2(100, 190) },
+      uCell: { value: new THREE.Vector2(82, 156) },
       uMouse: { value: new THREE.Vector2(-9999, -9999) },
       uTime: { value: 0 },
       uAmp: { value: 0 },
@@ -109,7 +109,7 @@ function Board({ a, b }: { a: string; b: string }) {
     s.amp *= Math.exp(-dt * 2.2)
     const W = size.width
     uniforms.uRes.value.set(size.width, size.height)
-    uniforms.uCell.value.set(Math.min(92, Math.max(46, W * 0.056)), Math.min(170, Math.max(84, W * 0.104)))
+    uniforms.uCell.value.set(Math.min(76, Math.max(38, W * 0.046)), Math.min(140, Math.max(70, W * 0.086)))
     uniforms.uMouse.value.set(s.x, s.y)
     uniforms.uTime.value = clock.elapsedTime
     uniforms.uAmp.value = s.amp
