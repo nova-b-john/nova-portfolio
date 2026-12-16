@@ -146,7 +146,7 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 .prog-fill { position: absolute; left: 0; top: 0; width: 100%; background: #fff; transition: height .5s cubic-bezier(.2, .7, .2, 1); }
 
 /* ---------- work ---------- */
-.work { background: var(--plum-2); padding: clamp(70px, 9vw, 150px) 0 clamp(70px, 9vw, 140px); position: relative; z-index: 3; }
+.work { background: #541623; padding: clamp(70px, 9vw, 150px) 0 clamp(70px, 9vw, 140px); position: relative; z-index: 3; }
 .work-head { padding: 0 var(--pad); display: grid; grid-template-columns: 1.4fr 1fr; gap: 30px; align-items: end; margin-bottom: clamp(36px, 5vw, 80px); }
 .work-head .mega { color: var(--cream); }
 .work-head p { font-family: var(--serif); font-size: clamp(20px, 2vw, 30px); line-height: 1.15; color: var(--peri); max-width: 420px; }
