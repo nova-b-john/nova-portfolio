@@ -1,5 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react'
 import lilies from './assets/lilies.jpg'
+import midSong from './assets/aside/mid-song.png'
 import { projects, projectBySlug, type Project } from './data/projects'
 import Flow from './components/Flow'
 import Cursor from './components/Cursor'
@@ -60,12 +61,12 @@ const steps = [
 ]
 
 const asideCards = [
-  { title: 'Too many tabs open, always exploring something new.', tone: '#86a6d7', rotate: -6, scale: 0.94, visual: 'tabs', ribbon: 'br' },
-  { title: 'Anime and movies, once the work is done.', tone: '#f5522a', rotate: 5, scale: 1.1, visual: 'reel', ribbon: 'br' },
-  { title: "If you catch me quiet, I'm probably mid-song.", tone: '#7b7748', rotate: -5, scale: 0.98, visual: 'music', ribbon: 'br' },
-  { title: "Exploring LinkedIn for ideas, people and what's new.", tone: '#f482b5', rotate: 3, scale: 1.04, visual: 'network', ribbon: 'br' },
-  { title: 'Vibe coding prototypes to see what AI can really do.', tone: '#e9a93d', rotate: 7, scale: 1.14, visual: 'code', ribbon: 'br' },
-] as const
+  { title: 'Too many tabs open, always exploring something new.', tone: '#86a6d7', rotate: -6, scale: 0.94, visual: 'tabs' as const, image: null },
+  { title: 'Anime and movies, once the work is done.', tone: '#f5522a', rotate: 5, scale: 1.1, visual: 'reel' as const, image: null },
+  { title: "If you catch me quiet, I'm probably mid-song.", tone: '#7b7748', rotate: -5, scale: 0.98, visual: 'music' as const, image: midSong },
+  { title: "Exploring LinkedIn for ideas, people and what's new.", tone: '#f482b5', rotate: 3, scale: 1.04, visual: 'network' as const, image: null },
+  { title: 'Vibe coding prototypes to see what AI can really do.', tone: '#e9a93d', rotate: 7, scale: 1.14, visual: 'code' as const, image: null },
+]
 
 const useful = ['SaaS and enterprise products', 'Dashboards and internal tools', 'Product audits and redesigns', 'Startup MVPs and AI products']
 
@@ -432,8 +433,11 @@ export default function App() {
             >
               <h3>{card.title}</h3>
               <div className="aside-media">
-                <AsideVisual kind={card.visual} />
-                <span className="aside-ribbon">Learn more</span>
+                {card.image ? (
+                  <img className="aside-visual aside-photo" src={card.image} alt="" />
+                ) : (
+                  <AsideVisual kind={card.visual} />
+                )}
               </div>
             </article>
           ))}

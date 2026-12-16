@@ -253,16 +253,7 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
   border-radius: 0; overflow: hidden; background: #1a1410;
 }
 .aside-visual { width: 100%; height: 100%; display: block; }
-.aside-ribbon {
-  position: absolute; right: 10px; bottom: 12px; z-index: 1;
-  padding: 7px 18px 7px 12px;
-  background: var(--tone, #f5522a); color: #4a1018;
-  font-family: var(--sans); font-size: 9px; font-weight: 800;
-  letter-spacing: .05em; text-transform: uppercase; white-space: nowrap;
-  clip-path: polygon(0 0, calc(100% - 11px) 0, 100% 50%, calc(100% - 11px) 100%, 0 100%, 8px 50%);
-  box-shadow: 0 3px 10px rgba(0, 0, 0, .18);
-}
-
+.aside-photo { object-fit: cover; object-position: center top; }
 /* ---------- project detail (Idyllic editorial + Vijay meta) ---------- */
 .pd {
   background: #2b1310; color: var(--cream);
