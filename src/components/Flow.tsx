@@ -7,7 +7,7 @@ gsap.registerPlugin(ScrollTrigger)
 type Step = [string, string, string]
 
 /* Scroll-driven process panels:
-   - titles reveal word by word as each panel arrives
+   - titles stay visible (no hide/reveal that can fail on load)
    - the outlined numeral fills up and drifts with scroll
    - a panel that is being covered shrinks and dims
    - a progress rail tracks which step you are on */
@@ -24,6 +24,9 @@ export default function Flow({ steps }: { steps: Step[] }) {
     const ctx = gsap.context(() => {
       const panels = gsap.utils.toArray<HTMLElement>('.panel', el)
 
+      // ensure copy is never left invisible from a prior animation state
+      gsap.set(el.querySelectorAll('.word > span, .panel-r p'), { clearProps: 'transform,opacity,visibility' })
+
       ScrollTrigger.create({
         trigger: el.querySelector('.panels'),
         start: 'top 60%',
@@ -39,49 +42,6 @@ export default function Flow({ steps }: { steps: Step[] }) {
           onToggle: (s) => s.isActive && setActive(i),
         })
         if (reduce) return
-
-        const words = p.querySelectorAll('.word > span')
-        const copy = p.querySelector('.panel-r p')
-
-        gsap.set(words, { yPercent: 115 })
-        const wordsTween = gsap.to(words, {
-          yPercent: 0,
-          duration: 0.95,
-          ease: 'power4.out',
-          stagger: 0.08,
-          paused: true,
-        })
-        ScrollTrigger.create({
-          trigger: p,
-          start: 'top 78%',
-          onEnter: () => wordsTween.play(),
-          onLeaveBack: () => wordsTween.reverse(),
-          onRefresh: (self) => {
-            if (self.scroll() >= self.start) wordsTween.progress(1).pause()
-            else wordsTween.progress(0).pause()
-          },
-        })
-
-        if (copy) {
-          gsap.set(copy, { y: 44, opacity: 0 })
-          const copyTween = gsap.to(copy, {
-            y: 0,
-            opacity: 1,
-            duration: 0.9,
-            ease: 'power3.out',
-            paused: true,
-          })
-          ScrollTrigger.create({
-            trigger: p,
-            start: 'top 70%',
-            onEnter: () => copyTween.play(),
-            onLeaveBack: () => copyTween.reverse(),
-            onRefresh: (self) => {
-              if (self.scroll() >= self.start) copyTween.progress(1).pause()
-              else copyTween.progress(0).pause()
-            },
-          })
-        }
 
         const num = p.querySelector<HTMLElement>('.num-big')
         if (num) {
@@ -151,7 +111,6 @@ export default function Flow({ steps }: { steps: Step[] }) {
     window.addEventListener('load', refresh)
     window.addEventListener('resize', refresh)
     document.fonts?.ready.then(refresh)
-    // work images / layout shifts can settle a beat after first paint
     const t1 = window.setTimeout(refresh, 120)
     const t2 = window.setTimeout(refresh, 600)
 
