@@ -68,7 +68,7 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
   color: var(--cream);
   pointer-events: none;
   background: linear-gradient(180deg, rgba(255, 255, 255, .18), rgba(255, 255, 255, .05));
-  border-bottom: 1px solid rgba(255, 255, 255, .22);
+  border-bottom: 0;
   box-shadow: 0 8px 32px rgba(20, 0, 4, .12), inset 0 1px 0 rgba(255, 255, 255, .28);
   backdrop-filter: blur(22px) saturate(1.6);
   -webkit-backdrop-filter: blur(22px) saturate(1.6);
@@ -80,7 +80,6 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 .bar.light {
   color: var(--maroon);
   background: linear-gradient(180deg, rgba(255, 243, 230, .72), rgba(255, 243, 230, .36));
-  border-bottom-color: rgba(92, 0, 8, .1);
   box-shadow: 0 8px 28px rgba(74, 20, 38, .1), inset 0 1px 0 rgba(255, 255, 255, .65);
 }
 .logo { font-family: var(--logo); font-size: clamp(30px, 3.2vw, 46px); letter-spacing: -.03em; line-height: 1; }
