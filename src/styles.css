@@ -177,12 +177,10 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 .connect-inner p { font-family: var(--serif); font-size: clamp(22px, 2.4vw, 36px); line-height: 1.12; color: var(--cream); background: #9e2a2b; max-width: 620px; padding: 6px 12px; }
 
 /* ---------- footer ---------- */
-.footer { background: #1a1a1a; color: var(--cream); padding: clamp(40px, 5vw, 80px) var(--pad) 0; display: grid; grid-template-columns: 1fr 1fr; gap: 30px; font-size: 14px; position: relative; z-index: 3; overflow: hidden; }
-.footer > div { display: flex; flex-direction: column; gap: 6px; }
-.footer > div:nth-child(2) { align-items: flex-end; }
-.footer strong { font-family: var(--serif); font-weight: 400; font-size: 28px; }
+.footer { background: #1a1a1a; color: var(--cream); padding: clamp(40px, 5vw, 80px) var(--pad) 0; display: grid; gap: 30px; font-size: 14px; position: relative; z-index: 3; overflow: hidden; }
+.footer > div:not(.foot-big) { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
 .footer a:hover { color: var(--pink); }
-.foot-big { grid-column: 1 / -1; font-family: var(--logo); font-size: clamp(140px, 30vw, 520px); line-height: .78; letter-spacing: -.05em; color: var(--lime); margin-bottom: -.12em; user-select: none; }
+.foot-big { font-family: var(--logo); font-size: clamp(140px, 30vw, 520px); line-height: .78; letter-spacing: -.05em; color: var(--lime); margin-bottom: -.12em; user-select: none; }
 
 /* ---------- responsive ---------- */
 @media (max-width: 860px) {

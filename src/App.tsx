@@ -236,9 +236,6 @@ export default function App() {
 
       <footer className="footer" data-nav="dark">
         <div>
-          <strong>Nova B. John</strong>
-        </div>
-        <div>
           <a href="#">LinkedIn</a>
           <a href="#">Instagram</a>
           <a href="#top">Back to top</a>
