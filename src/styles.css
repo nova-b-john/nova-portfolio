@@ -258,6 +258,7 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
   width: 100%; height: 100%;
 }
 .aside-photo-low { object-position: center 42%; }
+.aside-photo-top { object-position: left top; object-fit: cover; }
 /* ---------- project detail (Idyllic editorial + Vijay meta) ---------- */
 .pd {
   background: #2b1310; color: var(--cream);
