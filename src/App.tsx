@@ -60,11 +60,11 @@ const steps = [
 ]
 
 const asideCards = [
-  { title: 'The messy tabs, always open', tone: '#86a6d7', rotate: -6, scale: 0.94, visual: 'tabs', ribbon: 'br' },
-  { title: 'Winning 3D forest in Figma Jam', tone: '#f5522a', rotate: 5, scale: 1.1, visual: 'forest', ribbon: 'br' },
-  { title: 'Anime and movies after hours', tone: '#7b7748', rotate: -5, scale: 0.98, visual: 'reel', ribbon: 'br' },
-  { title: 'Vibe coding my prototypes', tone: '#f482b5', rotate: 3, scale: 1.04, visual: 'code', ribbon: 'br' },
-  { title: 'Late-night type experiments', tone: '#e9a93d', rotate: 7, scale: 1.14, visual: 'type', ribbon: 'br' },
+  { title: 'Too many tabs open, always exploring something new.', tone: '#86a6d7', rotate: -6, scale: 0.94, visual: 'tabs', ribbon: 'br' },
+  { title: 'Anime and movies, once the work is done.', tone: '#f5522a', rotate: 5, scale: 1.1, visual: 'reel', ribbon: 'br' },
+  { title: "If you catch me quiet, I'm probably mid-song.", tone: '#7b7748', rotate: -5, scale: 0.98, visual: 'music', ribbon: 'br' },
+  { title: "Exploring LinkedIn for ideas, people and what's new.", tone: '#f482b5', rotate: 3, scale: 1.04, visual: 'network', ribbon: 'br' },
+  { title: 'Vibe coding prototypes to see what AI can really do.', tone: '#e9a93d', rotate: 7, scale: 1.14, visual: 'code', ribbon: 'br' },
 ] as const
 
 const useful = ['SaaS and enterprise products', 'Dashboards and internal tools', 'Product audits and redesigns', 'Startup MVPs and AI products']
@@ -83,17 +83,6 @@ function AsideVisual({ kind }: { kind: (typeof asideCards)[number]['visual'] }) 
       </svg>
     )
   }
-  if (kind === 'forest') {
-    return (
-      <svg className="aside-visual" viewBox="0 0 200 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <rect width="200" height="220" fill="#335c67" />
-        <circle cx="48" cy="150" r="40" fill="#1b4332" />
-        <circle cx="100" cy="130" r="52" fill="#2d6a4f" />
-        <circle cx="156" cy="156" r="38" fill="#40916c" />
-        <rect x="94" y="168" width="14" height="40" fill="#5c0008" />
-      </svg>
-    )
-  }
   if (kind === 'reel') {
     return (
       <svg className="aside-visual" viewBox="0 0 200 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -105,21 +94,38 @@ function AsideVisual({ kind }: { kind: (typeof asideCards)[number]['visual'] }) 
       </svg>
     )
   }
-  if (kind === 'code') {
+  if (kind === 'music') {
     return (
       <svg className="aside-visual" viewBox="0 0 200 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <rect width="200" height="220" fill="#0f0f0f" />
-        <text x="22" y="78" fill="#c4e04f" fontSize="16" fontFamily="ui-monospace, monospace">{'<nova />'}</text>
-        <text x="22" y="112" fill="#a9c7fb" fontSize="15" fontFamily="ui-monospace, monospace">const vibe = true</text>
-        <text x="22" y="146" fill="#f5522a" fontSize="16" fontFamily="ui-monospace, monospace">ship()</text>
+        <rect width="200" height="220" fill="#1a1410" />
+        <rect x="48" y="36" width="18" height="120" fill="#fff3e6" />
+        <circle cx="42" cy="156" r="28" fill="#f5522a" />
+        <path d="M66 36c28 8 52 18 78 40v78c-26-14-50-24-78-28V36z" fill="#c4e04f" />
+        <circle cx="158" cy="154" r="24" fill="#a9c7fb" />
+      </svg>
+    )
+  }
+  if (kind === 'network') {
+    return (
+      <svg className="aside-visual" viewBox="0 0 200 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="200" height="220" fill="#0f2a44" />
+        <line x1="60" y1="70" x2="140" y2="90" stroke="#7eb6ff" strokeWidth="3" />
+        <line x1="60" y1="70" x2="100" y2="150" stroke="#7eb6ff" strokeWidth="3" />
+        <line x1="140" y1="90" x2="100" y2="150" stroke="#7eb6ff" strokeWidth="3" />
+        <line x1="140" y1="90" x2="160" y2="160" stroke="#7eb6ff" strokeWidth="3" />
+        <circle cx="60" cy="70" r="18" fill="#fff3e6" />
+        <circle cx="140" cy="90" r="22" fill="#a9c7fb" />
+        <circle cx="100" cy="150" r="16" fill="#c4e04f" />
+        <circle cx="160" cy="160" r="14" fill="#fbc3a6" />
       </svg>
     )
   }
   return (
     <svg className="aside-visual" viewBox="0 0 200 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <rect width="200" height="220" fill="#fff3e6" />
-      <text x="24" y="108" fill="#5c0008" fontSize="48" fontFamily="Georgia, serif">Aa</text>
-      <text x="100" y="160" fill="#5c0008" fontSize="22" fontFamily="Arial, sans-serif" fontWeight="700">TYPE</text>
+      <rect width="200" height="220" fill="#0f0f0f" />
+      <text x="22" y="78" fill="#c4e04f" fontSize="16" fontFamily="ui-monospace, monospace">{'<nova />'}</text>
+      <text x="22" y="112" fill="#a9c7fb" fontSize="15" fontFamily="ui-monospace, monospace">const vibe = true</text>
+      <text x="22" y="146" fill="#f5522a" fontSize="16" fontFamily="ui-monospace, monospace">ship()</text>
     </svg>
   )
 }
