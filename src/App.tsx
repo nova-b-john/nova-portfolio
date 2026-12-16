@@ -237,8 +237,6 @@ export default function App() {
       <footer className="footer" data-nav="dark">
         <div>
           <strong>Nova B. John</strong>
-          <span>Product designer</span>
-          <span>Kerala, India</span>
         </div>
         <div>
           <a href="#">LinkedIn</a>
