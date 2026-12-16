@@ -1,29 +1,8 @@
-import { lazy, Suspense, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { KokoArt, LazzaArt, D2DArt, VQArt, HostelArt, JeevaArt } from './art/CardArt'
 import lilies from './assets/lilies.jpg'
 import Flow from './components/Flow'
 import Cursor from './components/Cursor'
-
-
-const CheckerGL = lazy(() => import('./components/CheckerGL'))
-
-/** Interactive WebGL checkerboard, falling back to the plain CSS one beneath it. */
-function LiveChecker({ a, b }: { a?: string; b?: string }) {
-  const ok = useMemo(() => {
-    try {
-      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      const c = document.createElement('canvas')
-      return !reduce && !!(c.getContext('webgl2') || c.getContext('webgl'))
-    } catch {
-      return false
-    }
-  }, [])
-  return ok ? (
-    <Suspense fallback={null}>
-      <CheckerGL a={a} b={b} />
-    </Suspense>
-  ) : null
-}
 
 const projects = [
   { title: 'Koko Spices', kind: 'Estate management', text: 'One system for the people, plots and paperwork behind a spice estate.', art: <KokoArt /> },
@@ -136,7 +115,6 @@ export default function App() {
       {/* ---------------------------------------------------------- hero */}
       <section className="hero" id="top" data-nav="dark">
         <div className="checker checker-hero" aria-hidden="true" />
-        <LiveChecker a="#4d1b24" b="#2b1310" />
         <h1 className="hero-title">
           <span className="row r1">I find the</span>
           <span className="row r2">
@@ -256,7 +234,6 @@ export default function App() {
       {/* -------------------------------------------------------- connect */}
       <section className="connect" id="connect" data-nav="dark">
         <div className="checker checker-hero" aria-hidden="true" />
-        <LiveChecker a="#4d1b24" b="#2b1310" />
         <div className="connect-inner">
           <h2>
             Let&rsquo;s <span>connect</span>

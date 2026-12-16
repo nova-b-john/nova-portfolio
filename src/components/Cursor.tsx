@@ -58,12 +58,11 @@ export default function Cursor() {
         }
       }
 
-      // hover state — skip topnav so difference-blend doesn't recolor the links
+      // hover state
       const t = e.target as Element | null
       const hit = t?.closest('a, button, [data-cursor-label]') as HTMLElement | null
-      const skip = !!hit?.closest('.topnav')
       const text = (t?.closest('[data-cursor-label]') as HTMLElement | null)?.dataset.cursorLabel || ''
-      r.classList.toggle('is-hover', !!hit && !skip)
+      r.classList.toggle('is-hover', !!hit)
       r.classList.toggle('has-label', !!text)
       l.textContent = text
     }
