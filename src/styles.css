@@ -67,17 +67,17 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
   padding: 14px var(--pad);
   color: var(--cream);
   pointer-events: none;
-  background: #541623;
+  background: transparent;
   border-bottom: 0;
   box-shadow: none;
   transform: translateY(0);
-  transition: transform .45s cubic-bezier(.2, .7, .2, 1), color .3s ease, background .3s ease;
+  transition: transform .45s cubic-bezier(.2, .7, .2, 1), color .3s ease;
 }
 .bar > * { pointer-events: auto; }
 .bar.is-hidden { transform: translateY(calc(-100% - 8px)); pointer-events: none; }
 .bar.light {
-  color: var(--cream);
-  background: #541623;
+  color: var(--maroon);
+  background: transparent;
 }
 .logo { font-family: var(--logo); font-size: clamp(30px, 3.2vw, 46px); letter-spacing: -.03em; line-height: 1; }
 .burger { width: 40px; height: 28px; display: grid; align-content: center; gap: 7px; }
