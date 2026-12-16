@@ -235,12 +235,12 @@ export default function App() {
       </section>
 
       <footer className="footer" data-nav="dark">
-        <div>
+        <div className="foot-big" aria-hidden="true">nova.</div>
+        <div className="footer-links">
           <a href="#">LinkedIn</a>
           <a href="#">Instagram</a>
           <a href="#top">Back to top</a>
         </div>
-        <div className="foot-big" aria-hidden="true">nova.</div>
       </footer>
     </>
   )
