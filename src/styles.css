@@ -114,34 +114,7 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 .about-copy p:not(.script) { font-size: 14px; line-height: 1.6; margin-top: 10px; }
 .about-copy h3 { font-family: var(--serif); font-weight: 400; font-size: 22px; margin-top: 22px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 24px; }
-.chips li {
-  position: relative; isolation: isolate; overflow: hidden;
-  border: 1px solid var(--wine); color: var(--wine);
-  background: var(--cream); border-radius: 999px; padding: 7px 14px; font-size: 12px; font-weight: 500;
-}
-.chips li::before {
-  content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
-  background: linear-gradient(
-    110deg,
-    transparent 0%,
-    transparent 35%,
-    rgba(253, 249, 181, .95) 48%,
-    rgba(169, 199, 251, .75) 55%,
-    rgba(251, 195, 166, .9) 62%,
-    transparent 75%,
-    transparent 100%
-  );
-  background-size: 220% 100%;
-  animation: chip-shine 4.8s ease-in-out infinite;
-}
-.chips li:nth-child(2)::before { animation-delay: .7s; }
-.chips li:nth-child(3)::before { animation-delay: 1.4s; }
-.chips li:nth-child(4)::before { animation-delay: 2.1s; }
-@keyframes chip-shine {
-  0%, 18% { background-position: 120% 0; opacity: .55; }
-  42%, 58% { background-position: 0% 0; opacity: 1; }
-  82%, 100% { background-position: -120% 0; opacity: .55; }
-}
+.chips li { border: 1px solid var(--wine); background: var(--cream); border-radius: 999px; padding: 6px 13px; font-size: 12px; }
 .pill { display: inline-block; background: #541623; color: var(--cream); border-radius: 999px; padding: 13px 40px; font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
 .pill:hover { filter: brightness(1.08); }
 /* ---------- flow (sticky stacked panels) ---------- */
@@ -415,7 +388,6 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 @media (prefers-reduced-motion: reduce) {
   .d-burst, .hero-title .row { animation: none !important; }
   .aside-card, .aside-card:hover { transition: none; transform: none; }
-  .chips li::before { animation: none; background-position: 0% 0; opacity: .85; }
   .bar { transition: color .3s ease, background .3s ease, border-color .3s ease; }
   .bar.is-hidden { transform: translateY(0); opacity: 0; }
 }
