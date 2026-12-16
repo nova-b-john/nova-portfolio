@@ -166,17 +166,6 @@ export default function App() {
           <img src={lilies} alt="" />
         </div>
         <div className="about-panel">
-          <div className="seal" aria-hidden="true">
-            <svg viewBox="0 0 200 200">
-              <defs>
-                <path id="seal-ring" d="M100,100 m-70,0 a70,70 0 1,1 140,0 a70,70 0 1,1 -140,0" />
-              </defs>
-              <text textLength="436" lengthAdjust="spacing">
-                <textPath href="#seal-ring" textLength="436" lengthAdjust="spacing">PRODUCT DESIGNER · KERALA, INDIA · </textPath>
-              </text>
-              <text className="seal-mark" x="100" y="118" textAnchor="middle">nb</text>
-            </svg>
-          </div>
           <div className="about-copy">
             <p className="script">problem first, pixels second</p>
             <h2>I work on SaaS, business software and AI products that people can actually use.</h2>
