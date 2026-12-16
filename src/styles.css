@@ -112,6 +112,35 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 .about-copy .script { font-family: 'Nothing You Could Do', cursive; font-size: clamp(20px, 2vw, 28px); transform: rotate(-2deg); margin: 0 0 8px 26px; }
 .about-copy h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(18px, 2vw, 28px); line-height: 1.32; letter-spacing: -.01em; margin-bottom: 18px; }
 .about-copy p:not(.script) { font-size: 14px; line-height: 1.6; margin-top: 10px; }
+
+/* Hand-drawn scribble highlight — boils in place (no travel) */
+.scribble-hl {
+  position: relative;
+  display: inline;
+  padding: .06em .14em;
+  margin: 0 -.04em;
+  color: inherit;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  background-color: transparent;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  animation: scribble-boil .42s steps(1, end) infinite;
+}
+@supports not (box-decoration-break: clone) {
+  .scribble-hl { background-color: #f2a9bc; }
+}
+@keyframes scribble-boil {
+  0%, 100% {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 48' preserveAspectRatio='none'%3E%3Cpath fill='%23f2a9bc' d='M4.2 10.5c18-5.2 46-7.8 78-7.2 36 .7 72 3.8 106 2.4 12-.5 28 1.2 42 5.6 3.2 1 6.8 6.2 5.1 11.4-2.2 6.8-1.4 14.2.6 20.2 1.4 4.2-1.8 8.6-6.4 9.2-22 2.8-54 1.4-86 2.6-38 1.4-74-1.2-108-3.8-10-.8-22 1.4-30-3.2-3.2-1.8-4.6-7.4-2.8-11.2 2.6-5.6 1.2-12.4-1.1-17.8-1.4-3.2.6-7.2 3.8-8.2z'/%3E%3C/svg%3E");
+  }
+  33% {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 48' preserveAspectRatio='none'%3E%3Cpath fill='%23f2a9bc' d='M5.8 8.2c22-3.4 52-6.6 84-5.4 34 1.2 68 2.2 100 4.8 14 1.2 30-.6 40 4.2 2.6 1.2 5.4 5.8 4.2 10.2-1.6 5.8-3.2 12.6-1.1 18.4 1.6 4.4.2 9.2-4.6 10.4-24 3.2-56-.4-88 1.2-40 2-78 3.4-112 .6-9-.8-20 2.2-28-2.4-3.4-2-5.2-7.8-3-11.6 2.8-4.8 3.6-11.2 1.4-16.6-1.6-3.8.4-8.4 4.1-9.4z'/%3E%3C/svg%3E");
+  }
+  66% {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 48' preserveAspectRatio='none'%3E%3Cpath fill='%23f2a9bc' d='M3.4 11.8c20-6.4 50-5.8 82-6.8 38-1.2 74 4.6 110 3.2 14-.6 29 2.4 39 6.8 2.4 1.1 5.8 4.6 4.8 9.4-1.4 6.6.8 13.8-1.8 19.8-1.6 3.8-4.8 7.6-9.2 7.2-26-2.2-58 2.6-90 1.4-36-1.4-72-4.2-106-2.2-11 .6-23-1.8-30-5.8-2.8-1.6-4.2-6.6-2.4-10.4 2.4-5.2.6-12.8 2.2-18.4 1.2-4.2-1.2-7.6 3-9.2z'/%3E%3C/svg%3E");
+  }
+}
 .about-copy h3 { font-family: var(--serif); font-weight: 400; font-size: 22px; margin-top: 22px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 24px; }
 .chips li { border: 1px solid var(--wine); background: var(--cream); border-radius: 999px; padding: 6px 13px; font-size: 12px; }
@@ -390,6 +419,10 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
   .aside-card, .aside-card:hover { transition: none; transform: none; }
   .bar { transition: color .3s ease, background .3s ease, border-color .3s ease; }
   .bar.is-hidden { transform: translateY(0); opacity: 0; }
+  .scribble-hl {
+    animation: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 48' preserveAspectRatio='none'%3E%3Cpath fill='%23f2a9bc' d='M4.2 10.5c18-5.2 46-7.8 78-7.2 36 .7 72 3.8 106 2.4 12-.5 28 1.2 42 5.6 3.2 1 6.8 6.2 5.1 11.4-2.2 6.8-1.4 14.2.6 20.2 1.4 4.2-1.8 8.6-6.4 9.2-22 2.8-54 1.4-86 2.6-38 1.4-74-1.2-108-3.8-10-.8-22 1.4-30-3.2-3.2-1.8-4.6-7.4-2.8-11.2 2.6-5.6 1.2-12.4-1.1-17.8-1.4-3.2.6-7.2 3.8-8.2z'/%3E%3C/svg%3E");
+  }
 }
 
 /* ---------- custom cursor ---------- */
