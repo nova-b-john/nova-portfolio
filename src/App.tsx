@@ -1,6 +1,9 @@
 import { lazy, Suspense, useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react'
-import { KokoArt, LazzaArt, D2DArt, VQArt } from './art/CardArt'
 import lilies from './assets/lilies.jpg'
+import softLaunch from './assets/work/soft-launch.png'
+import romanceBookish from './assets/work/romance-bookish.png'
+import goCompare from './assets/work/go-compare.jpg'
+import groovyClub from './assets/work/groovy-club.png'
 import Flow from './components/Flow'
 import Cursor from './components/Cursor'
 
@@ -25,10 +28,10 @@ function LiveChecker({ a, b }: { a?: string; b?: string }) {
 }
 
 const projects = [
-  { title: 'Koko Spices', lines: ['People, plots', 'and paperwork', 'on one estate'] as const, art: <KokoArt /> },
-  { title: 'Lazza', lines: ['From the floor', 'to the office', 'in one system'] as const, art: <LazzaArt /> },
-  { title: 'D2D', lines: ['Plan, track', 'and hand over', 'every delivery'] as const, art: <D2DArt /> },
-  { title: 'VQ Buildware', lines: ['One product', 'for worker, owner', 'and retailer'] as const, art: <VQArt /> },
+  { title: 'Soft Launch', lines: ['A collective', 'of emerging', 'artists'] as const, cover: softLaunch },
+  { title: 'Romance Bookish', lines: ['For the stories', "you can't", 'shut up about'] as const, cover: romanceBookish },
+  { title: 'Go.Compare', lines: ['Travel insurance', 'without the', 'turmoil'] as const, cover: goCompare },
+  { title: 'Groovy Club', lines: ['Keep it cool', 'let the good', 'music roll'] as const, cover: groovyClub },
 ]
 
 /** Checkerboard cells: text | art on even rows, art | text on odd rows. */
@@ -245,7 +248,7 @@ export default function App() {
               </a>
             ) : (
               <div key={cell.key} className="work-cell work-cell-art" aria-hidden="true">
-                {cell.project.art}
+                <img src={cell.project.cover} alt="" />
               </div>
             ),
           )}
