@@ -136,7 +136,7 @@ export default function App() {
       {/* ---------------------------------------------------------- hero */}
       <section className="hero" id="top" data-nav="dark">
         <div className="checker checker-hero" aria-hidden="true" />
-        <LiveChecker a="#335c67" b="#9e2a2b" />
+        <LiveChecker a="#4d1b24" b="#2b1310" />
         <h1 className="hero-title">
           <span className="row r1">I find the</span>
           <span className="row r2">
@@ -256,7 +256,7 @@ export default function App() {
       {/* -------------------------------------------------------- connect */}
       <section className="connect" id="connect" data-nav="dark">
         <div className="checker checker-hero" aria-hidden="true" />
-        <LiveChecker a="#335c67" b="#9e2a2b" />
+        <LiveChecker a="#4d1b24" b="#2b1310" />
         <div className="connect-inner">
           <h2>
             Let&rsquo;s <span>connect</span>

@@ -37,7 +37,7 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
   position: absolute; inset: 0; z-index: 0;
   background: repeating-conic-gradient(var(--pink) 0 25%, var(--orange) 0 50%) 0 0 / clamp(46px, 5.6vw, 92px) clamp(84px, 10.4vw, 170px);
 }
-.checker-hero { background: repeating-conic-gradient(#335c67 0 25%, #9e2a2b 0 50%) 0 0 / clamp(46px, 5.6vw, 92px) clamp(84px, 10.4vw, 170px); }
+.checker-hero { background: repeating-conic-gradient(#4d1b24 0 25%, #2b1310 0 50%) 0 0 / clamp(46px, 5.6vw, 92px) clamp(84px, 10.4vw, 170px); }
 .checker-gl-wrap { position: absolute; inset: 0; z-index: 0; }
 .checker-gl-wrap canvas { display: block; width: 100% !important; height: 100% !important; }
 .eyebrow { font-family: var(--sans); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; opacity: .8; }
