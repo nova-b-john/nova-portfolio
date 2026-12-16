@@ -1,11 +1,9 @@
-import { lazy, Suspense, useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react'
 import lilies from './assets/lilies.jpg'
-import softLaunch from './assets/work/soft-launch.png'
-import romanceBookish from './assets/work/romance-bookish.png'
-import goCompare from './assets/work/go-compare.jpg'
-import groovyClub from './assets/work/groovy-club.png'
+import { projects, projectBySlug, type Project } from './data/projects'
 import Flow from './components/Flow'
 import Cursor from './components/Cursor'
+import ProjectDetail from './components/ProjectDetail'
 
 const CheckerGL = lazy(() => import('./components/CheckerGL'))
 
@@ -27,16 +25,14 @@ function LiveChecker({ a, b }: { a?: string; b?: string }) {
   ) : null
 }
 
-const projects = [
-  { title: 'Soft Launch', lines: ['A collective', 'of emerging', 'artists'] as const, cover: softLaunch },
-  { title: 'Romance Bookish', lines: ['For the stories', "you can't", 'shut up about'] as const, cover: romanceBookish },
-  { title: 'Go.Compare', lines: ['Travel insurance', 'without the', 'turmoil'] as const, cover: goCompare },
-  { title: 'Groovy Club', lines: ['Keep it cool', 'let the good', 'music roll'] as const, cover: groovyClub },
-]
+function slugFromHash() {
+  const m = window.location.hash.match(/^#work\/([a-z0-9-]+)/i)
+  return m?.[1] ?? null
+}
 
 /** Checkerboard cells: text | art on even rows, art | text on odd rows. */
 function workCells(cols: number) {
-  const cells: { key: string; kind: 'text' | 'art'; project: (typeof projects)[number] }[] = []
+  const cells: { key: string; kind: 'text' | 'art'; project: Project }[] = []
   projects.forEach((project, i) => {
     let textFirst = true
     if (cols <= 1) textFirst = true
@@ -44,11 +40,11 @@ function workCells(cols: number) {
     else textFirst = Math.floor((i * 2) / cols) % 2 === 0
 
     if (textFirst) {
-      cells.push({ key: `${project.title}-text`, kind: 'text', project })
-      cells.push({ key: `${project.title}-art`, kind: 'art', project })
+      cells.push({ key: `${project.slug}-text`, kind: 'text', project })
+      cells.push({ key: `${project.slug}-art`, kind: 'art', project })
     } else {
-      cells.push({ key: `${project.title}-art`, kind: 'art', project })
-      cells.push({ key: `${project.title}-text`, kind: 'text', project })
+      cells.push({ key: `${project.slug}-art`, kind: 'art', project })
+      cells.push({ key: `${project.slug}-text`, kind: 'text', project })
     }
   })
   return cells
@@ -141,6 +137,46 @@ export default function App() {
   const [theme, setTheme] = useState<'dark' | 'light'>('dark')
   const [navHidden, setNavHidden] = useState(false)
   const [workCols, setWorkCols] = useState(4)
+  const [activeSlug, setActiveSlug] = useState<string | null>(() =>
+    typeof window !== 'undefined' ? slugFromHash() : null,
+  )
+  const [returnHash, setReturnHash] = useState<string | null>(null)
+
+  const activeProject = projectBySlug(activeSlug)
+
+  const openProject = useCallback((slug: string) => {
+    setMenu(false)
+    setActiveSlug(slug)
+    const next = `#work/${slug}`
+    if (window.location.hash !== next) window.location.hash = next
+  }, [])
+
+  const closeProject = useCallback((hash = '#work') => {
+    setActiveSlug(null)
+    setReturnHash(hash)
+    const path = `${window.location.pathname}${window.location.search}${hash}`
+    window.history.pushState(null, '', path)
+  }, [])
+
+  useEffect(() => {
+    if (activeSlug || !returnHash) return
+    const id = returnHash.replace('#', '')
+    const el = document.getElementById(id)
+    el?.scrollIntoView({ behavior: 'instant' as ScrollBehavior })
+    setReturnHash(null)
+  }, [activeSlug, returnHash])
+
+  useEffect(() => {
+    const sync = () => setActiveSlug(slugFromHash())
+    window.addEventListener('hashchange', sync)
+    return () => window.removeEventListener('hashchange', sync)
+  }, [])
+
+  useEffect(() => {
+    document.title = activeProject
+      ? `${activeProject.title} — Nova B. John`
+      : 'Nova B. John — Product Designer'
+  }, [activeProject])
 
   useEffect(() => {
     const mqTablet = window.matchMedia('(max-width: 860px)')
@@ -186,7 +222,7 @@ export default function App() {
     update()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
-  }, [])
+  }, [activeSlug])
 
   useEffect(() => {
     document.body.style.overflow = menu ? 'hidden' : ''
@@ -206,6 +242,60 @@ export default function App() {
   }, [menu])
 
   const go = () => setMenu(false)
+
+  if (activeProject) {
+    return (
+      <>
+        <Cursor />
+        <header className={`bar dark${navHidden && !menu ? ' is-hidden' : ''}`}>
+          <a
+            className="logo"
+            href="#top"
+            onClick={(e) => {
+              e.preventDefault()
+              closeProject('#top')
+            }}
+          >
+            nova.
+          </a>
+          <nav className="topnav" aria-label="Primary">
+            <a href="#top" onClick={(e) => { e.preventDefault(); closeProject('#top') }}>Home</a>
+            <a href="#work" onClick={(e) => { e.preventDefault(); closeProject('#work') }}>Work</a>
+            <a href="#process" onClick={(e) => { e.preventDefault(); closeProject('#process') }}>Process</a>
+            <a href="#about" onClick={(e) => { e.preventDefault(); closeProject('#about') }}>About</a>
+            <a href="#connect" onClick={(e) => { e.preventDefault(); closeProject('#connect') }}>Contact</a>
+          </nav>
+          <button className="burger" aria-label={menu ? 'Close menu' : 'Open menu'} aria-expanded={menu} onClick={() => setMenu(!menu)}>
+            <span /><span /><span />
+          </button>
+        </header>
+
+        <nav className={`menu${menu ? ' open' : ''}`} aria-label="Primary" aria-hidden={!menu}>
+          <a href="#top" onClick={(e) => { e.preventDefault(); closeProject('#top') }}>Home</a>
+          <a href="#work" onClick={(e) => { e.preventDefault(); closeProject('#work') }}>Work</a>
+          <a href="#connect" onClick={(e) => { e.preventDefault(); closeProject('#connect') }}>Contact</a>
+        </nav>
+
+        <ProjectDetail
+          project={activeProject}
+          onClose={() => closeProject('#work')}
+          onOpen={openProject}
+        />
+
+        <footer className="footer" data-nav="dark">
+          <div className="foot-brand">
+            <div className="foot-big" aria-hidden="true">nova.</div>
+            <p className="foot-copy">All rights reserved © {new Date().getFullYear()}</p>
+          </div>
+          <div className="footer-links">
+            <a href="#">LinkedIn</a>
+            <a href="#">Instagram</a>
+            <button type="button" onClick={() => closeProject('#work')}>Back to work</button>
+          </div>
+        </footer>
+      </>
+    )
+  }
 
   return (
     <>
@@ -257,9 +347,13 @@ export default function App() {
               <a
                 key={cell.key}
                 className="work-cell work-cell-text"
-                href="#connect"
+                href={`#work/${cell.project.slug}`}
                 data-cursor-label="View"
                 aria-label={cell.project.title}
+                onClick={(e) => {
+                  e.preventDefault()
+                  openProject(cell.project.slug)
+                }}
               >
                 <p className="work-lines">
                   <span>{cell.project.lines[0]}</span>
@@ -269,9 +363,19 @@ export default function App() {
                 <span className="work-arrow" aria-hidden="true">→</span>
               </a>
             ) : (
-              <div key={cell.key} className="work-cell work-cell-art" aria-hidden="true">
+              <a
+                key={cell.key}
+                className="work-cell work-cell-art"
+                href={`#work/${cell.project.slug}`}
+                data-cursor-label="View"
+                aria-label={cell.project.title}
+                onClick={(e) => {
+                  e.preventDefault()
+                  openProject(cell.project.slug)
+                }}
+              >
                 <img src={cell.project.cover} alt="" />
-              </div>
+              </a>
             ),
           )}
         </div>
