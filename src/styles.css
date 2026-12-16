@@ -171,7 +171,7 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 
 /* ---------- after hours ---------- */
 .aside {
-  background: #541623; color: var(--cream); padding: clamp(64px, 8vw, 120px) var(--pad);
+  background: #59132b; color: var(--cream); padding: clamp(64px, 8vw, 120px) var(--pad);
   position: relative; z-index: 3; overflow-x: clip; overflow-y: visible;
 }
 .aside-intro {
