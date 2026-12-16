@@ -241,25 +241,11 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
   padding: clamp(88px, 12vw, 120px) var(--pad) clamp(48px, 6vw, 80px);
   position: relative; z-index: 3;
 }
-.pd-top {
-  display: flex; align-items: center; justify-content: space-between; gap: 16px;
-  margin-bottom: clamp(28px, 4vw, 48px); flex-wrap: wrap;
-}
-.pd-back {
-  font-family: var(--sans); font-size: 13px; font-weight: 600;
-  letter-spacing: .08em; text-transform: uppercase;
-  color: var(--cream); opacity: .75; transition: opacity .2s ease;
-}
-.pd-back:hover { opacity: 1; }
-.pd-services {
-  font-family: var(--sans); font-size: 12px; font-weight: 600;
-  letter-spacing: .14em; text-transform: uppercase; opacity: .7;
-}
-.pd-hero { max-width: 18ch; margin-bottom: clamp(28px, 4vw, 52px); }
+.pd-hero { margin-bottom: clamp(28px, 4vw, 52px); }
 .pd-title {
   font-family: var(--serif); font-weight: 400;
   font-size: clamp(48px, 9vw, 120px); line-height: .92; letter-spacing: -.02em;
-  color: var(--cream); margin: 0 0 14px;
+  color: var(--cream); margin: 0 0 14px; white-space: nowrap;
 }
 .pd-tagline {
   font-family: var(--sans); font-size: clamp(14px, 1.4vw, 18px);

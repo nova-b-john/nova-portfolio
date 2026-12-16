@@ -3,11 +3,10 @@ import { nextProject, type Project } from '../data/projects'
 
 type Props = {
   project: Project
-  onClose: () => void
   onOpen: (slug: string) => void
 }
 
-export default function ProjectDetail({ project, onClose, onOpen }: Props) {
+export default function ProjectDetail({ project, onOpen }: Props) {
   const next = nextProject(project.slug)
 
   useEffect(() => {
@@ -16,13 +15,6 @@ export default function ProjectDetail({ project, onClose, onOpen }: Props) {
 
   return (
     <article className="pd" data-nav="dark">
-      <div className="pd-top">
-        <button type="button" className="pd-back" onClick={onClose}>
-          ← All work
-        </button>
-        <p className="pd-services">{project.services.join(' · ')}</p>
-      </div>
-
       <header className="pd-hero">
         <h1 className="pd-title">{project.title}</h1>
         <p className="pd-tagline">
