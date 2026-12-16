@@ -2,8 +2,8 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
 
-/* Interactive checkerboard: the cursor bulges the grid, flips the tiles around it,
-   and clicks send a shockwave through the pattern. Drawn in a single fragment shader. */
+/* Interactive checkerboard: the cursor bulges the grid, and clicks send a shockwave
+   through the pattern. Drawn in a single fragment shader. */
 
 const vert = /* glsl */ `
 varying vec2 vUv;
@@ -45,10 +45,7 @@ void main(){
   }
 
   vec2 cell = floor(p / uCell);
-  vec2 center = (cell + 0.5) * uCell;
-  float flipR = 70.0 + 120.0*uAmp;
-  float flip = 1.0 - smoothstep(flipR - 1.0, flipR, length(center - uMouse));
-  float par = abs(mod(cell.x + cell.y, 2.0) - flip);
+  float par = mod(cell.x + cell.y, 2.0);
 
   vec3 col = mix(uColA, uColB, par);
   gl_FragColor = linearToOutputTexel(vec4(col, 1.0));
