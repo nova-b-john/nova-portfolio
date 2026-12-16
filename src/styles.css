@@ -67,20 +67,17 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
   padding: 14px var(--pad);
   color: var(--cream);
   pointer-events: none;
-  background: linear-gradient(180deg, rgba(255, 255, 255, .18), rgba(255, 255, 255, .05));
+  background: #541623;
   border-bottom: 0;
-  box-shadow: 0 8px 32px rgba(20, 0, 4, .12), inset 0 1px 0 rgba(255, 255, 255, .28);
-  backdrop-filter: blur(22px) saturate(1.6);
-  -webkit-backdrop-filter: blur(22px) saturate(1.6);
+  box-shadow: none;
   transform: translateY(0);
-  transition: transform .45s cubic-bezier(.2, .7, .2, 1), color .3s ease, background .3s ease, border-color .3s ease, box-shadow .3s ease;
+  transition: transform .45s cubic-bezier(.2, .7, .2, 1), color .3s ease, background .3s ease;
 }
 .bar > * { pointer-events: auto; }
 .bar.is-hidden { transform: translateY(calc(-100% - 8px)); pointer-events: none; }
 .bar.light {
-  color: var(--maroon);
-  background: linear-gradient(180deg, rgba(255, 243, 230, .72), rgba(255, 243, 230, .36));
-  box-shadow: 0 8px 28px rgba(74, 20, 38, .1), inset 0 1px 0 rgba(255, 255, 255, .65);
+  color: var(--cream);
+  background: #541623;
 }
 .logo { font-family: var(--logo); font-size: clamp(30px, 3.2vw, 46px); letter-spacing: -.03em; line-height: 1; }
 .burger { width: 40px; height: 28px; display: grid; align-content: center; gap: 7px; }
