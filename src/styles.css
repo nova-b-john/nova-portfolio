@@ -217,7 +217,7 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
   .hero-title .r1 { white-space: nowrap; }
   .panel h3 { font-size: calc((100vw - 2 * var(--pad)) / 6); }
   .hero-title .r2 { grid-template-columns: 1fr; gap: 14px; }
-  .hero-title .small { justify-self: start; font-size: .36em; }
+  .hero-title .small { justify-self: start; font-size: .44em; }
   .connect-inner h2, .connect-inner p { padding-left: 0; padding-right: 0; }
   .foot-big { font-size: calc((100vw - 2 * var(--pad)) / 3.1); }
 }
