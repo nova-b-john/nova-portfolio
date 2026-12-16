@@ -217,28 +217,31 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 }
 .aside-deck {
   display: flex; align-items: flex-end; justify-content: center;
-  gap: clamp(10px, 1.2vw, 18px); min-height: 0; padding: 20px 0 28px;
+  gap: 0; min-height: 0; padding: 20px 0 28px;
 }
 .aside-card {
   /* Base width; --scale makes each card irregular like the reference */
-  --card-w: calc(clamp(220px, 17.5vw, 280px) * var(--scale, 1));
+  --card-w: calc(clamp(240px, 20vw, 320px) * var(--scale, 1));
   width: var(--card-w); min-width: var(--card-w); height: auto;
   flex: 0 0 auto; display: flex; flex-direction: column;
   padding: 18px 16px 14px; border-radius: 12px; box-sizing: border-box;
   color: #2a1016; box-shadow: 0 14px 28px rgba(0, 0, 0, .32);
   transform: rotate(var(--tilt, 0deg)) translateY(0);
   transition: transform .35s cubic-bezier(.2, .7, .2, 1), box-shadow .35s ease;
-  position: relative; z-index: 1;
+  /* Pull neighbors in so corners kiss / slightly overlap */
+  margin-left: -18px;
+  position: relative;
 }
-.aside-card:nth-child(1) { margin-bottom: 36px; }
-.aside-card:nth-child(2) { margin-bottom: 4px; }
-.aside-card:nth-child(3) { margin-bottom: 40px; }
-.aside-card:nth-child(4) { margin-bottom: 10px; }
-.aside-card:nth-child(5) { margin-bottom: 28px; }
+.aside-card:first-child { margin-left: 0; }
+.aside-card:nth-child(1) { margin-bottom: 42px; z-index: 1; }
+.aside-card:nth-child(2) { margin-bottom: 4px; z-index: 3; }
+.aside-card:nth-child(3) { margin-bottom: 48px; z-index: 2; }
+.aside-card:nth-child(4) { margin-bottom: 10px; z-index: 4; }
+.aside-card:nth-child(5) { margin-bottom: 34px; z-index: 1; }
 .aside-card:hover {
   transform: rotate(var(--tilt, 0deg)) translateY(-10px) scale(1.03);
   box-shadow: 0 22px 40px rgba(0, 0, 0, .4);
-  z-index: 2;
+  z-index: 5;
 }
 .aside-card h3 {
   font-family: var(--serif); font-weight: 400;
@@ -390,10 +393,11 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
   }
   .aside-card {
     --card-w: calc(min(280px, 78vw) * var(--scale, 1));
-    scroll-snap-align: center; margin-bottom: 0 !important;
+    scroll-snap-align: center; margin-bottom: 0 !important; margin-left: -14px;
     align-self: center;
   }
-  .aside-deck { align-items: center; gap: 12px; }
+  .aside-card:first-child { margin-left: 0; }
+  .aside-deck { align-items: center; }
   .pd-meta { grid-template-columns: 1fr 1fr; }
   .pd-story-grid { grid-template-columns: 1fr; }
   .pd-gal-pair { grid-template-columns: 1fr; }
