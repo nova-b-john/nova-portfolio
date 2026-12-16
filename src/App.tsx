@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useMemo, useState, type ReactNode } from 'react'
-import { KokoArt, LazzaArt, D2DArt, VQArt, HostelArt, JeevaArt, FrameArt } from './art/CardArt'
+import { KokoArt, LazzaArt, D2DArt, VQArt, HostelArt, JeevaArt } from './art/CardArt'
+import lilies from './assets/lilies.jpg'
 import Flow from './components/Flow'
 import Cursor from './components/Cursor'
 
@@ -52,7 +53,6 @@ const steps = [
 ]
 
 const aside = ['The messy tabs open, always', 'My winning 3D forest from Figma Jam', 'Anime and movies after hours', 'Vibe coding my own prototypes']
-const skills = ['Product design', 'SaaS', 'Enterprise software', 'Dashboards', 'Internal tools', 'Product audits', 'Redesigns', 'Startup MVPs', 'AI products', 'Prototyping']
 const useful = ['SaaS and enterprise products', 'Dashboards and internal tools', 'Product audits and redesigns', 'Startup MVPs and AI products']
 
 function Marquee({ children, dur = 30, reverse = false, className = '' }: { children: ReactNode; dur?: number; reverse?: boolean; className?: string }) {
@@ -159,17 +159,12 @@ export default function App() {
             <path d="M82 70 L134 100 L82 130 Z" fill="#5c0008" />
           </svg>
         </a>
-        <Marquee className="band" dur={34}>
-          {skills.map((s, i) => (
-            <span key={i}>{s}<em> — </em></span>
-          ))}
-        </Marquee>
       </section>
 
       {/* --------------------------------------------------------- about */}
       <section className="about" id="about" data-nav="light">
         <div className="about-art">
-          <FrameArt />
+          <img src={lilies} alt="" />
         </div>
         <div className="about-panel">
           <div className="seal" aria-hidden="true">
