@@ -75,25 +75,41 @@ function Ticket({ href, children, tone = 'orange' }: { href: string; children: R
 
 export default function App() {
   const [menu, setMenu] = useState(false)
+  const [theme, setTheme] = useState<'dark' | 'light'>('dark')
   const [navHidden, setNavHidden] = useState(false)
 
   useEffect(() => {
-    let last = window.scrollY
-    const onScroll = () => {
+    let lastY = window.scrollY
+    let ticking = false
+
+    const update = () => {
       const y = window.scrollY
-      if (menu) {
-        setNavHidden(false)
-        last = y
-        return
+      const els = Array.from(document.querySelectorAll<HTMLElement>('[data-nav]'))
+      let t: 'dark' | 'light' = 'dark'
+      for (const el of els) {
+        const r = el.getBoundingClientRect()
+        if (r.top <= 36 && r.bottom > 36) t = el.dataset.nav as 'dark' | 'light'
       }
+      setTheme(t)
+
+      // Linktree-style: hide while scrolling down, reveal while scrolling up
       if (y < 24) setNavHidden(false)
-      else if (y > last + 6) setNavHidden(true)
-      else if (y < last - 6) setNavHidden(false)
-      last = y
+      else if (y > lastY + 4) setNavHidden(true)
+      else if (y < lastY - 4) setNavHidden(false)
+      lastY = y
+      ticking = false
     }
+
+    const onScroll = () => {
+      if (ticking) return
+      ticking = true
+      requestAnimationFrame(update)
+    }
+
+    update()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
-  }, [menu])
+  }, [])
 
   useEffect(() => {
     document.body.style.overflow = menu ? 'hidden' : ''
@@ -107,13 +123,18 @@ export default function App() {
     return () => wide.removeEventListener('change', onChange)
   }, [])
 
+  // keep the bar visible while the mobile menu is open
+  useEffect(() => {
+    if (menu) setNavHidden(false)
+  }, [menu])
+
   const go = () => setMenu(false)
 
   return (
     <>
       <Cursor />
 
-      <header className={`bar${navHidden ? ' bar-hide' : ''}${menu ? ' bar-menu' : ''}`}>
+      <header className={`bar ${menu ? 'dark' : theme}${navHidden && !menu ? ' is-hidden' : ''}`}>
         <a className="logo" href="#top">nova.</a>
         <nav className="topnav" aria-label="Primary">
           <a href="#top">Home</a>
@@ -122,12 +143,9 @@ export default function App() {
           <a href="#about">About</a>
           <a href="#connect">Contact</a>
         </nav>
-        <div className="bar-end">
-          <a className="bar-cta" href="#about">Know About Me</a>
-          <button className="burger" aria-label={menu ? 'Close menu' : 'Open menu'} aria-expanded={menu} onClick={() => setMenu(!menu)}>
-            <span /><span /><span />
-          </button>
-        </div>
+        <button className="burger" aria-label={menu ? 'Close menu' : 'Open menu'} aria-expanded={menu} onClick={() => setMenu(!menu)}>
+          <span /><span /><span />
+        </button>
       </header>
 
       <nav className={`menu${menu ? ' open' : ''}`} aria-label="Primary" aria-hidden={!menu}>
