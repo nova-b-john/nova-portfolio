@@ -178,7 +178,7 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 
 /* ---------- footer ---------- */
 .footer {
-  background: #1a1a1a; color: var(--cream); padding: clamp(12px, 1.6vw, 18px) var(--pad);
+  background: #0f0f0f; color: var(--cream); padding: clamp(12px, 1.6vw, 18px) var(--pad);
   display: flex; align-items: center; justify-content: space-between; gap: clamp(12px, 2.5vw, 24px);
   font-size: 12px; position: relative; z-index: 3; overflow: hidden;
 }
