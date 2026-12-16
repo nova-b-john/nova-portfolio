@@ -193,10 +193,10 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 }
 .aside-card {
   /* Base width; --scale makes each card irregular like the reference */
-  --card-w: calc(clamp(200px, 17vw, 260px) * var(--scale, 1));
+  --card-w: calc(clamp(240px, 20vw, 320px) * var(--scale, 1));
   width: var(--card-w); min-width: var(--card-w); height: auto;
   flex: 0 0 auto; display: flex; flex-direction: column;
-  padding: 16px 14px 12px; border-radius: 12px; box-sizing: border-box;
+  padding: 18px 16px 14px; border-radius: 12px; box-sizing: border-box;
   color: #2a1016; box-shadow: 0 14px 28px rgba(0, 0, 0, .32);
   transform: rotate(var(--tilt, 0deg)) translateY(0);
   transition: transform .35s cubic-bezier(.2, .7, .2, 1), box-shadow .35s ease;
@@ -217,7 +217,7 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 }
 .aside-card h3 {
   font-family: var(--serif); font-weight: 400;
-  font-size: clamp(28px, 2.7vw, 42px); line-height: 1.02; letter-spacing: -.02em;
+  font-size: clamp(32px, 3.1vw, 48px); line-height: 1.02; letter-spacing: -.02em;
   margin: 0 0 16px; flex: 0 0 auto;
 }
 .aside-media {
@@ -270,7 +270,7 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
     min-height: 0; padding: 28px 0 20px; gap: 0;
   }
   .aside-card {
-    --card-w: calc(min(250px, 74vw) * var(--scale, 1));
+    --card-w: calc(min(280px, 78vw) * var(--scale, 1));
     scroll-snap-align: center; margin-bottom: 0 !important; margin-left: -14px;
     align-self: center;
   }
