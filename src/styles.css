@@ -239,7 +239,6 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
 .topnav { display: none; }
 @media (min-width: 1024px) {
   .topnav { display: flex; gap: clamp(24px, 3vw, 48px); }
-  .topnav a { font-family: var(--serif); font-size: 24px; line-height: 1; text-transform: uppercase; padding: 6px 0; border-bottom: 2px solid transparent; transition: border-color .2s ease; }
-  .topnav a:hover, .topnav a:focus-visible { border-bottom-color: currentColor; }
+  .topnav a { font-family: var(--serif); font-size: 24px; line-height: 1; text-transform: uppercase; padding: 6px 0; }
   .burger, .menu { display: none; }
 }
