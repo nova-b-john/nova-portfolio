@@ -189,11 +189,11 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 }
 .aside-deck {
   display: flex; align-items: center; justify-content: center;
-  gap: clamp(8px, 1.1vw, 16px); min-height: clamp(440px, 56vw, 580px); padding: 28px 0 16px;
+  gap: clamp(10px, 1.2vw, 18px); min-height: clamp(480px, 62vw, 680px); padding: 28px 0 16px;
 }
 .aside-card {
   /* Reference proportion: tall ~2:3 card */
-  --card-w: clamp(170px, 15.2vw, 212px);
+  --card-w: clamp(210px, 18.5vw, 280px);
   width: var(--card-w); min-width: var(--card-w); height: calc(var(--card-w) * 1.52);
   flex: 0 0 auto; display: flex; flex-direction: column;
   padding: 18px 14px 12px; border-radius: 10px; box-sizing: border-box;
@@ -213,7 +213,7 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 }
 .aside-card h3 {
   font-family: var(--serif); font-weight: 400;
-  font-size: clamp(18px, 1.45vw, 24px); line-height: 1.02; letter-spacing: -.015em;
+  font-size: clamp(20px, 1.7vw, 28px); line-height: 1.02; letter-spacing: -.015em;
   margin: 0 0 14px; min-height: 3.1em; flex: 0 0 auto;
 }
 .aside-media {
@@ -266,7 +266,7 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
     min-height: 0; padding: 24px 0 18px; gap: 14px;
   }
   .aside-card {
-    --card-w: min(200px, 68vw); scroll-snap-align: center; margin-top: 0 !important;
+    --card-w: min(250px, 74vw); scroll-snap-align: center; margin-top: 0 !important;
   }
 }
 @media (prefers-reduced-motion: reduce) {
