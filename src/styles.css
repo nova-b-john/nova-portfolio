@@ -95,12 +95,12 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 
 /* ---------- hero ---------- */
 .hero { position: relative; min-height: max(100svh, 640px); display: flex; flex-direction: column; background: #2b1310; overflow: hidden; }
-.hero-title { position: relative; z-index: 1; flex: 1; display: flex; flex-direction: column; justify-content: center; padding: clamp(64px, 7vw, 110px) var(--pad) clamp(20px, 3vw, 44px); color: var(--peri); font-family: var(--serif); font-weight: 400; text-transform: uppercase; --fs: clamp(72px, 17.6vw, 330px); }
+.hero-title { position: relative; z-index: 1; flex: 1; display: flex; flex-direction: column; justify-content: center; padding: clamp(64px, 7vw, 110px) var(--pad) clamp(20px, 3vw, 44px); color: var(--cream); font-family: var(--serif); font-weight: 400; text-transform: uppercase; --fs: clamp(72px, 17.6vw, 330px); }
 .hero-title .row { display: block; line-height: .84; letter-spacing: -.015em; }
 .hero-title .r1 { font-size: var(--fs); animation: rise .9s cubic-bezier(.2, .7, .2, 1) both; }
 .hero-title .r2 { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: clamp(14px, 2.4vw, 40px); font-size: var(--fs); animation: rise .9s .12s cubic-bezier(.2, .7, .2, 1) both; }
 .hero-title .big { line-height: .84; }
-.hero-title .small { display: block; border-top: 2px solid var(--peri); border-bottom: 2px solid var(--peri); padding: .05em 0 .02em; font-size: .27em; line-height: .95; white-space: nowrap; letter-spacing: -.01em; }
+.hero-title .small { display: block; border-top: 2px solid var(--cream); border-bottom: 2px solid var(--cream); padding: .05em 0 .02em; font-size: .27em; line-height: .95; white-space: nowrap; letter-spacing: -.01em; }
 .hero-title .small span { display: block; }
 @keyframes rise { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
 /* ---------- about: split art + striped panel ---------- */
@@ -120,7 +120,7 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 /* ---------- flow (sticky stacked panels) ---------- */
 .flow { background: #541623; }
 .flow-head { padding: clamp(30px, 5vw, 80px) var(--pad) clamp(20px, 3vw, 40px); color: var(--cream); }
-.flow-head .mega { color: var(--peri); }
+.flow-head .mega { color: var(--cream); }
 .panels { position: relative; }
 .panel {
   position: sticky; top: calc(56px + var(--i) * 16px); min-height: min(78vh, 680px); border-radius: 30px 30px 0 0; color: var(--maroon);
