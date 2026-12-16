@@ -64,11 +64,11 @@ const steps = [
 ]
 
 const asideCards = [
-  { title: 'The messy tabs, always open', tone: '#86a6d7', rotate: -5, scale: 0.92, visual: 'tabs', ribbon: 'br' },
-  { title: 'Winning 3D forest in Figma Jam', tone: '#f383b5', rotate: 4, scale: 1.08, visual: 'forest', ribbon: 'br' },
-  { title: 'Anime and movies after hours', tone: '#7b7748', rotate: -4, scale: 0.96, visual: 'reel', ribbon: 'br' },
-  { title: 'Vibe coding my prototypes', tone: '#f482b5', rotate: 2, scale: 1.02, visual: 'code', ribbon: 'br' },
-  { title: 'Late-night type experiments', tone: '#e9a93d', rotate: 5, scale: 1.12, visual: 'type', ribbon: 'br' },
+  { title: 'The messy tabs, always open', tone: '#86a6d7', rotate: -6, scale: 0.94, visual: 'tabs', ribbon: 'br' },
+  { title: 'Winning 3D forest in Figma Jam', tone: '#f383b5', rotate: 5, scale: 1.1, visual: 'forest', ribbon: 'br' },
+  { title: 'Anime and movies after hours', tone: '#7b7748', rotate: -5, scale: 0.98, visual: 'reel', ribbon: 'br' },
+  { title: 'Vibe coding my prototypes', tone: '#f482b5', rotate: 3, scale: 1.04, visual: 'code', ribbon: 'br' },
+  { title: 'Late-night type experiments', tone: '#e9a93d', rotate: 7, scale: 1.14, visual: 'type', ribbon: 'br' },
 ] as const
 
 const useful = ['SaaS and enterprise products', 'Dashboards and internal tools', 'Product audits and redesigns', 'Startup MVPs and AI products']
