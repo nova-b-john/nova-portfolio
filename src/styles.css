@@ -121,14 +121,14 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
   aspect-ratio: 168 / 86;
   color: var(--stamp-ink);
   /* Tuck against the “E” in “the” */
-  transform: rotate(-8deg) translate(-8%, -50%);
+  transform: rotate(-8deg) translate(-42%, -50%);
   filter: drop-shadow(3px 5px 0 rgba(0, 0, 0, .35));
   transition: transform .28s cubic-bezier(.2, .7, .2, 1), filter .28s ease;
   animation: stamp-pop .85s .28s cubic-bezier(.2, .7, .2, 1) both;
 }
 .resume-stamp:hover,
 .resume-stamp:focus-visible {
-  transform: rotate(-3deg) translate(-8%, -50%) scale(1.04);
+  transform: rotate(-3deg) translate(-42%, -50%) scale(1.04);
   filter: drop-shadow(4px 7px 0 rgba(0, 0, 0, .4));
   outline: none;
 }
@@ -174,8 +174,8 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
   color: var(--stamp-ink);
 }
 @keyframes stamp-pop {
-  from { transform: rotate(-8deg) translate(-8%, -20%) scale(.92); opacity: 0; }
-  to { transform: rotate(-8deg) translate(-8%, -50%); opacity: 1; }
+  from { transform: rotate(-8deg) translate(-42%, -20%) scale(.92); opacity: 0; }
+  to { transform: rotate(-8deg) translate(-42%, -50%); opacity: 1; }
 }
 /* ---------- about: split art + striped panel ---------- */
 .about { display: grid; grid-template-columns: 1fr 1fr; min-height: max(100svh, 680px); color: var(--wine); }
@@ -682,11 +682,11 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
     top: 50%;
     right: 0;
     width: 120px;
-    transform: rotate(-6deg) translate(-12%, -50%);
+    transform: rotate(-6deg) translate(-48%, -50%);
   }
   .resume-stamp:hover,
   .resume-stamp:focus-visible {
-    transform: rotate(-2deg) translate(-12%, -50%) scale(1.04);
+    transform: rotate(-2deg) translate(-48%, -50%) scale(1.04);
   }
   .resume-stamp-copy { font-size: 14px; }
   .connect-inner h2, .connect-inner p { padding-left: 0; padding-right: 0; }
