@@ -464,6 +464,7 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
   .hero-title .r2 { grid-template-columns: 1fr; gap: 14px; }
   .hero-title .small { justify-self: start; font-size: .56em; line-height: 1.1; }
   .connect-inner h2, .connect-inner p { padding-left: 0; padding-right: 0; }
+  .connect-inner h2 { font-size: clamp(92px, 24vw, 140px); }
   .foot-big { font-size: calc((100vw - 2 * var(--pad)) / 9.5); }
 }
 
