@@ -86,7 +86,7 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 .burger[aria-expanded='true'] span:nth-child(2) { opacity: 0; }
 .burger[aria-expanded='true'] span:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
 .menu {
-  position: fixed; inset: 0; z-index: 55; background: var(--plum); display: flex; flex-direction: column; justify-content: center; padding: 0 var(--pad);
+  position: fixed; inset: 0; z-index: 55; background: #541724; display: flex; flex-direction: column; justify-content: center; padding: 0 var(--pad);
   clip-path: circle(0 at calc(100% - 60px) 40px); transition: clip-path .6s cubic-bezier(.7, 0, .2, 1), visibility 0s .6s; visibility: hidden;
 }
 .menu.open { clip-path: circle(150% at calc(100% - 60px) 40px); visibility: visible; transition-delay: 0s; }
