@@ -202,7 +202,7 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 
 /* ---------- after hours ---------- */
 .aside {
-  background: #541623; color: var(--cream); padding: clamp(64px, 8vw, 120px) var(--pad);
+  background: #541623; color: #fff3e5; padding: clamp(64px, 8vw, 120px) var(--pad);
   position: relative; z-index: 3; overflow-x: clip; overflow-y: visible;
 }
 .aside-intro {
@@ -212,11 +212,11 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 .aside-title {
   font-family: var(--serif); font-weight: 400; text-transform: uppercase;
   font-size: clamp(32px, 5.4vw, 72px); line-height: 1.02; letter-spacing: -.02em;
-  color: var(--cream); max-width: 16ch;
+  color: #fff3e5; max-width: 16ch;
 }
 .aside-lead {
   font-family: var(--sans); font-size: clamp(14px, 1.35vw, 18px); line-height: 1.55;
-  color: rgba(255, 243, 230, .88); max-width: 58ch;
+  color: #fff3e5; max-width: 58ch; opacity: .88;
 }
 .aside-deck {
   display: flex; align-items: flex-end; justify-content: center;
