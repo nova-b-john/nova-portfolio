@@ -106,7 +106,6 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 /* Postage-stamp resume CTA — solid fill + perforated cream edge */
 .resume-stamp {
   --stamp-ink: #f4ecc0;
-  --stamp-quote: #7ec8b8;
   position: absolute;
   z-index: 2;
   top: clamp(44%, 50vh, 58%);
@@ -140,23 +139,12 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: center;
+  place-items: center;
   align-self: stretch;
   justify-self: stretch;
-  gap: 4px;
   margin: 10% 9% 9%;
   padding: 0 2px;
   background: transparent;
-}
-.resume-stamp-quote {
-  font-family: var(--serif);
-  font-size: clamp(22px, 2.6vw, 32px);
-  line-height: .7;
-  color: var(--stamp-quote);
-}
-.resume-stamp-quote-end {
-  align-self: center;
 }
 .resume-stamp-copy {
   display: flex;

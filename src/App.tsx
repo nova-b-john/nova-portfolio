@@ -377,7 +377,6 @@ export default function App() {
             <rect x="15" y="14" width="138" height="58" fill="none" stroke="#f4ecc0" strokeOpacity=".35" strokeWidth="1" />
           </svg>
           <span className="resume-stamp-face">
-            <span className="resume-stamp-quote" aria-hidden="true">“</span>
             <span className="resume-stamp-copy">
               <svg className="resume-stamp-icon" viewBox="0 0 24 24" aria-hidden="true">
                 <path
@@ -387,7 +386,6 @@ export default function App() {
               </svg>
               <span>resume</span>
             </span>
-            <span className="resume-stamp-quote resume-stamp-quote-end" aria-hidden="true">”</span>
           </span>
         </a>
       </section>
