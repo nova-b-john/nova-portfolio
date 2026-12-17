@@ -68,9 +68,7 @@ export default function Flow({ steps }: { steps: Step[] }) {
         }
 
         const next = panels[i + 1]
-        /* Phone only skips cover animation; tablet keeps desktop sticky stack */
-        const phone = window.matchMedia('(max-width: 600px)').matches
-        if (next && !phone) {
+        if (next) {
           const stickyTop = 56 + (i + 1) * 16
           const st = { trigger: next, start: 'top bottom', end: `top ${stickyTop}px`, scrub: true, invalidateOnRefresh: true }
           /* Scale inner face — keeps sticky panel flush so no maroon gap shows between cards */

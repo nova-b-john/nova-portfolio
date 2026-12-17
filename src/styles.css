@@ -467,39 +467,36 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
   .about-panel { padding-top: 40px; padding-inline: var(--pad); }
   .about-copy .script { margin-left: 0; }
   .about-copy h2 { font-size: clamp(18px, 4.8vw, 24px); }
-  /* Phone: static stack — no sticky scroll interaction */
+  /* Phone: same sticky scroll stack as desktop/tablet */
   .panel {
-    position: relative;
-    top: auto;
-    min-height: 0;
-    height: auto;
-    box-shadow: none;
-    margin-top: -28px;
-    overflow: visible;
+    min-height: min(70vh, 560px);
+    margin-top: -1px;
   }
-  .panel:first-child { margin-top: 0; }
   .panel-face {
-    display: grid;
     grid-template-columns: 1fr;
-    gap: 18px;
-    min-height: 0;
-    height: auto;
-    padding-bottom: clamp(40px, 12vw, 64px);
+    grid-template-rows: auto 1fr;
+    gap: 8px;
+    min-height: min(70vh, 560px);
+    padding: clamp(20px, 5vw, 28px) var(--pad);
   }
   .panel-r {
     justify-content: flex-start;
-    gap: 12px;
+    gap: 0;
     padding-top: 0;
-    padding-bottom: 8px;
     min-height: 0;
   }
   .panel-r p {
-    margin-bottom: 4px;
-    font-size: clamp(24px, 5.2vw, 30px);
+    max-width: 22ch;
+    margin-bottom: 0;
+    font-size: clamp(20px, 5vw, 26px);
   }
-  .panel-shade { display: none; }
-  .num-big { display: none; }
-  .flow-prog { display: none; }
+  .num-big {
+    display: inline-block;
+    font-size: clamp(88px, 28vw, 160px);
+    margin-top: auto;
+  }
+  .panel-shade { display: block; }
+  .flow-prog { display: flex; right: 10px; }
   .aside {
     overflow-x: visible;
     padding-left: var(--pad);
