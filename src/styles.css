@@ -478,10 +478,10 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
     max-width: none;
     left: 0;
     right: 0;
-    min-height: min(62vh, 500px);
+    min-height: min(52vh, 420px);
     margin: 0;
-    margin-top: -64px;
-    padding-bottom: 72px;
+    margin-top: -72px;
+    padding-bottom: 80px;
     border-radius: 28px 28px 0 0;
     box-sizing: border-box;
     overflow: hidden;
@@ -493,10 +493,10 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
     position: relative;
     grid-template-columns: 1fr;
     grid-template-rows: auto 1fr;
-    gap: 6px;
+    gap: 4px;
     width: 100%;
-    min-height: min(62vh, 500px);
-    padding: clamp(18px, 4.5vw, 24px) var(--pad) 0;
+    min-height: min(52vh, 420px);
+    padding: clamp(16px, 4vw, 22px) var(--pad) 0;
     transform: none !important;
   }
   .panel-r {
