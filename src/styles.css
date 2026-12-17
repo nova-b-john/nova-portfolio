@@ -473,11 +473,12 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
     margin-top: -1px;
   }
   .panel-face {
+    position: relative;
     grid-template-columns: 1fr;
     grid-template-rows: auto 1fr;
     gap: 6px;
     min-height: min(58vh, 460px);
-    padding: clamp(18px, 4.5vw, 24px) var(--pad) clamp(12px, 3vw, 18px);
+    padding: clamp(18px, 4.5vw, 24px) var(--pad) 0;
   }
   .panel-r {
     justify-content: flex-start;
@@ -490,10 +491,17 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
     margin-bottom: 0;
     font-size: clamp(20px, 5vw, 26px);
   }
+  /* Big numeral anchors at the bottom edge — next card clips from here */
   .num-big {
-    display: inline-block;
-    font-size: clamp(88px, 28vw, 160px);
-    margin-top: auto;
+    position: absolute;
+    right: max(4px, calc(var(--pad) - 6px));
+    bottom: 0;
+    margin-top: 0;
+    align-self: auto;
+    font-size: clamp(140px, 48vw, 220px);
+    line-height: 0.72;
+    -webkit-text-stroke-width: 1.5px;
+    z-index: 0;
   }
   .panel-shade { display: block; }
   .flow-prog { display: flex; right: 10px; }
