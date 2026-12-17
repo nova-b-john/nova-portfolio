@@ -68,12 +68,15 @@ export default function Flow({ steps }: { steps: Step[] }) {
         }
 
         const next = panels[i + 1]
-        /* Phone only skips cover animation; tablet keeps desktop sticky stack */
-        const phone = window.matchMedia('(max-width: 600px)').matches
-        if (next && !phone) {
+        if (next) {
           const stickyTop = 56 + (i + 1) * 16
           const st = { trigger: next, start: 'top bottom', end: `top ${stickyTop}px`, scrub: true, invalidateOnRefresh: true }
-          gsap.to(p, { scale: 0.94, transformOrigin: '50% 0%', ease: 'none', immediateRender: false, scrollTrigger: st })
+          const phone = window.matchMedia('(max-width: 600px)').matches
+          const face = p.querySelector('.panel-face')
+          /* Phone: shade only — scale opens maroon side gaps */
+          if (face && !phone) {
+            gsap.to(face, { scale: 0.94, transformOrigin: '50% 0%', ease: 'none', immediateRender: false, scrollTrigger: st })
+          }
           gsap.to(p.querySelector('.panel-shade'), { opacity: 0.5, ease: 'none', immediateRender: false, scrollTrigger: st })
         }
       })
@@ -143,19 +146,21 @@ export default function Flow({ steps }: { steps: Step[] }) {
       <div className="panels">
         {steps.map(([t, d, c], i) => (
           <article className="panel" key={t} style={{ ['--i' as string]: i, background: c }}>
-            <div className="panel-l">
-              <span className="num-small">0{i + 1} / 0{steps.length}</span>
-              <h3 aria-label={t}>
-                {t.split(' ').map((w, k) => (
-                  <span key={k} aria-hidden="true">
-                    <span className="word"><span>{w}</span></span>{' '}
-                  </span>
-                ))}
-              </h3>
-            </div>
-            <div className="panel-r">
-              <p>{d}</p>
-              <span className="num-big" data-n={`0${i + 1}`} aria-hidden="true">0{i + 1}</span>
+            <div className="panel-face">
+              <div className="panel-l">
+                <span className="num-small">0{i + 1} / 0{steps.length}</span>
+                <h3 aria-label={t}>
+                  {t.split(' ').map((w, k) => (
+                    <span key={k} aria-hidden="true">
+                      <span className="word"><span>{w}</span></span>{' '}
+                    </span>
+                  ))}
+                </h3>
+              </div>
+              <div className="panel-r">
+                <p>{d}</p>
+                <span className="num-big" data-n={`0${i + 1}`} aria-hidden="true">0{i + 1}</span>
+              </div>
             </div>
             <span className="panel-shade" aria-hidden="true" />
           </article>

@@ -86,7 +86,7 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 .burger[aria-expanded='true'] span:nth-child(2) { opacity: 0; }
 .burger[aria-expanded='true'] span:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
 .menu {
-  position: fixed; inset: 0; z-index: 55; background: var(--plum); display: flex; flex-direction: column; justify-content: center; padding: 0 var(--pad);
+  position: fixed; inset: 0; z-index: 55; background: #541724; display: flex; flex-direction: column; justify-content: center; padding: 0 var(--pad);
   clip-path: circle(0 at calc(100% - 60px) 40px); transition: clip-path .6s cubic-bezier(.7, 0, .2, 1), visibility 0s .6s; visibility: hidden;
 }
 .menu.open { clip-path: circle(150% at calc(100% - 60px) 40px); visibility: visible; transition-delay: 0s; }
@@ -160,10 +160,18 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 .panels { position: relative; }
 .panel {
   position: sticky; top: calc(56px + var(--i) * 16px); min-height: min(78vh, 680px); border-radius: 30px 30px 0 0; color: var(--maroon);
-  padding: clamp(24px, 4vw, 60px) var(--pad); display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(20px, 4vw, 70px);
   box-shadow: 0 -8px 24px rgba(0, 0, 0, .18);
   margin-top: -1px; z-index: calc(1 + var(--i, 0));
   isolation: isolate;
+  overflow: hidden;
+}
+.panel-face {
+  display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(20px, 4vw, 70px);
+  padding: clamp(24px, 4vw, 60px) var(--pad);
+  min-height: min(78vh, 680px);
+  box-sizing: border-box;
+  transform-origin: 50% 0%;
+  will-change: transform;
 }
 .num-small { font-size: 12px; letter-spacing: .14em; font-weight: 700; }
 .panel h3 { font-family: var(--serif); font-weight: 400; text-transform: uppercase; line-height: .88; font-size: clamp(54px, 9.4vw, 170px); margin-top: 16px; letter-spacing: -.01em; }
@@ -380,23 +388,31 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
   .about-copy { margin: 0; max-width: none; }
   .about-copy h2 { font-size: clamp(16px, 2.2vw, 22px); }
   .work-lines { font-size: clamp(24px, 5vw, 34px); max-width: 16ch; }
-  /* Tablet: same sticky scroll stack as desktop, single column */
+  /* Tablet: sticky stack flush like desktop — no gap between cards */
   .panel {
+    min-height: min(78vh, 680px);
+    margin-top: -1px;
+  }
+  .panel-face {
     grid-template-columns: 1fr;
-    min-height: min(72vh, 640px);
-    gap: 18px;
+    grid-template-rows: auto 1fr;
+    gap: 8px;
+    min-height: min(78vh, 680px);
   }
   .panel-r {
-    justify-content: space-between;
-    gap: 16px;
-    padding-top: 8px;
-    min-height: 180px;
+    justify-content: flex-start;
+    gap: 0;
+    padding-top: 0;
+    min-height: 0;
   }
   .panel-r p {
-    max-width: none;
+    max-width: 28ch;
     font-size: clamp(22px, 3.4vw, 30px);
   }
-  .num-big { font-size: clamp(100px, 22vw, 220px); }
+  .num-big {
+    font-size: clamp(100px, 22vw, 220px);
+    margin-top: auto;
+  }
   /* Tablet: fit all cards in one row — no side scroll */
   .aside {
     overflow-x: visible;
@@ -451,30 +467,63 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
   .about-panel { padding-top: 40px; padding-inline: var(--pad); }
   .about-copy .script { margin-left: 0; }
   .about-copy h2 { font-size: clamp(18px, 4.8vw, 24px); }
-  /* Phone: static stack — no sticky scroll interaction */
-  .panel {
-    min-height: 0;
-    height: auto;
-    box-shadow: none;
-    margin-top: -28px;
-    gap: 18px;
-    padding-bottom: clamp(40px, 12vw, 64px);
+  /* Phone: full-bleed sticky stack — each card extends behind the next */
+  .panels {
+    width: 100%;
+    margin: 0;
+    padding: 0;
   }
-  .panel:first-child { margin-top: 0; }
+  .panel {
+    width: 100%;
+    max-width: none;
+    left: 0;
+    right: 0;
+    min-height: min(52vh, 420px);
+    margin: 0;
+    margin-top: -72px;
+    padding-bottom: 80px;
+    border-radius: 28px 28px 0 0;
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+  .panel:first-child {
+    margin-top: 0;
+  }
+  .panel-face {
+    position: relative;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+    gap: 4px;
+    width: 100%;
+    min-height: min(52vh, 420px);
+    padding: clamp(16px, 4vw, 22px) var(--pad) 0;
+    transform: none !important;
+  }
   .panel-r {
     justify-content: flex-start;
-    gap: 12px;
+    gap: 10px;
     padding-top: 0;
-    padding-bottom: 8px;
     min-height: 0;
   }
   .panel-r p {
-    margin-bottom: 4px;
-    font-size: clamp(24px, 5.2vw, 30px);
+    max-width: 22ch;
+    margin-bottom: 0;
+    font-size: clamp(20px, 5vw, 26px);
   }
-  .panel-shade { display: none; }
-  .num-big { display: none; }
-  .flow-prog { display: none; }
+  /* Big numeral anchors at the bottom edge — next card clips from here */
+  .num-big {
+    position: absolute;
+    right: max(4px, calc(var(--pad) - 6px));
+    bottom: 0;
+    margin-top: 0;
+    align-self: auto;
+    font-size: clamp(140px, 48vw, 220px);
+    line-height: 0.72;
+    -webkit-text-stroke-width: 1.5px;
+    z-index: 0;
+  }
+  .panel-shade { display: block; }
+  .flow-prog { display: flex; right: 10px; }
   .aside {
     overflow-x: visible;
     padding-left: var(--pad);
@@ -491,15 +540,18 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
     width: auto;
     min-width: 0;
     padding: 20px 0 8px;
-    gap: 16px;
+    gap: 12px;
   }
   .aside-card,
+  .aside-card:nth-child(n),
+  .aside-card:nth-child(odd),
   .aside-card:hover {
     --card-w: 100%;
     width: 100%;
     min-width: 0;
     max-width: none;
     margin: 0 !important;
+    margin-bottom: 0 !important;
     align-self: stretch;
     transform: none;
   }
@@ -511,6 +563,15 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
     -webkit-line-clamp: 2;
     overflow: hidden;
   }
+  /* Work text cards: slightly shorter + larger type */
+  .work-cell { aspect-ratio: 4 / 3; }
+  .work-cell-text { padding: 12px 14px 10px; }
+  .work-lines {
+    font-size: clamp(28px, 8.4vw, 34px);
+    line-height: 1.05;
+    max-width: 13ch;
+  }
+  .work-arrow { font-size: 20px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .d-burst, .hero-title .row { animation: none !important; }
