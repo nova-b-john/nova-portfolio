@@ -103,77 +103,99 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 .hero-title .small { display: block; border-top: 2px solid var(--cream); border-bottom: 2px solid var(--cream); padding: .05em 0 .02em; font-size: .27em; line-height: .95; white-space: nowrap; letter-spacing: -.01em; }
 .hero-title .small span { display: block; }
 
-/* Green “sticker” resume CTA — tilted like the reference mark */
-.resume-sticker {
+/* Postage-stamp resume CTA — perforated edge + patterned blue face */
+.resume-stamp {
+  --stamp-blue: #2a4f9c;
+  --stamp-blue-2: #3d6bb8;
+  --stamp-ink: #f4ecc0;
+  --stamp-quote: #7ec8b8;
   position: absolute;
   z-index: 2;
-  /* Sit on the mid-bar of the “E” in “problem”, just above “before I draw” */
   top: clamp(44%, 50vh, 58%);
   left: clamp(46%, 52vw, 58%);
   right: auto;
   bottom: auto;
-  display: grid;
-  justify-items: center;
-  gap: 4px;
-  padding: 12px 18px 10px;
-  min-width: 132px;
-  background: #1f5c3a;
-  color: #fff3e5;
-  border-radius: 16px;
-  transform: rotate(-14deg);
-  box-shadow: 3px 5px 0 rgba(0, 0, 0, .28);
-  transition: transform .28s cubic-bezier(.2, .7, .2, 1), box-shadow .28s ease;
-  animation: sticker-pop .85s .28s cubic-bezier(.2, .7, .2, 1) both;
+  display: block;
+  padding: 8px;
+  background: #fff3e5;
+  color: var(--stamp-ink);
+  /* Perforated postage edge */
+  -webkit-mask-image: radial-gradient(circle 4.5px at 0 0, transparent 4.5px, #000 4.6px);
+  -webkit-mask-size: 11px 11px;
+  -webkit-mask-position: 5.5px 5.5px;
+  mask-image: radial-gradient(circle 4.5px at 0 0, transparent 4.5px, #000 4.6px);
+  mask-size: 11px 11px;
+  mask-position: 5.5px 5.5px;
+  transform: rotate(-8deg);
+  filter: drop-shadow(3px 5px 0 rgba(0, 0, 0, .32));
+  transition: transform .28s cubic-bezier(.2, .7, .2, 1), filter .28s ease;
+  animation: stamp-pop .85s .28s cubic-bezier(.2, .7, .2, 1) both;
 }
-.resume-sticker:hover,
-.resume-sticker:focus-visible {
-  transform: rotate(-8deg) scale(1.05);
-  box-shadow: 4px 7px 0 rgba(0, 0, 0, .32);
+.resume-stamp:hover,
+.resume-stamp:focus-visible {
+  transform: rotate(-3deg) scale(1.04);
+  filter: drop-shadow(4px 7px 0 rgba(0, 0, 0, .36));
   outline: none;
 }
-.resume-sticker-ornament {
+.resume-stamp-face {
   position: relative;
   display: grid;
-  place-items: center;
-  width: 52px;
-  height: 34px;
+  grid-template-columns: auto 1fr auto;
+  align-items: start;
+  gap: 4px;
+  min-width: 132px;
+  padding: 12px 14px 14px;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(255, 255, 255, .08) 0 1px, transparent 1.5px) 0 0 / 10px 10px,
+    radial-gradient(circle at 70% 60%, rgba(0, 0, 0, .12) 0 .8px, transparent 1.2px) 0 0 / 14px 14px,
+    repeating-linear-gradient(
+      135deg,
+      transparent 0 10px,
+      rgba(255, 255, 255, .04) 10px 11px
+    ),
+    radial-gradient(ellipse 80% 70% at 50% 40%, var(--stamp-blue-2), var(--stamp-blue));
+  box-shadow: inset 0 0 0 1px rgba(244, 236, 192, .22);
 }
-.resume-sticker-globe {
-  width: 40px;
-  height: 30px;
-  color: #fff3e5;
-}
-.resume-sticker-star {
-  font-size: 9px;
-  line-height: 1;
-  color: #fff3e5;
-}
-.resume-sticker-star-tl {
+.resume-stamp-face::before {
+  content: '';
   position: absolute;
-  left: -2px;
-  top: 0;
+  inset: 5px;
+  border: 1px solid rgba(244, 236, 192, .28);
+  pointer-events: none;
 }
-.resume-sticker-star-tr {
-  position: absolute;
-  right: -2px;
-  top: 2px;
+.resume-stamp-quote {
+  font-family: var(--serif);
+  font-size: clamp(28px, 3.2vw, 40px);
+  line-height: .7;
+  color: var(--stamp-quote);
+  margin-top: 2px;
 }
-.resume-sticker-star-br {
-  position: absolute;
-  right: 10px;
-  bottom: 8px;
-  font-size: 8px;
+.resume-stamp-quote-end {
+  align-self: end;
+  margin-bottom: 2px;
 }
-.resume-sticker-label {
-  font-family: 'Nothing You Could Do', cursive;
-  font-size: clamp(15px, 1.5vw, 20px);
-  line-height: 1;
-  letter-spacing: .01em;
-  white-space: nowrap;
+.resume-stamp-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  padding-top: 4px;
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: clamp(13px, 1.35vw, 17px);
+  line-height: 1.05;
+  letter-spacing: -.01em;
+  text-transform: none;
+  color: var(--stamp-ink);
 }
-@keyframes sticker-pop {
-  from { transform: rotate(-14deg) translateY(18px) scale(.92); opacity: 0; }
-  to { transform: rotate(-14deg); opacity: 1; }
+.resume-stamp-copy span:last-child {
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  font-size: .92em;
+}
+@keyframes stamp-pop {
+  from { transform: rotate(-8deg) translateY(18px) scale(.92); opacity: 0; }
+  to { transform: rotate(-8deg); opacity: 1; }
 }
 /* ---------- about: split art + striped panel ---------- */
 .about { display: grid; grid-template-columns: 1fr 1fr; min-height: max(100svh, 680px); color: var(--wine); }
@@ -646,7 +668,7 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
   .work-arrow { font-size: 20px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .d-burst, .hero-title .row, .resume-sticker { animation: none !important; }
+  .d-burst, .hero-title .row, .resume-stamp { animation: none !important; }
   .aside-card, .aside-card:hover { transition: none; transform: none; }
   .bar { transition: color .3s ease, background .3s ease, border-color .3s ease; }
   .bar.is-hidden { transform: translateY(0); opacity: 0; }
@@ -676,20 +698,18 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
   .panel h3 { font-size: calc((100vw - 2 * var(--pad)) / 6); }
   .hero-title .r2 { grid-template-columns: 1fr; gap: 14px; }
   .hero-title .small { justify-self: start; font-size: .56em; line-height: 1.1; }
-  .resume-sticker {
+  .resume-stamp {
     top: clamp(38%, 46vh, 52%);
     left: auto;
     right: 12px;
-    min-width: 118px;
-    padding: 10px 14px 8px;
-    border-radius: 14px;
-    transform: rotate(-12deg);
+    transform: rotate(-6deg);
   }
-  .resume-sticker:hover,
-  .resume-sticker:focus-visible {
-    transform: rotate(-6deg) scale(1.04);
+  .resume-stamp:hover,
+  .resume-stamp:focus-visible {
+    transform: rotate(-2deg) scale(1.04);
   }
-  .resume-sticker-label { font-size: 14px; }
+  .resume-stamp-face { min-width: 118px; padding: 10px 12px 12px; }
+  .resume-stamp-copy { font-size: 13px; }
   .connect-inner h2, .connect-inner p { padding-left: 0; padding-right: 0; }
   .connect-inner h2 { font-size: clamp(76px, 20vw, 120px); }
   .foot-big { font-size: calc((100vw - 2 * var(--pad)) / 9.5); }

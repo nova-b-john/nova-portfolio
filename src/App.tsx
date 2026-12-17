@@ -348,23 +348,19 @@ export default function App() {
           </span>
         </h1>
         <a
-          className="resume-sticker"
+          className="resume-stamp"
           href="/resume.pdf"
           download="Nova-B-John-Resume.pdf"
           data-cursor-label="CV"
         >
-          <span className="resume-sticker-ornament" aria-hidden="true">
-            <span className="resume-sticker-star resume-sticker-star-tl">✦</span>
-            <svg className="resume-sticker-globe" viewBox="0 0 48 36" fill="none">
-              <ellipse cx="24" cy="18" rx="10" ry="16" stroke="currentColor" strokeWidth="1.6" />
-              <ellipse cx="24" cy="18" rx="16" ry="10" stroke="currentColor" strokeWidth="1.6" />
-              <path d="M24 2v32M8 18h32" stroke="currentColor" strokeWidth="1.6" />
-              <ellipse cx="24" cy="18" rx="6" ry="16" stroke="currentColor" strokeWidth="1.2" opacity=".7" />
-            </svg>
-            <span className="resume-sticker-star resume-sticker-star-tr">✦</span>
+          <span className="resume-stamp-face">
+            <span className="resume-stamp-quote" aria-hidden="true">“</span>
+            <span className="resume-stamp-copy">
+              <span>Download</span>
+              <span>Resume</span>
+            </span>
+            <span className="resume-stamp-quote resume-stamp-quote-end" aria-hidden="true">”</span>
           </span>
-          <span className="resume-sticker-label">Download Resume</span>
-          <span className="resume-sticker-star resume-sticker-star-br" aria-hidden="true">✦</span>
         </a>
       </section>
 
