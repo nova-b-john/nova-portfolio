@@ -381,15 +381,12 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
   .about-copy h2 { font-size: clamp(16px, 2.2vw, 22px); }
   .work-lines { font-size: clamp(24px, 5vw, 34px); max-width: 16ch; }
   /* Tablet: sticky stack, title + copy close, copy wraps ~2 lines */
-  .panels { gap: 0; }
   .panel {
     grid-template-columns: 1fr;
     grid-template-rows: auto 1fr;
     min-height: min(72vh, 640px);
     gap: 8px;
-    margin-top: -2px;
   }
-  .panel:first-child { margin-top: 0; }
   .panel-r {
     justify-content: flex-start;
     gap: 0;
