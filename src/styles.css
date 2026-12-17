@@ -38,8 +38,8 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
   background: repeating-conic-gradient(var(--pink) 0 25%, var(--orange) 0 50%) 0 0 / clamp(32px, 4vw, 66px) clamp(60px, 7.4vw, 120px);
 }
 .checker-hero { background: repeating-conic-gradient(#4d1b24 0 25%, #2b1310 0 50%) 0 0 / clamp(32px, 4vw, 66px) clamp(60px, 7.4vw, 120px); }
-.checker-gl-wrap { position: absolute; inset: 0; z-index: 0; }
-.checker-gl-wrap canvas { display: block; width: 100% !important; height: 100% !important; }
+.checker-gl-wrap { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.checker-gl-wrap canvas { display: block; width: 100% !important; height: 100% !important; pointer-events: none; }
 .eyebrow { font-family: var(--sans); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; opacity: .8; }
 .mega { font-family: var(--serif); font-weight: 400; text-transform: uppercase; line-height: .86; letter-spacing: -.01em; font-size: clamp(80px, 17vw, 300px); }
 .small-mega { font-size: clamp(44px, 8vw, 140px); line-height: .92; }

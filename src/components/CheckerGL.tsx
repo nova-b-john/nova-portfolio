@@ -72,6 +72,9 @@ function Board({ a, b }: { a: string; b: string }) {
   const clock = useThree((s) => s.clock)
 
   useEffect(() => {
+    const interactive = window.matchMedia('(min-width: 861px) and (pointer: fine)').matches
+    if (!interactive) return
+
     const el = document.querySelector('canvas.checker-gl') as HTMLCanvasElement | null
     const local = (e: PointerEvent) => {
       const b = (el ?? document.body).getBoundingClientRect()
