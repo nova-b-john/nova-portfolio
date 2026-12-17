@@ -117,14 +117,15 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 .scribble-hl {
   position: relative;
   display: inline;
-  padding: .06em .14em;
+  padding: .02em .12em;
   margin: 0 -.04em;
   color: inherit;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
   background-color: transparent;
   background-repeat: no-repeat;
-  background-size: 100% 100%;
+  background-size: 100% 72%;
+  background-position: center;
   animation: scribble-boil .42s steps(1, end) infinite;
 }
 @supports not (box-decoration-break: clone) {
