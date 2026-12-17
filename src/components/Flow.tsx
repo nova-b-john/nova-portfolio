@@ -68,8 +68,9 @@ export default function Flow({ steps }: { steps: Step[] }) {
         }
 
         const next = panels[i + 1]
-        const mobile = window.matchMedia('(max-width: 860px)').matches
-        if (next && !mobile) {
+        /* Phone only skips cover animation; tablet keeps desktop sticky stack */
+        const phone = window.matchMedia('(max-width: 600px)').matches
+        if (next && !phone) {
           const stickyTop = 56 + (i + 1) * 16
           const st = { trigger: next, start: 'top bottom', end: `top ${stickyTop}px`, scrub: true, invalidateOnRefresh: true }
           gsap.to(p, { scale: 0.94, transformOrigin: '50% 0%', ease: 'none', immediateRender: false, scrollTrigger: st })

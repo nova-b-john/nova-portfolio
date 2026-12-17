@@ -380,30 +380,23 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
   .about-copy { margin: 0; max-width: none; }
   .about-copy h2 { font-size: clamp(16px, 2.2vw, 22px); }
   .work-lines { font-size: clamp(24px, 5vw, 34px); max-width: 16ch; }
+  /* Tablet: same sticky scroll stack as desktop, single column */
   .panel {
     grid-template-columns: 1fr;
-    min-height: 0;
-    height: auto;
-    box-shadow: none;
-    margin-top: -28px;
+    min-height: min(72vh, 640px);
     gap: 18px;
-    padding-bottom: clamp(40px, 12vw, 64px);
   }
-  .panel:first-child { margin-top: 0; }
   .panel-r {
-    justify-content: flex-start;
-    gap: 12px;
-    padding-top: 0;
-    padding-bottom: 8px;
+    justify-content: space-between;
+    gap: 16px;
+    padding-top: 8px;
+    min-height: 180px;
   }
   .panel-r p {
     max-width: none;
-    margin-bottom: 4px;
-    font-size: clamp(24px, 5.2vw, 30px);
+    font-size: clamp(22px, 3.4vw, 30px);
   }
-  .panel-shade { display: none; }
-  .num-big { display: none; }
-  .flow-prog { display: none; }
+  .num-big { font-size: clamp(100px, 22vw, 220px); }
   /* Tablet: fit all cards in one row — no side scroll */
   .aside {
     overflow-x: visible;
@@ -458,6 +451,30 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
   .about-panel { padding-top: 40px; padding-inline: var(--pad); }
   .about-copy .script { margin-left: 0; }
   .about-copy h2 { font-size: clamp(18px, 4.8vw, 24px); }
+  /* Phone: static stack — no sticky scroll interaction */
+  .panel {
+    min-height: 0;
+    height: auto;
+    box-shadow: none;
+    margin-top: -28px;
+    gap: 18px;
+    padding-bottom: clamp(40px, 12vw, 64px);
+  }
+  .panel:first-child { margin-top: 0; }
+  .panel-r {
+    justify-content: flex-start;
+    gap: 12px;
+    padding-top: 0;
+    padding-bottom: 8px;
+    min-height: 0;
+  }
+  .panel-r p {
+    margin-bottom: 4px;
+    font-size: clamp(24px, 5.2vw, 30px);
+  }
+  .panel-shade { display: none; }
+  .num-big { display: none; }
+  .flow-prog { display: none; }
   .aside {
     overflow-x: visible;
     padding-left: var(--pad);
