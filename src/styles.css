@@ -265,7 +265,7 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 .aside-photo-left { object-position: left top; }
 /* ---------- project detail (Idyllic editorial + Vijay meta) ---------- */
 .pd {
-  background: #2b1310; color: #fff3e5;
+  background: #541724; color: #fff3e5;
   padding: clamp(88px, 12vw, 120px) var(--pad) clamp(48px, 6vw, 80px);
   position: relative; z-index: 3;
 }
