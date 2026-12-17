@@ -100,80 +100,87 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 .hero-title .r1 { font-size: var(--fs); animation: rise .9s cubic-bezier(.2, .7, .2, 1) both; }
 .hero-title .r2 { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: clamp(14px, 2.4vw, 40px); font-size: var(--fs); animation: rise .9s .12s cubic-bezier(.2, .7, .2, 1) both; }
 .hero-title .big { line-height: .84; }
-.hero-title .small { display: block; border-top: 2px solid var(--cream); border-bottom: 2px solid var(--cream); padding: .05em 0 .02em; font-size: .27em; line-height: .95; white-space: nowrap; letter-spacing: -.01em; }
-.hero-title .small span { display: block; }
+.hero-title .small {
+  position: relative;
+  display: block;
+  border-top: 2px solid var(--cream);
+  border-bottom: 2px solid var(--cream);
+  padding: .05em 0 .02em;
+  font-size: .27em;
+  line-height: .95;
+  white-space: nowrap;
+  letter-spacing: -.01em;
+}
+.hero-title .small > span { display: block; }
 
-/* Green “sticker” resume CTA — tilted like the reference mark */
-.resume-sticker {
+/* Postage-stamp resume CTA — above the “E” in “before” */
+.resume-stamp {
+  --stamp-ink: #f4ecc0;
   position: absolute;
   z-index: 2;
-  /* Sit on the mid-bar of the “E” in “problem”, just above “before I draw” */
-  top: clamp(44%, 50vh, 58%);
-  left: clamp(46%, 52vw, 58%);
+  top: 0;
+  left: 0.55em; /* align to the E in “before” */
   right: auto;
   bottom: auto;
   display: grid;
-  justify-items: center;
-  gap: 4px;
-  padding: 12px 18px 10px;
-  min-width: 132px;
-  background: #1f5c3a;
-  color: #fff3e5;
-  border-radius: 16px;
-  transform: rotate(-14deg);
-  box-shadow: 3px 5px 0 rgba(0, 0, 0, .28);
-  transition: transform .28s cubic-bezier(.2, .7, .2, 1), box-shadow .28s ease;
-  animation: sticker-pop .85s .28s cubic-bezier(.2, .7, .2, 1) both;
+  width: clamp(120px, 11em, 168px);
+  aspect-ratio: 168 / 86;
+  color: var(--stamp-ink);
+  transform: rotate(-8deg) translate(-20%, -118%);
+  filter: drop-shadow(3px 5px 0 rgba(0, 0, 0, .35));
+  transition: transform .28s cubic-bezier(.2, .7, .2, 1), filter .28s ease;
+  animation: stamp-pop .85s .28s cubic-bezier(.2, .7, .2, 1) both;
 }
-.resume-sticker:hover,
-.resume-sticker:focus-visible {
-  transform: rotate(-8deg) scale(1.05);
-  box-shadow: 4px 7px 0 rgba(0, 0, 0, .32);
+.resume-stamp:hover,
+.resume-stamp:focus-visible {
+  transform: rotate(-3deg) translate(-20%, -118%) scale(1.04);
+  filter: drop-shadow(4px 7px 0 rgba(0, 0, 0, .4));
   outline: none;
 }
-.resume-sticker-ornament {
+.resume-stamp-svg {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+.resume-stamp-face {
+  grid-area: 1 / 1;
   position: relative;
+  z-index: 1;
   display: grid;
   place-items: center;
-  width: 52px;
-  height: 34px;
+  align-self: stretch;
+  justify-self: stretch;
+  margin: 10% 9% 9%;
+  padding: 0 2px;
+  background: transparent;
 }
-.resume-sticker-globe {
-  width: 40px;
-  height: 30px;
-  color: #fff3e5;
-}
-.resume-sticker-star {
-  font-size: 9px;
-  line-height: 1;
-  color: #fff3e5;
-}
-.resume-sticker-star-tl {
-  position: absolute;
-  left: -2px;
-  top: 0;
-}
-.resume-sticker-star-tr {
-  position: absolute;
-  right: -2px;
-  top: 2px;
-}
-.resume-sticker-star-br {
-  position: absolute;
-  right: 10px;
-  bottom: 8px;
-  font-size: 8px;
-}
-.resume-sticker-label {
+.resume-stamp-copy {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   font-family: 'Nothing You Could Do', cursive;
-  font-size: clamp(15px, 1.5vw, 20px);
+  font-weight: 400;
+  font-size: clamp(16px, 1.7vw, 22px);
   line-height: 1;
-  letter-spacing: .01em;
+  letter-spacing: .02em;
+  text-transform: none;
+  color: var(--stamp-ink);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, .2);
   white-space: nowrap;
 }
-@keyframes sticker-pop {
-  from { transform: rotate(-14deg) translateY(18px) scale(.92); opacity: 0; }
-  to { transform: rotate(-14deg); opacity: 1; }
+.resume-stamp-icon {
+  width: 1.15em;
+  height: 1.15em;
+  flex-shrink: 0;
+  color: var(--stamp-ink);
+}
+@keyframes stamp-pop {
+  from { transform: rotate(-8deg) translate(-20%, -90%) scale(.92); opacity: 0; }
+  to { transform: rotate(-8deg) translate(-20%, -118%); opacity: 1; }
 }
 /* ---------- about: split art + striped panel ---------- */
 .about { display: grid; grid-template-columns: 1fr 1fr; min-height: max(100svh, 680px); color: var(--wine); }
@@ -646,7 +653,7 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
   .work-arrow { font-size: 20px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .d-burst, .hero-title .row, .resume-sticker { animation: none !important; }
+  .d-burst, .hero-title .row, .resume-stamp { animation: none !important; }
   .aside-card, .aside-card:hover { transition: none; transform: none; }
   .bar { transition: color .3s ease, background .3s ease, border-color .3s ease; }
   .bar.is-hidden { transform: translateY(0); opacity: 0; }
@@ -676,20 +683,16 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
   .panel h3 { font-size: calc((100vw - 2 * var(--pad)) / 6); }
   .hero-title .r2 { grid-template-columns: 1fr; gap: 14px; }
   .hero-title .small { justify-self: start; font-size: .56em; line-height: 1.1; }
-  .resume-sticker {
-    top: clamp(38%, 46vh, 52%);
-    left: auto;
-    right: 12px;
-    min-width: 118px;
-    padding: 10px 14px 8px;
-    border-radius: 14px;
-    transform: rotate(-12deg);
+  .resume-stamp {
+    left: 0.4em;
+    width: 112px;
+    transform: rotate(-6deg) translate(-15%, -125%);
   }
-  .resume-sticker:hover,
-  .resume-sticker:focus-visible {
-    transform: rotate(-6deg) scale(1.04);
+  .resume-stamp:hover,
+  .resume-stamp:focus-visible {
+    transform: rotate(-2deg) translate(-15%, -125%) scale(1.04);
   }
-  .resume-sticker-label { font-size: 14px; }
+  .resume-stamp-copy { font-size: 14px; }
   .connect-inner h2, .connect-inner p { padding-left: 0; padding-right: 0; }
   .connect-inner h2 { font-size: clamp(76px, 20vw, 120px); }
   .foot-big { font-size: calc((100vw - 2 * var(--pad)) / 9.5); }
