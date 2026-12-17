@@ -404,44 +404,48 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
   .panel-shade { display: none; }
   .num-big { display: none; }
   .flow-prog { display: none; }
-  /* Tablet: horizontal deck like desktop — no side clipping */
+  /* Tablet: fit all cards in one row — no side scroll */
   .aside {
-    overflow-x: auto;
+    overflow-x: visible;
     overflow-y: visible;
-    padding-left: 0;
-    padding-right: 0;
-    -webkit-overflow-scrolling: touch;
+    padding-left: var(--pad);
+    padding-right: var(--pad);
   }
-  .aside-intro { padding-inline: var(--pad); }
+  .aside-intro { padding-inline: 0; }
   .aside-deck {
     flex-direction: row;
     align-items: flex-end;
-    justify-content: flex-start;
+    justify-content: space-between;
     overflow: visible;
     scroll-snap-type: none;
-    gap: 12px;
-    padding: 36px max(var(--pad), 32px) 28px;
-    width: max-content;
-    min-width: 100%;
+    gap: clamp(6px, 1vw, 10px);
+    padding: 36px 0 28px;
+    width: 100%;
+    min-width: 0;
     box-sizing: border-box;
   }
   .aside-card {
-    --card-w: clamp(168px, 20.5vw, 210px);
-    width: var(--card-w);
-    min-width: var(--card-w);
+    --card-w: auto;
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+    max-width: none;
     margin-left: 0 !important;
-    margin-bottom: 18px !important;
+    margin-bottom: 14px !important;
+    padding: 12px 10px 10px;
+    transform: rotate(calc(var(--tilt, 0deg) * 0.4));
   }
-  .aside-card:nth-child(odd) { margin-bottom: 36px !important; }
+  .aside-card:nth-child(odd) { margin-bottom: 28px !important; }
   .aside-card:hover {
-    transform: rotate(var(--tilt, 0deg)) translateY(-8px) scale(1.02);
+    transform: rotate(calc(var(--tilt, 0deg) * 0.4)) translateY(-6px) scale(1.01);
   }
   .aside-card h3 {
-    font-size: clamp(20px, 2.6vw, 28px);
-    line-height: 1.05;
-    -webkit-line-clamp: unset;
-    display: block;
-    overflow: visible;
+    font-size: clamp(14px, 1.9vw, 20px);
+    line-height: 1.08;
+    -webkit-line-clamp: 3;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
   .pd-meta { grid-template-columns: 1fr 1fr; }
   .pd-story-grid { grid-template-columns: 1fr; }
