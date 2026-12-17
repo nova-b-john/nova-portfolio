@@ -4,6 +4,7 @@ import midSong from './assets/aside/mid-song-sos.png'
 import watchlist from './assets/aside/watchlist-friends.jpg'
 import vibeCoding from './assets/aside/vibe-coding.png'
 import linkedin from './assets/aside/linkedin.jpg'
+import tabsShot from './assets/aside/tabs.png'
 import { projects, projectBySlug, type Project } from './data/projects'
 import Flow from './components/Flow'
 import Cursor from './components/Cursor'
@@ -64,7 +65,7 @@ const steps = [
 ]
 
 const asideCards = [
-  { title: 'Too many tabs open, always exploring something new.', tone: '#86a6d7', rotate: -6, scale: 0.94, visual: 'tabs' as const, image: null },
+  { title: 'Too many tabs open, always exploring something new.', tone: '#86a6d7', rotate: -6, scale: 0.94, visual: 'tabs' as const, image: tabsShot },
   { title: 'My watchlist takes over once the work is done.', tone: '#f5522a', rotate: 5, scale: 1.1, visual: 'reel' as const, image: watchlist },
   { title: "If you catch me quiet, I'm probably mid-song.", tone: '#7b7748', rotate: -5, scale: 0.98, visual: 'music' as const, image: midSong },
   { title: "Exploring LinkedIn for ideas, people and what's new.", tone: '#f482b5', rotate: 3, scale: 1.04, visual: 'network' as const, image: linkedin },
@@ -438,7 +439,7 @@ export default function App() {
               <div className="aside-media">
                 {card.image ? (
                   <img
-                    className={`aside-visual aside-photo${card.visual === 'reel' ? ' aside-photo-low' : ''}${card.visual === 'network' ? ' aside-photo-top' : ''}`}
+                    className={`aside-visual aside-photo${card.visual === 'reel' ? ' aside-photo-low' : ''}${card.visual === 'network' ? ' aside-photo-left' : ''}${card.visual === 'tabs' ? ' aside-photo-top' : ''}`}
                     src={card.image}
                     alt=""
                   />
