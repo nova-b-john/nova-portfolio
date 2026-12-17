@@ -365,9 +365,29 @@ export default function App() {
                         <circle key={`r${i}`} cx={168} cy={12 + i * 12} r={5} fill="#000" />
                       ))}
                     </mask>
+                    <pattern id="resume-stamp-grain" width="24" height="24" patternUnits="userSpaceOnUse">
+                      <rect width="24" height="24" fill="#2a4f9c" />
+                      {/* Damask / print texture */}
+                      <path
+                        d="M12 2c2.2 3.2 2.2 6.8 0 10-2.2-3.2-2.2-6.8 0-10zm0 10c2.2 3.2 2.2 6.8 0 10-2.2-3.2-2.2-6.8 0-10zM2 12c3.2-2.2 6.8-2.2 10 0-3.2 2.2-6.8 2.2-10 0zm10 0c3.2-2.2 6.8-2.2 10 0-3.2 2.2-6.8 2.2-10 0z"
+                        fill="#3d6bb8"
+                        fillOpacity=".55"
+                      />
+                      <circle cx="4" cy="5" r=".7" fill="#1e3f7a" fillOpacity=".45" />
+                      <circle cx="18" cy="7" r=".55" fill="#f4ecc0" fillOpacity=".12" />
+                      <circle cx="9" cy="16" r=".6" fill="#1e3f7a" fillOpacity=".35" />
+                      <circle cx="20" cy="19" r=".5" fill="#f4ecc0" fillOpacity=".1" />
+                      <circle cx="14" cy="4" r=".45" fill="#1e3f7a" fillOpacity=".3" />
+                      <path d="M0 12h24M12 0v24" stroke="#24488f" strokeOpacity=".35" strokeWidth=".4" />
+                    </pattern>
+                    <filter id="resume-stamp-noise" x="0%" y="0%" width="100%" height="100%">
+                      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" stitchTiles="stitch" result="n" />
+                      <feColorMatrix type="matrix" values="0 0 0 0 0.12  0 0 0 0 0.22  0 0 0 0 0.45  0 0 0 0.18 0" />
+                      <feBlend in="SourceGraphic" in2="n" mode="multiply" />
+                    </filter>
                   </defs>
                   <rect width="168" height="86" fill="#fff3e5" mask="url(#resume-stamp-perf)" />
-                  <rect x="11" y="10" width="146" height="66" fill="#2a4f9c" />
+                  <rect x="11" y="10" width="146" height="66" fill="url(#resume-stamp-grain)" filter="url(#resume-stamp-noise)" />
                   <rect x="15" y="14" width="138" height="58" fill="none" stroke="#f4ecc0" strokeOpacity=".35" strokeWidth="1" />
                 </svg>
                 <span className="resume-stamp-face">
