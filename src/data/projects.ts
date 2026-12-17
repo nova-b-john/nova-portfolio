@@ -1,0 +1,119 @@
+import softLaunch from '../assets/work/soft-launch.png'
+import romanceBookish from '../assets/work/romance-bookish.png'
+import goCompare from '../assets/work/go-compare.jpg'
+import groovyClub from '../assets/work/groovy-club.png'
+
+export type Project = {
+  slug: string
+  title: string
+  lines: readonly [string, string, string]
+  cover: string
+  services: string[]
+  role: string
+  year: string
+  scope: string
+  tools: string[]
+  summary: string
+  challenge: string
+  approach: string
+  outcome: string
+  pull: string
+  accent: string
+  galleryNote: string
+}
+
+export const projects: Project[] = [
+  {
+    slug: 'soft-launch',
+    title: 'Soft Launch',
+    lines: ['A collective', 'of emerging', 'artists'] as const,
+    cover: softLaunch,
+    services: ['Brand', 'Product', 'Art direction'],
+    role: 'Product & brand design',
+    year: '2024',
+    scope: 'Identity + launch site',
+    tools: ['Figma', 'Framer', 'Notion'],
+    summary:
+      'A home for emerging artists who needed more than a portfolio dump — a soft place to land work, find collaborators, and feel seen before the big stage.',
+    challenge:
+      'Talent was scattered across Instagram, Drive folders and half-finished sites. Collectors and curators had no clean way to discover new voices without wading through noise.',
+    approach:
+      'We built a quiet brand system and a product that treats each artist like a mini-show: strong cover, short story, and a path to follow or commission. Motion and type do the talking; chrome stays out of the way.',
+    outcome:
+      'Launch week brought a waitlist of artists and early curator interest. The site became the shared link for studios pitching residencies and group shows.',
+    pull: 'A collective that feels like a gallery opening — not a spreadsheet of bios.',
+    accent: '#D0E0F6',
+    galleryNote: 'Cover art and launch frames',
+  },
+  {
+    slug: 'romance-bookish',
+    title: 'Romance Bookish',
+    lines: ['For the stories', "you can't", 'shut up about'] as const,
+    cover: romanceBookish,
+    services: ['Product design', 'UX writing', 'Visual system'],
+    role: 'Lead product design',
+    year: '2025',
+    scope: 'Reader community app',
+    tools: ['Figma', 'FigJam', 'Maze'],
+    summary:
+      'A reading community for people who annotate in the margins, spoil carefully, and need a place where romance isn’t treated as a guilty pleasure.',
+    challenge:
+      'Existing book apps felt cold or algorithmic. Readers wanted vibe-first discovery, spoiler-safe discussion, and shelves that looked as obsessive as their TBR piles.',
+    approach:
+      'We mapped the emotional arc of a bookish night — browse, spiral, discuss — then designed shelves, tropes and club flows around that rhythm. Warm type, soft surfaces, sharp hierarchy.',
+    outcome:
+      'Prototype testing showed readers staying longer in discussion threads and inventing club names unprompted. The visual language carried into social templates the community still uses.',
+    pull: 'For the stories you can’t shut up about — and the friends who get it.',
+    accent: '#F7A3C5',
+    galleryNote: 'App frames and shelf moments',
+  },
+  {
+    slug: 'go-compare',
+    title: 'Go.Compare',
+    lines: ['Travel insurance', 'without the', 'turmoil'] as const,
+    cover: goCompare,
+    services: ['UX', 'UI system', 'Prototype'],
+    role: 'Product designer',
+    year: '2024',
+    scope: 'Compare & checkout flow',
+    tools: ['Figma', 'ProtoPie', 'Jira'],
+    summary:
+      'Travel insurance that stops sounding like a policy document and starts feeling like packing a bag — clear coverage, honest tradeoffs, done before the Uber arrives.',
+    challenge:
+      'Comparison tables buried the decisions that mattered. Users bounced when faced with jargon, identical-looking plans, and a checkout that felt like paperwork.',
+    approach:
+      'We reframed compare as a guided choice: trip context first, then coverage stories in plain language, then a calm checkout. Components were rebuilt as a token-led system for reuse across markets.',
+    outcome:
+      'Stakeholder demos shifted from “explain the table” to “pick a trip.” Engineering adopted the component set for the next market launch.',
+    pull: 'Travel insurance without the turmoil — compare once, leave knowing.',
+    accent: '#C4E04F',
+    galleryNote: 'Compare flow and coverage cards',
+  },
+  {
+    slug: 'groovy-club',
+    title: 'Groovy Club',
+    lines: ['Keep it cool', 'let the good', 'music roll'] as const,
+    cover: groovyClub,
+    services: ['Brand', 'Campaign', 'Digital'],
+    role: 'Art direction + UI',
+    year: '2025',
+    scope: 'Membership & drop site',
+    tools: ['Figma', 'After Effects', 'Webflow'],
+    summary:
+      'A membership club for people who collect vinyl, playlists and late-night sets — built to feel like a door stamp, not a SaaS dashboard.',
+    challenge:
+      'The brand had energy offline but online felt like a generic ticketing page. Members needed drops, events and perks without killing the vibe.',
+    approach:
+      'We leaned into saturated color, display type and poster-like layouts. Membership states, drops and event RSVPs share one loud system that still reads on mobile.',
+    outcome:
+      'The refreshed site became the campaign hub for two seasonal drops. Sign-ups tracked above the previous ticketing funnel, with stronger social reuse of the visual kit.',
+    pull: 'Keep it cool. Let the good music roll.',
+    accent: '#F9B73F',
+    galleryNote: 'Poster frames and membership UI',
+  },
+]
+
+export function projectBySlug(slug: string | null | undefined) {
+  if (!slug) return null
+  return projects.find((p) => p.slug === slug) ?? null
+}
