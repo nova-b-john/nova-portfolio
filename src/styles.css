@@ -97,38 +97,43 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 .hero { position: relative; min-height: max(100svh, 640px); display: flex; flex-direction: column; background: #2b1310; overflow: hidden; }
 .hero-title { position: relative; z-index: 1; flex: 1; display: flex; flex-direction: column; justify-content: center; padding: clamp(64px, 7vw, 110px) var(--pad) clamp(20px, 3vw, 44px); color: var(--cream); font-family: var(--serif); font-weight: 400; text-transform: uppercase; --fs: clamp(72px, 17.6vw, 330px); }
 .hero-title .row { display: block; line-height: .84; letter-spacing: -.015em; }
-.hero-title .r1 {
-  position: relative;
-  font-size: var(--fs);
-  animation: rise .9s cubic-bezier(.2, .7, .2, 1) both;
-}
+.hero-title .r1 { font-size: var(--fs); animation: rise .9s cubic-bezier(.2, .7, .2, 1) both; }
 .hero-title .r2 { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: clamp(14px, 2.4vw, 40px); font-size: var(--fs); animation: rise .9s .12s cubic-bezier(.2, .7, .2, 1) both; }
 .hero-title .big { line-height: .84; }
-.hero-title .small { display: block; border-top: 2px solid var(--cream); border-bottom: 2px solid var(--cream); padding: .05em 0 .02em; font-size: .27em; line-height: .95; white-space: nowrap; letter-spacing: -.01em; }
-.hero-title .small span { display: block; }
+.hero-title .small {
+  position: relative;
+  display: block;
+  border-top: 2px solid var(--cream);
+  border-bottom: 2px solid var(--cream);
+  padding: .05em 0 .02em;
+  font-size: .27em;
+  line-height: .95;
+  white-space: nowrap;
+  letter-spacing: -.01em;
+}
+.hero-title .small > span { display: block; }
 
-/* Postage-stamp resume CTA — sits on the “E” in “the” */
+/* Postage-stamp resume CTA — above the “E” in “before” */
 .resume-stamp {
   --stamp-ink: #f4ecc0;
   position: absolute;
   z-index: 2;
-  top: 48%;
-  right: 0;
-  left: auto;
+  top: 0;
+  left: 0.55em; /* align to the E in “before” */
+  right: auto;
   bottom: auto;
   display: grid;
-  width: clamp(132px, 14vw, 168px);
+  width: clamp(120px, 11em, 168px);
   aspect-ratio: 168 / 86;
   color: var(--stamp-ink);
-  /* Tuck against the “E” in “the” */
-  transform: rotate(-8deg) translate(-42%, -50%);
+  transform: rotate(-8deg) translate(-20%, -118%);
   filter: drop-shadow(3px 5px 0 rgba(0, 0, 0, .35));
   transition: transform .28s cubic-bezier(.2, .7, .2, 1), filter .28s ease;
   animation: stamp-pop .85s .28s cubic-bezier(.2, .7, .2, 1) both;
 }
 .resume-stamp:hover,
 .resume-stamp:focus-visible {
-  transform: rotate(-3deg) translate(-42%, -50%) scale(1.04);
+  transform: rotate(-3deg) translate(-20%, -118%) scale(1.04);
   filter: drop-shadow(4px 7px 0 rgba(0, 0, 0, .4));
   outline: none;
 }
@@ -174,8 +179,8 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
   color: var(--stamp-ink);
 }
 @keyframes stamp-pop {
-  from { transform: rotate(-8deg) translate(-42%, -20%) scale(.92); opacity: 0; }
-  to { transform: rotate(-8deg) translate(-42%, -50%); opacity: 1; }
+  from { transform: rotate(-8deg) translate(-20%, -90%) scale(.92); opacity: 0; }
+  to { transform: rotate(-8deg) translate(-20%, -118%); opacity: 1; }
 }
 /* ---------- about: split art + striped panel ---------- */
 .about { display: grid; grid-template-columns: 1fr 1fr; min-height: max(100svh, 680px); color: var(--wine); }
@@ -679,14 +684,13 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
   .hero-title .r2 { grid-template-columns: 1fr; gap: 14px; }
   .hero-title .small { justify-self: start; font-size: .56em; line-height: 1.1; }
   .resume-stamp {
-    top: 50%;
-    right: 0;
-    width: 120px;
-    transform: rotate(-6deg) translate(-48%, -50%);
+    left: 0.4em;
+    width: 112px;
+    transform: rotate(-6deg) translate(-15%, -125%);
   }
   .resume-stamp:hover,
   .resume-stamp:focus-visible {
-    transform: rotate(-2deg) translate(-48%, -50%) scale(1.04);
+    transform: rotate(-2deg) translate(-15%, -125%) scale(1.04);
   }
   .resume-stamp-copy { font-size: 14px; }
   .connect-inner h2, .connect-inner p { padding-left: 0; padding-right: 0; }
