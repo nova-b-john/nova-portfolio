@@ -12,13 +12,16 @@ import ProjectDetail from './components/ProjectDetail'
 
 const CheckerGL = lazy(() => import('./components/CheckerGL'))
 
-/** Interactive WebGL checkerboard, falling back to the plain CSS one beneath it. */
+/** Interactive WebGL checkerboard, falling back to the plain CSS one beneath it.
+ *  Mobile/touch: CSS checker only — no interactive pointer bulge/click. */
 function LiveChecker({ a, b }: { a?: string; b?: string }) {
   const ok = useMemo(() => {
     try {
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      const mobile = window.matchMedia('(max-width: 860px), (pointer: coarse)').matches
+      if (reduce || mobile) return false
       const c = document.createElement('canvas')
-      return !reduce && !!(c.getContext('webgl2') || c.getContext('webgl'))
+      return !!(c.getContext('webgl2') || c.getContext('webgl'))
     } catch {
       return false
     }
