@@ -398,29 +398,31 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
   .flow-prog { display: none; }
   .aside-deck {
     flex-direction: column;
-    align-items: center;
+    align-items: stretch;
     justify-content: flex-start;
     overflow: visible;
     scroll-snap-type: none;
     min-height: 0;
     padding: 20px 0 8px;
-    gap: 22px;
+    gap: 16px;
   }
-  .aside-card {
-    --card-w: min(100%, 340px);
-    width: var(--card-w);
-    min-width: 0;
-    max-width: 100%;
-    margin: 0 !important;
-    align-self: center;
-    transform: rotate(calc(var(--tilt, 0deg) * 0.45));
-  }
+  .aside-card,
   .aside-card:hover {
-    transform: rotate(calc(var(--tilt, 0deg) * 0.45)) translateY(-6px) scale(1.01);
+    --card-w: 100%;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    margin: 0 !important;
+    align-self: stretch;
+    transform: none;
   }
   .aside-card h3 {
-    font-size: clamp(24px, 6.4vw, 32px);
-    line-height: 1.08;
+    font-size: clamp(26px, 7.2vw, 34px);
+    line-height: 1.06;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
   }
   .pd-meta { grid-template-columns: 1fr 1fr; }
   .pd-story-grid { grid-template-columns: 1fr; }
