@@ -71,9 +71,10 @@ export default function Flow({ steps }: { steps: Step[] }) {
         if (next) {
           const stickyTop = 56 + (i + 1) * 16
           const st = { trigger: next, start: 'top bottom', end: `top ${stickyTop}px`, scrub: true, invalidateOnRefresh: true }
-          /* Scale inner face — keeps sticky panel flush so no maroon gap shows between cards */
+          const phone = window.matchMedia('(max-width: 600px)').matches
           const face = p.querySelector('.panel-face')
-          if (face) {
+          /* Phone: shade only — scale opens maroon side gaps */
+          if (face && !phone) {
             gsap.to(face, { scale: 0.94, transformOrigin: '50% 0%', ease: 'none', immediateRender: false, scrollTrigger: st })
           }
           gsap.to(p.querySelector('.panel-shade'), { opacity: 0.5, ease: 'none', immediateRender: false, scrollTrigger: st })

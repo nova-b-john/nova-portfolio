@@ -467,18 +467,37 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
   .about-panel { padding-top: 40px; padding-inline: var(--pad); }
   .about-copy .script { margin-left: 0; }
   .about-copy h2 { font-size: clamp(18px, 4.8vw, 24px); }
-  /* Phone: same sticky scroll stack as desktop/tablet */
+  /* Phone: full-bleed sticky stack — each card extends behind the next */
+  .panels {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
   .panel {
-    min-height: min(58vh, 460px);
-    margin-top: -1px;
+    width: 100%;
+    max-width: none;
+    left: 0;
+    right: 0;
+    min-height: min(62vh, 500px);
+    margin: 0;
+    margin-top: -64px;
+    padding-bottom: 72px;
+    border-radius: 28px 28px 0 0;
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+  .panel:first-child {
+    margin-top: 0;
   }
   .panel-face {
     position: relative;
     grid-template-columns: 1fr;
     grid-template-rows: auto 1fr;
     gap: 6px;
-    min-height: min(58vh, 460px);
+    width: 100%;
+    min-height: min(62vh, 500px);
     padding: clamp(18px, 4.5vw, 24px) var(--pad) 0;
+    transform: none !important;
   }
   .panel-r {
     justify-content: flex-start;
