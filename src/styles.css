@@ -164,12 +164,12 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
   align-items: center;
   justify-content: center;
   gap: 8px;
-  font-family: var(--sans);
-  font-weight: 700;
-  font-size: clamp(13px, 1.4vw, 16px);
+  font-family: 'Nothing You Could Do', cursive;
+  font-weight: 400;
+  font-size: clamp(16px, 1.7vw, 22px);
   line-height: 1;
-  letter-spacing: .06em;
-  text-transform: uppercase;
+  letter-spacing: .02em;
+  text-transform: none;
   color: var(--stamp-ink);
   text-shadow: 0 1px 0 rgba(0, 0, 0, .2);
   white-space: nowrap;

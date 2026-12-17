@@ -385,7 +385,7 @@ export default function App() {
                   d="M11 3h2v10.2l3.1-3.1 1.4 1.4L12 17l-5.5-5.5 1.4-1.4L11 13.2V3zM5 19h14v2H5v-2z"
                 />
               </svg>
-              <span>Resume</span>
+              <span>resume</span>
             </span>
             <span className="resume-stamp-quote resume-stamp-quote-end" aria-hidden="true">”</span>
           </span>
