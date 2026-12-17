@@ -115,7 +115,7 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
   bottom: auto;
   display: grid;
   width: clamp(148px, 16vw, 178px);
-  aspect-ratio: 168 / 110;
+  aspect-ratio: 168 / 86;
   color: var(--stamp-ink);
   transform: rotate(-8deg);
   filter: drop-shadow(3px 5px 0 rgba(0, 0, 0, .35));
@@ -145,7 +145,7 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
   align-self: stretch;
   justify-self: stretch;
   gap: 4px;
-  margin: 14% 10% 12%;
+  margin: 10% 9% 9%;
   padding: 0 2px;
   background: transparent;
 }
