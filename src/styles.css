@@ -353,11 +353,50 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
   max-width: 34ch; margin: 0 auto clamp(56px, 8vw, 100px); text-align: center; color: #fff3e5;
 }
 /* ---------- connect ---------- */
-.connect { position: relative; background: #9e2a2b; min-height: 90svh; display: grid; place-items: center; overflow: hidden; z-index: 3; }
-.connect-inner { position: relative; z-index: 1; text-align: center; padding: 60px var(--pad); display: grid; justify-items: center; gap: 26px; }
-.connect-inner h2 { font-family: var(--serif); font-weight: 400; text-transform: uppercase; color: var(--cream); font-size: clamp(80px, 17vw, 310px); line-height: .84; background: #9e2a2b; padding: .06em .18em .02em; }
+/* Height leaves room for footer so end-of-scroll shows all copy + CTA */
+.connect {
+  position: relative;
+  background: #9e2a2b;
+  min-height: calc(100svh - 5.5rem);
+  min-height: calc(100dvh - 5.5rem);
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  padding: clamp(36px, 5vh, 72px) var(--pad);
+  overflow: hidden;
+  z-index: 3;
+  scroll-margin-top: 0;
+}
+.connect-inner {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 0;
+  display: grid;
+  justify-items: center;
+  gap: clamp(16px, 2.8vh, 26px);
+  max-width: 100%;
+}
+.connect-inner h2 {
+  font-family: var(--serif);
+  font-weight: 400;
+  text-transform: uppercase;
+  color: var(--cream);
+  font-size: clamp(64px, 14vmin, 280px);
+  line-height: .84;
+  background: #9e2a2b;
+  padding: .06em .18em .02em;
+}
 .connect-inner h2 span { display: block; color: var(--butter); text-transform: lowercase; }
-.connect-inner p { font-family: var(--serif); font-size: clamp(22px, 2.4vw, 36px); line-height: 1.12; color: var(--cream); background: #9e2a2b; max-width: 620px; padding: 6px 12px; }
+.connect-inner p {
+  font-family: var(--serif);
+  font-size: clamp(18px, 2.4vmin, 36px);
+  line-height: 1.15;
+  color: var(--cream);
+  background: #9e2a2b;
+  max-width: 620px;
+  padding: 6px 12px;
+}
 
 /* ---------- footer ---------- */
 .footer {
@@ -605,7 +644,14 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
   .hero-title .r2 { grid-template-columns: 1fr; gap: 14px; }
   .hero-title .small { justify-self: start; font-size: .56em; line-height: 1.1; }
   .connect-inner h2, .connect-inner p { padding-left: 0; padding-right: 0; }
-  .connect-inner h2 { font-size: clamp(92px, 24vw, 140px); }
+  .connect {
+    min-height: calc(100svh - 6.25rem);
+    min-height: calc(100dvh - 6.25rem);
+    padding-block: clamp(28px, 4vh, 48px);
+  }
+  .connect-inner { gap: clamp(14px, 2.4vh, 22px); }
+  .connect-inner h2 { font-size: clamp(72px, 18vmin, 140px); }
+  .connect-inner p { font-size: clamp(17px, 3.6vw, 24px); }
   .foot-big { font-size: calc((100vw - 2 * var(--pad)) / 9.5); }
 }
 
