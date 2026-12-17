@@ -100,8 +100,13 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 .hero-title .r1 { font-size: var(--fs); animation: rise .9s cubic-bezier(.2, .7, .2, 1) both; }
 .hero-title .r2 { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: clamp(14px, 2.4vw, 40px); font-size: var(--fs); animation: rise .9s .12s cubic-bezier(.2, .7, .2, 1) both; }
 .hero-title .big { line-height: .84; }
-.hero-title .small {
+.hero-aside {
   position: relative;
+  display: block;
+  align-self: center;
+  min-width: 0;
+}
+.hero-title .small {
   display: block;
   border-top: 2px solid var(--cream);
   border-bottom: 2px solid var(--cream);
@@ -113,13 +118,13 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 }
 .hero-title .small > span { display: block; }
 
-/* Postage-stamp resume CTA — above the “E” in “before” */
+/* Postage-stamp resume CTA — above the “E” in “before” (desktop) */
 .resume-stamp {
   --stamp-ink: #f4ecc0;
   position: absolute;
   z-index: 2;
   top: 0;
-  left: 0.55em; /* align to the E in “before” */
+  left: 0.55em;
   right: auto;
   bottom: auto;
   display: grid;
@@ -682,20 +687,40 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
   .hero-title .r1 { white-space: nowrap; }
   .panel h3 { font-size: calc((100vw - 2 * var(--pad)) / 6); }
   .hero-title .r2 { grid-template-columns: 1fr; gap: 14px; }
-  .hero-title .small { justify-self: start; font-size: .56em; line-height: 1.1; }
+  .hero-aside {
+    justify-self: start;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+  .hero-title .small {
+    font-size: .56em;
+    line-height: 1.1;
+  }
+  /* Below the ruled text — bottom line stays under “the screen.” */
   .resume-stamp {
-    left: 0.4em;
-    width: 112px;
-    transform: rotate(-6deg) translate(-15%, -125%);
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 128px;
+    margin: 0;
+    transform: rotate(-7deg);
+    animation: stamp-pop-mobile .85s .28s cubic-bezier(.2, .7, .2, 1) both;
   }
   .resume-stamp:hover,
   .resume-stamp:focus-visible {
-    transform: rotate(-2deg) translate(-15%, -125%) scale(1.04);
+    transform: rotate(-3deg) scale(1.04);
   }
-  .resume-stamp-copy { font-size: 14px; }
+  .resume-stamp-copy { font-size: 15px; }
+  .hero-title { padding-bottom: clamp(28px, 8vw, 48px); }
   .connect-inner h2, .connect-inner p { padding-left: 0; padding-right: 0; }
   .connect-inner h2 { font-size: clamp(76px, 20vw, 120px); }
   .foot-big { font-size: calc((100vw - 2 * var(--pad)) / 9.5); }
+}
+@keyframes stamp-pop-mobile {
+  from { transform: rotate(-7deg) translateY(14px) scale(.92); opacity: 0; }
+  to { transform: rotate(-7deg); opacity: 1; }
 }
 
 /* ---------- desktop nav (replaces the burger menu) ---------- */

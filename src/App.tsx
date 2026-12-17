@@ -341,7 +341,11 @@ export default function App() {
           <span className="row r1">I find the</span>
           <span className="row r2">
             <span className="big">problem</span>
-            <span className="small">
+            <span className="hero-aside">
+              <span className="small">
+                <span>before I draw</span>
+                <span>the screen.</span>
+              </span>
               <a
                 className="resume-stamp"
                 href="/resume.pdf"
@@ -367,7 +371,6 @@ export default function App() {
                     </mask>
                     <pattern id="resume-stamp-grain" width="24" height="24" patternUnits="userSpaceOnUse">
                       <rect width="24" height="24" fill="#2a4f9c" />
-                      {/* Damask / print texture */}
                       <path
                         d="M12 2c2.2 3.2 2.2 6.8 0 10-2.2-3.2-2.2-6.8 0-10zm0 10c2.2 3.2 2.2 6.8 0 10-2.2-3.2-2.2-6.8 0-10zM2 12c3.2-2.2 6.8-2.2 10 0-3.2 2.2-6.8 2.2-10 0zm10 0c3.2-2.2 6.8-2.2 10 0-3.2 2.2-6.8 2.2-10 0z"
                         fill="#3d6bb8"
@@ -402,8 +405,6 @@ export default function App() {
                   </span>
                 </span>
               </a>
-              <span>before I draw</span>
-              <span>the screen.</span>
             </span>
           </span>
         </h1>
