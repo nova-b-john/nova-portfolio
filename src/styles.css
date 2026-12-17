@@ -404,26 +404,40 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
   .panel-shade { display: none; }
   .num-big { display: none; }
   .flow-prog { display: none; }
-  /* Tablet: keep aside deck horizontal like desktop */
+  /* Tablet: horizontal deck like desktop — no side clipping */
+  .aside {
+    overflow-x: auto;
+    overflow-y: visible;
+    padding-left: 0;
+    padding-right: 0;
+    -webkit-overflow-scrolling: touch;
+  }
+  .aside-intro { padding-inline: var(--pad); }
   .aside-deck {
     flex-direction: row;
     align-items: flex-end;
-    justify-content: center;
-    overflow-x: auto;
-    overflow-y: visible;
-    scroll-snap-type: x proximity;
-    gap: clamp(10px, 1.4vw, 16px);
-    padding: 28px 0 20px;
+    justify-content: flex-start;
+    overflow: visible;
+    scroll-snap-type: none;
+    gap: 12px;
+    padding: 36px max(var(--pad), 32px) 28px;
+    width: max-content;
+    min-width: 100%;
+    box-sizing: border-box;
   }
   .aside-card {
-    --card-w: calc(clamp(180px, 22vw, 240px) * var(--scale, 1));
+    --card-w: clamp(168px, 20.5vw, 210px);
     width: var(--card-w);
     min-width: var(--card-w);
     margin-left: 0 !important;
-    scroll-snap-align: center;
+    margin-bottom: 18px !important;
+  }
+  .aside-card:nth-child(odd) { margin-bottom: 36px !important; }
+  .aside-card:hover {
+    transform: rotate(var(--tilt, 0deg)) translateY(-8px) scale(1.02);
   }
   .aside-card h3 {
-    font-size: clamp(22px, 2.8vw, 30px);
+    font-size: clamp(20px, 2.6vw, 28px);
     line-height: 1.05;
     -webkit-line-clamp: unset;
     display: block;
@@ -440,6 +454,12 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
   .about-panel { padding-top: 40px; padding-inline: var(--pad); }
   .about-copy .script { margin-left: 0; }
   .about-copy h2 { font-size: clamp(18px, 4.8vw, 24px); }
+  .aside {
+    overflow-x: visible;
+    padding-left: var(--pad);
+    padding-right: var(--pad);
+  }
+  .aside-intro { padding-inline: 0; }
   .aside-deck {
     flex-direction: column;
     align-items: stretch;
@@ -447,6 +467,8 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
     overflow: visible;
     scroll-snap-type: none;
     min-height: 0;
+    width: auto;
+    min-width: 0;
     padding: 20px 0 8px;
     gap: 16px;
   }
