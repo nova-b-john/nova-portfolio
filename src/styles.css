@@ -25,8 +25,8 @@
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; background: #2b1310; overscroll-behavior: none; }
-body { background: #2b1310; color: var(--cream); font-family: var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; overscroll-behavior: none; }
+html { scroll-behavior: smooth; background: #0f0f0f; overscroll-behavior: none; }
+body { background: #0f0f0f; color: var(--cream); font-family: var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; overscroll-behavior: none; min-height: 100dvh; }
 a { color: inherit; text-decoration: none; }
 svg { display: block; }
 ul { list-style: none; }
@@ -353,7 +353,9 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 
 /* ---------- footer ---------- */
 .footer {
-  background: #0f0f0f; color: var(--cream); padding: clamp(12px, 1.6vw, 18px) var(--pad);
+  background: #0f0f0f; color: var(--cream);
+  padding: clamp(12px, 1.6vw, 18px) var(--pad);
+  padding-bottom: calc(clamp(12px, 1.6vw, 18px) + env(safe-area-inset-bottom, 0px));
   display: flex; align-items: center; justify-content: space-between; gap: clamp(12px, 2.5vw, 24px);
   font-size: 12px; position: relative; z-index: 3; overflow: hidden;
 }
@@ -371,14 +373,86 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 
 /* ---------- responsive ---------- */
 @media (max-width: 860px) {
-  .about { grid-template-columns: 1fr; }
-  .about-art { min-height: 0; aspect-ratio: 4 / 3; }
-  .about-panel { padding-top: 40px; }
-  .about-copy { margin: 0; }
-  .about-copy .script { margin-left: 0; }
+  /* Tablet: keep about split like desktop */
+  .about { grid-template-columns: 1fr 1fr; min-height: 0; }
+  .about-art { min-height: 100%; }
+  .about-panel { padding: clamp(48px, 6vw, 80px) clamp(18px, 3vw, 32px); }
+  .about-copy { margin: 0; max-width: none; }
+  .about-copy h2 { font-size: clamp(16px, 2.2vw, 22px); }
   .work-lines { font-size: clamp(24px, 5vw, 34px); max-width: 16ch; }
+  /* Tablet: same sticky scroll stack as desktop, single column */
   .panel {
     grid-template-columns: 1fr;
+    min-height: min(72vh, 640px);
+    gap: 18px;
+  }
+  .panel-r {
+    justify-content: space-between;
+    gap: 16px;
+    padding-top: 8px;
+    min-height: 180px;
+  }
+  .panel-r p {
+    max-width: none;
+    font-size: clamp(22px, 3.4vw, 30px);
+  }
+  .num-big { font-size: clamp(100px, 22vw, 220px); }
+  /* Tablet: fit all cards in one row — no side scroll */
+  .aside {
+    overflow-x: visible;
+    overflow-y: visible;
+    padding-left: var(--pad);
+    padding-right: var(--pad);
+  }
+  .aside-intro { padding-inline: 0; }
+  .aside-deck {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    overflow: visible;
+    scroll-snap-type: none;
+    gap: clamp(6px, 1vw, 10px);
+    padding: 36px 0 28px;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+  .aside-card {
+    --card-w: auto;
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+    max-width: none;
+    margin-left: 0 !important;
+    margin-bottom: 14px !important;
+    padding: 12px 10px 10px;
+    transform: rotate(calc(var(--tilt, 0deg) * 0.4));
+  }
+  .aside-card:nth-child(odd) { margin-bottom: 28px !important; }
+  .aside-card:hover {
+    transform: rotate(calc(var(--tilt, 0deg) * 0.4)) translateY(-6px) scale(1.01);
+  }
+  .aside-card h3 {
+    font-size: clamp(14px, 1.9vw, 20px);
+    line-height: 1.08;
+    -webkit-line-clamp: 3;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .pd-meta { grid-template-columns: 1fr 1fr; }
+  .pd-story-grid { grid-template-columns: 1fr; }
+  .pd-gal-pair { grid-template-columns: 1fr; }
+  .pd-gal-wide { aspect-ratio: 4 / 3; }
+}
+@media (max-width: 600px) {
+  .about { grid-template-columns: 1fr; }
+  .about-art { min-height: 0; aspect-ratio: 4 / 3; }
+  .about-panel { padding-top: 40px; padding-inline: var(--pad); }
+  .about-copy .script { margin-left: 0; }
+  .about-copy h2 { font-size: clamp(18px, 4.8vw, 24px); }
+  /* Phone: static stack — no sticky scroll interaction */
+  .panel {
     min-height: 0;
     height: auto;
     box-shadow: none;
@@ -392,11 +466,21 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
     gap: 12px;
     padding-top: 0;
     padding-bottom: 8px;
+    min-height: 0;
   }
-  .panel-r p { max-width: none; margin-bottom: 4px; }
+  .panel-r p {
+    margin-bottom: 4px;
+    font-size: clamp(24px, 5.2vw, 30px);
+  }
   .panel-shade { display: none; }
   .num-big { display: none; }
   .flow-prog { display: none; }
+  .aside {
+    overflow-x: visible;
+    padding-left: var(--pad);
+    padding-right: var(--pad);
+  }
+  .aside-intro { padding-inline: 0; }
   .aside-deck {
     flex-direction: column;
     align-items: stretch;
@@ -404,6 +488,8 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
     overflow: visible;
     scroll-snap-type: none;
     min-height: 0;
+    width: auto;
+    min-width: 0;
     padding: 20px 0 8px;
     gap: 16px;
   }
@@ -418,17 +504,13 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
     transform: none;
   }
   .aside-card h3 {
-    font-size: clamp(26px, 7.2vw, 34px);
+    font-size: clamp(28px, 7.8vw, 36px);
     line-height: 1.06;
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
     overflow: hidden;
   }
-  .pd-meta { grid-template-columns: 1fr 1fr; }
-  .pd-story-grid { grid-template-columns: 1fr; }
-  .pd-gal-pair { grid-template-columns: 1fr; }
-  .pd-gal-wide { aspect-ratio: 4 / 3; }
 }
 @media (prefers-reduced-motion: reduce) {
   .d-burst, .hero-title .row { animation: none !important; }
@@ -462,6 +544,7 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
   .hero-title .r2 { grid-template-columns: 1fr; gap: 14px; }
   .hero-title .small { justify-self: start; font-size: .56em; line-height: 1.1; }
   .connect-inner h2, .connect-inner p { padding-left: 0; padding-right: 0; }
+  .connect-inner h2 { font-size: clamp(92px, 24vw, 140px); }
   .foot-big { font-size: calc((100vw - 2 * var(--pad)) / 9.5); }
 }
 
