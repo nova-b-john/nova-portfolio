@@ -353,6 +353,29 @@ export default function App() {
           download="Nova-B-John-Resume.pdf"
           data-cursor-label="CV"
         >
+          <svg className="resume-stamp-svg" viewBox="0 0 168 110" aria-hidden="true">
+            <defs>
+              <mask id="resume-stamp-perf" maskUnits="userSpaceOnUse">
+                <rect width="168" height="110" fill="#fff" />
+                {/* Edge-only perforations — keep the center solid */}
+                {Array.from({ length: 14 }, (_, i) => (
+                  <circle key={`t${i}`} cx={12 + i * 12} cy={0} r={5} fill="#000" />
+                ))}
+                {Array.from({ length: 14 }, (_, i) => (
+                  <circle key={`b${i}`} cx={12 + i * 12} cy={110} r={5} fill="#000" />
+                ))}
+                {Array.from({ length: 8 }, (_, i) => (
+                  <circle key={`l${i}`} cx={0} cy={14 + i * 12} r={5} fill="#000" />
+                ))}
+                {Array.from({ length: 8 }, (_, i) => (
+                  <circle key={`r${i}`} cx={168} cy={14 + i * 12} r={5} fill="#000" />
+                ))}
+              </mask>
+            </defs>
+            <rect width="168" height="110" fill="#fff3e5" mask="url(#resume-stamp-perf)" />
+            <rect x="11" y="11" width="146" height="88" fill="#2a4f9c" />
+            <rect x="15" y="15" width="138" height="80" fill="none" stroke="#f4ecc0" strokeOpacity=".35" strokeWidth="1" />
+          </svg>
           <span className="resume-stamp-face">
             <span className="resume-stamp-quote" aria-hidden="true">“</span>
             <span className="resume-stamp-copy">
