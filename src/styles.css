@@ -515,8 +515,8 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
     overflow: hidden;
   }
   /* Work text cards: slightly shorter + larger type */
-  .work-cell { aspect-ratio: 5 / 4; }
-  .work-cell-text { padding: 14px 14px 12px; }
+  .work-cell { aspect-ratio: 4 / 3; }
+  .work-cell-text { padding: 12px 14px 10px; }
   .work-lines {
     font-size: clamp(28px, 8.4vw, 34px);
     line-height: 1.05;
