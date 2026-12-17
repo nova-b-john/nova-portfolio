@@ -338,7 +338,49 @@ export default function App() {
         <div className="checker checker-hero" aria-hidden="true" />
         <LiveChecker a="#4d1b24" b="#2b1310" />
         <h1 className="hero-title">
-          <span className="row r1">I find the</span>
+          <span className="row r1">
+            I find the
+            <a
+              className="resume-stamp"
+              href="/resume.pdf"
+              download="Nova-B-John-Resume.pdf"
+              data-cursor-label="CV"
+            >
+              <svg className="resume-stamp-svg" viewBox="0 0 168 86" aria-hidden="true">
+                <defs>
+                  <mask id="resume-stamp-perf" maskUnits="userSpaceOnUse">
+                    <rect width="168" height="86" fill="#fff" />
+                    {Array.from({ length: 14 }, (_, i) => (
+                      <circle key={`t${i}`} cx={12 + i * 12} cy={0} r={5} fill="#000" />
+                    ))}
+                    {Array.from({ length: 14 }, (_, i) => (
+                      <circle key={`b${i}`} cx={12 + i * 12} cy={86} r={5} fill="#000" />
+                    ))}
+                    {Array.from({ length: 6 }, (_, i) => (
+                      <circle key={`l${i}`} cx={0} cy={12 + i * 12} r={5} fill="#000" />
+                    ))}
+                    {Array.from({ length: 6 }, (_, i) => (
+                      <circle key={`r${i}`} cx={168} cy={12 + i * 12} r={5} fill="#000" />
+                    ))}
+                  </mask>
+                </defs>
+                <rect width="168" height="86" fill="#fff3e5" mask="url(#resume-stamp-perf)" />
+                <rect x="11" y="10" width="146" height="66" fill="#2a4f9c" />
+                <rect x="15" y="14" width="138" height="58" fill="none" stroke="#f4ecc0" strokeOpacity=".35" strokeWidth="1" />
+              </svg>
+              <span className="resume-stamp-face">
+                <span className="resume-stamp-copy">
+                  <svg className="resume-stamp-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      fill="currentColor"
+                      d="M11 3h2v10.2l3.1-3.1 1.4 1.4L12 17l-5.5-5.5 1.4-1.4L11 13.2V3zM5 19h14v2H5v-2z"
+                    />
+                  </svg>
+                  <span>resume</span>
+                </span>
+              </span>
+            </a>
+          </span>
           <span className="row r2">
             <span className="big">problem</span>
             <span className="small">
@@ -347,47 +389,6 @@ export default function App() {
             </span>
           </span>
         </h1>
-        <a
-          className="resume-stamp"
-          href="/resume.pdf"
-          download="Nova-B-John-Resume.pdf"
-          data-cursor-label="CV"
-        >
-          <svg className="resume-stamp-svg" viewBox="0 0 168 86" aria-hidden="true">
-            <defs>
-              <mask id="resume-stamp-perf" maskUnits="userSpaceOnUse">
-                <rect width="168" height="86" fill="#fff" />
-                {/* Edge-only perforations — keep the center solid */}
-                {Array.from({ length: 14 }, (_, i) => (
-                  <circle key={`t${i}`} cx={12 + i * 12} cy={0} r={5} fill="#000" />
-                ))}
-                {Array.from({ length: 14 }, (_, i) => (
-                  <circle key={`b${i}`} cx={12 + i * 12} cy={86} r={5} fill="#000" />
-                ))}
-                {Array.from({ length: 6 }, (_, i) => (
-                  <circle key={`l${i}`} cx={0} cy={12 + i * 12} r={5} fill="#000" />
-                ))}
-                {Array.from({ length: 6 }, (_, i) => (
-                  <circle key={`r${i}`} cx={168} cy={12 + i * 12} r={5} fill="#000" />
-                ))}
-              </mask>
-            </defs>
-            <rect width="168" height="86" fill="#fff3e5" mask="url(#resume-stamp-perf)" />
-            <rect x="11" y="10" width="146" height="66" fill="#2a4f9c" />
-            <rect x="15" y="14" width="138" height="58" fill="none" stroke="#f4ecc0" strokeOpacity=".35" strokeWidth="1" />
-          </svg>
-          <span className="resume-stamp-face">
-            <span className="resume-stamp-copy">
-              <svg className="resume-stamp-icon" viewBox="0 0 24 24" aria-hidden="true">
-                <path
-                  fill="currentColor"
-                  d="M11 3h2v10.2l3.1-3.1 1.4 1.4L12 17l-5.5-5.5 1.4-1.4L11 13.2V3zM5 19h14v2H5v-2z"
-                />
-              </svg>
-              <span>resume</span>
-            </span>
-          </span>
-        </a>
       </section>
 
       {/* ----------------------------------------------------------- work */}
