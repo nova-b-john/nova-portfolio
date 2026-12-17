@@ -265,7 +265,7 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 .aside-photo-left { object-position: left top; }
 /* ---------- project detail (Idyllic editorial + Vijay meta) ---------- */
 .pd {
-  background: #2b1310; color: var(--cream);
+  background: #2b1310; color: #fff3e5;
   padding: clamp(88px, 12vw, 120px) var(--pad) clamp(48px, 6vw, 80px);
   position: relative; z-index: 3;
 }
@@ -273,11 +273,11 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 .pd-title {
   font-family: var(--serif); font-weight: 400;
   font-size: clamp(48px, 9vw, 120px); line-height: .92; letter-spacing: -.02em;
-  color: var(--cream); margin: 0 0 14px; white-space: nowrap;
+  color: #fff3e5; margin: 0 0 14px; white-space: nowrap;
 }
 .pd-tagline {
   font-family: var(--sans); font-size: clamp(14px, 1.4vw, 18px);
-  letter-spacing: .12em; text-transform: uppercase; opacity: .72; line-height: 1.4;
+  letter-spacing: .12em; text-transform: uppercase; color: #fff3e5; opacity: .72; line-height: 1.4;
 }
 .pd-cover {
   margin: 0 0 clamp(36px, 5vw, 64px);
@@ -293,24 +293,25 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 }
 .pd-meta dt {
   font-family: var(--sans); font-size: 11px; font-weight: 700;
-  letter-spacing: .14em; text-transform: uppercase; opacity: .55; margin-bottom: 8px;
+  letter-spacing: .14em; text-transform: uppercase; color: #fff3e5; opacity: .55; margin-bottom: 8px;
 }
 .pd-meta dd {
   font-family: var(--serif); font-size: clamp(18px, 1.8vw, 26px); line-height: 1.2;
+  color: #fff3e5;
 }
-.pd-story { max-width: 1100px; margin: 0 auto clamp(48px, 7vw, 88px); }
+.pd-story { max-width: 1100px; margin: 0 auto clamp(48px, 7vw, 88px); color: #fff3e5; }
 .pd-story-lead { max-width: 36ch; margin-bottom: clamp(32px, 4vw, 48px); }
 .pd-story h2, .pd-outcome h2 {
   font-family: var(--serif); font-weight: 400;
-  font-size: clamp(32px, 4vw, 52px); line-height: 1; margin: 0 0 16px;
+  font-size: clamp(32px, 4vw, 52px); line-height: 1; margin: 0 0 16px; color: #fff3e5;
 }
 .pd-story h3 {
   font-family: var(--sans); font-size: 12px; font-weight: 700;
-  letter-spacing: .12em; text-transform: uppercase; opacity: .6; margin: 0 0 12px;
+  letter-spacing: .12em; text-transform: uppercase; color: #fff3e5; opacity: .6; margin: 0 0 12px;
 }
 .pd-story p, .pd-outcome p {
   font-family: var(--serif); font-size: clamp(20px, 2.1vw, 28px); line-height: 1.35;
-  color: rgba(255, 243, 230, .92);
+  color: #fff3e5; opacity: .92;
 }
 .pd-story-grid {
   display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 48px);
@@ -339,27 +340,27 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 }
 .pd-gal-tall { aspect-ratio: 16 / 10; width: min(100%, 920px); margin-inline: auto; }
 .pd-outcome {
-  max-width: 34ch; margin: 0 auto clamp(56px, 8vw, 100px); text-align: center;
+  max-width: 34ch; margin: 0 auto clamp(56px, 8vw, 100px); text-align: center; color: #fff3e5;
 }
 .pd-next {
   display: grid; grid-template-columns: 1.2fr .8fr; gap: 10px;
-  border-top: 1px solid rgba(255, 243, 230, .18); padding-top: clamp(28px, 4vw, 40px);
+  border-top: 1px solid rgba(255, 243, 229, .18); padding-top: clamp(28px, 4vw, 40px);
 }
 .pd-next-link {
   display: flex; flex-direction: column; align-items: flex-start; justify-content: center;
   gap: 10px; padding: clamp(24px, 3vw, 36px); text-align: left;
-  background: #541623; color: var(--cream); min-height: 180px;
+  background: #541623; color: #fff3e5; min-height: 180px;
   transition: filter .25s ease;
 }
 .pd-next-link:hover { filter: brightness(1.08); }
 .pd-next-label {
   font-family: var(--sans); font-size: 11px; font-weight: 700;
-  letter-spacing: .14em; text-transform: uppercase; opacity: .65;
+  letter-spacing: .14em; text-transform: uppercase; color: #fff3e5; opacity: .65;
 }
 .pd-next-title {
-  font-family: var(--serif); font-size: clamp(36px, 5vw, 64px); line-height: .95;
+  font-family: var(--serif); font-size: clamp(36px, 5vw, 64px); line-height: .95; color: #fff3e5;
 }
-.pd-next-arrow { font-size: 28px; opacity: .8; }
+.pd-next-arrow { font-size: 28px; color: #fff3e5; opacity: .8; }
 .pd-next-thumb {
   display: block; overflow: hidden; background: #1a1410; min-height: 180px; padding: 0;
 }
