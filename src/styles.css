@@ -108,9 +108,10 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
   --stamp-ink: #f4ecc0;
   position: absolute;
   z-index: 2;
-  top: clamp(44%, 50vh, 58%);
-  left: clamp(46%, 52vw, 58%);
-  right: auto;
+  /* Right of “THE” on the first hero line */
+  top: clamp(22%, 28vh, 36%);
+  left: auto;
+  right: clamp(18px, 4.5vw, 56px);
   bottom: auto;
   display: grid;
   width: clamp(148px, 16vw, 178px);
@@ -674,7 +675,7 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
   .hero-title .r2 { grid-template-columns: 1fr; gap: 14px; }
   .hero-title .small { justify-self: start; font-size: .56em; line-height: 1.1; }
   .resume-stamp {
-    top: clamp(38%, 46vh, 52%);
+    top: clamp(20%, 26vh, 32%);
     left: auto;
     right: 12px;
     width: 138px;
