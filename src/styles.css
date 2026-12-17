@@ -342,31 +342,6 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 .pd-outcome {
   max-width: 34ch; margin: 0 auto clamp(56px, 8vw, 100px); text-align: center; color: #fff3e5;
 }
-.pd-next {
-  display: grid; grid-template-columns: 1.2fr .8fr; gap: 10px;
-  border-top: 1px solid rgba(255, 243, 229, .18); padding-top: clamp(28px, 4vw, 40px);
-}
-.pd-next-link {
-  display: flex; flex-direction: column; align-items: flex-start; justify-content: center;
-  gap: 10px; padding: clamp(24px, 3vw, 36px); text-align: left;
-  background: #541623; color: #fff3e5; min-height: 180px;
-  transition: filter .25s ease;
-}
-.pd-next-link:hover { filter: brightness(1.08); }
-.pd-next-label {
-  font-family: var(--sans); font-size: 11px; font-weight: 700;
-  letter-spacing: .14em; text-transform: uppercase; color: #fff3e5; opacity: .65;
-}
-.pd-next-title {
-  font-family: var(--serif); font-size: clamp(36px, 5vw, 64px); line-height: .95; color: #fff3e5;
-}
-.pd-next-arrow { font-size: 28px; color: #fff3e5; opacity: .8; }
-.pd-next-thumb {
-  display: block; overflow: hidden; background: #1a1410; min-height: 180px; padding: 0;
-}
-.pd-next-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .45s ease; }
-.pd-next-thumb:hover img { transform: scale(1.04); }
-
 /* ---------- connect ---------- */
 .connect { position: relative; background: #9e2a2b; min-height: 90svh; display: grid; place-items: center; overflow: hidden; z-index: 3; }
 .connect-inner { position: relative; z-index: 1; text-align: center; padding: 60px var(--pad); display: grid; justify-items: center; gap: 26px; }
@@ -418,8 +393,6 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
   .pd-story-grid { grid-template-columns: 1fr; }
   .pd-gal-pair { grid-template-columns: 1fr; }
   .pd-gal-wide { aspect-ratio: 4 / 3; }
-  .pd-next { grid-template-columns: 1fr; }
-  .pd-next-thumb { min-height: 220px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .d-burst, .hero-title .row { animation: none !important; }

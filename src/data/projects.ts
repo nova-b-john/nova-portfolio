@@ -117,9 +117,3 @@ export function projectBySlug(slug: string | null | undefined) {
   if (!slug) return null
   return projects.find((p) => p.slug === slug) ?? null
 }
-
-export function nextProject(slug: string) {
-  const i = projects.findIndex((p) => p.slug === slug)
-  if (i < 0) return projects[0]
-  return projects[(i + 1) % projects.length]
-}

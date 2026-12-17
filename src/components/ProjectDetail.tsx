@@ -1,14 +1,11 @@
 import { useEffect } from 'react'
-import { nextProject, type Project } from '../data/projects'
+import { type Project } from '../data/projects'
 
 type Props = {
   project: Project
-  onOpen: (slug: string) => void
 }
 
-export default function ProjectDetail({ project, onOpen }: Props) {
-  const next = nextProject(project.slug)
-
+export default function ProjectDetail({ project }: Props) {
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [project.slug])
@@ -83,17 +80,6 @@ export default function ProjectDetail({ project, onOpen }: Props) {
         <h2>Outcome</h2>
         <p>{project.outcome}</p>
       </section>
-
-      <nav className="pd-next" aria-label="Next project">
-        <button type="button" className="pd-next-link" onClick={() => onOpen(next.slug)}>
-          <span className="pd-next-label">Next project</span>
-          <span className="pd-next-title">{next.title}</span>
-          <span className="pd-next-arrow" aria-hidden="true">→</span>
-        </button>
-        <button type="button" className="pd-next-thumb" onClick={() => onOpen(next.slug)} aria-hidden="true" tabIndex={-1}>
-          <img src={next.cover} alt="" />
-        </button>
-      </nav>
     </article>
   )
 }
