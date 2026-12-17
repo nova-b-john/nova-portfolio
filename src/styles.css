@@ -312,7 +312,7 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
   letter-spacing: .12em; text-transform: uppercase; color: #fff3e5; opacity: .6; margin: 0 0 12px;
 }
 .pd-story p, .pd-outcome p {
-  font-family: var(--serif); font-size: clamp(20px, 2.1vw, 28px); line-height: 1.35;
+  font-family: var(--sans); font-size: clamp(20px, 2.1vw, 28px); line-height: 1.45;
   color: #fff3e5; opacity: .92;
 }
 .pd-story-grid {
