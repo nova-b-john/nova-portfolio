@@ -297,7 +297,7 @@ export default function App() {
           <div className="footer-links">
             <a href="#">LinkedIn</a>
             <a href="#">Instagram</a>
-            <button type="button" onClick={() => closeProject('#work')}>Back to work</button>
+            <button type="button" className="foot-top" onClick={() => closeProject('#work')}>Back to work</button>
           </div>
         </footer>
       </>
@@ -475,7 +475,7 @@ export default function App() {
         <div className="footer-links">
           <a href="#">LinkedIn</a>
           <a href="#">Instagram</a>
-          <a href="#top">Back to top</a>
+          <a className="foot-top" href="#top">Back to top</a>
         </div>
       </footer>
     </>
