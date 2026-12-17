@@ -380,23 +380,27 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
   .about-copy { margin: 0; max-width: none; }
   .about-copy h2 { font-size: clamp(16px, 2.2vw, 22px); }
   .work-lines { font-size: clamp(24px, 5vw, 34px); max-width: 16ch; }
-  /* Tablet: same sticky scroll stack as desktop, single column */
+  /* Tablet: sticky stack, title + copy close, copy wraps ~2 lines */
   .panel {
     grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
     min-height: min(72vh, 640px);
-    gap: 18px;
+    gap: 8px;
   }
   .panel-r {
-    justify-content: space-between;
-    gap: 16px;
-    padding-top: 8px;
-    min-height: 180px;
+    justify-content: flex-start;
+    gap: 0;
+    padding-top: 0;
+    min-height: 0;
   }
   .panel-r p {
-    max-width: none;
+    max-width: 28ch;
     font-size: clamp(22px, 3.4vw, 30px);
   }
-  .num-big { font-size: clamp(100px, 22vw, 220px); }
+  .num-big {
+    font-size: clamp(100px, 22vw, 220px);
+    margin-top: auto;
+  }
   /* Tablet: fit all cards in one row — no side scroll */
   .aside {
     overflow-x: visible;
