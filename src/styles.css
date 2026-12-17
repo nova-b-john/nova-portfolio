@@ -395,7 +395,11 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
     padding-top: 0;
     padding-bottom: 8px;
   }
-  .panel-r p { max-width: none; margin-bottom: 4px; }
+  .panel-r p {
+    max-width: none;
+    margin-bottom: 4px;
+    font-size: clamp(24px, 5.2vw, 30px);
+  }
   .panel-shade { display: none; }
   .num-big { display: none; }
   .flow-prog { display: none; }
@@ -420,7 +424,7 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
     transform: none;
   }
   .aside-card h3 {
-    font-size: clamp(26px, 7.2vw, 34px);
+    font-size: clamp(28px, 7.8vw, 36px);
     line-height: 1.06;
     display: -webkit-box;
     -webkit-box-orient: vertical;
