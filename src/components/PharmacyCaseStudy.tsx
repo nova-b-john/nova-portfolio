@@ -234,7 +234,6 @@ export default function PharmacyCaseStudy({ project }: { project: Project }) {
           give every party in the delivery chain a tool that fits their context, while keeping one record they all
           trust?
         </blockquote>
-        <Visual section="Problem">Before-state workflow or sketch of the call and spreadsheet process</Visual>
       </Section>
 
       <Section
