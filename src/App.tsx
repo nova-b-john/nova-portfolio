@@ -394,7 +394,6 @@ export default function App() {
                   <rect x="15" y="14" width="138" height="58" fill="none" stroke="#f4ecc0" strokeOpacity=".35" strokeWidth="1" />
                 </svg>
                 <span className="resume-stamp-face">
-                  <span className="resume-stamp-cap" aria-hidden="true">nova b. john · cv</span>
                   <span className="resume-stamp-copy">
                     <svg className="resume-stamp-icon" viewBox="0 0 24 24" aria-hidden="true">
                       <path
@@ -402,9 +401,8 @@ export default function App() {
                         d="M11 3h2v10.2l3.1-3.1 1.4 1.4L12 17l-5.5-5.5 1.4-1.4L11 13.2V3zM5 19h14v2H5v-2z"
                       />
                     </svg>
-                    <span>my resume</span>
+                    <span>resume</span>
                   </span>
-                  <span className="resume-stamp-denom" aria-hidden="true">pdf</span>
                 </span>
               </a>
             </span>
