@@ -233,10 +233,6 @@ export default function PharmacyCaseStudy({ project }: { project: Project }) {
         title="The process"
         lead="The hardest part of this project wasn't the visual UI—it was taking messy real-world rules like fee verification, commissions, and doorstep collections and turning them into a product structure that actually makes sense to use."
       >
-        <Pending block>
-          What I did: your specific contribution, e.g. mapped the order lifecycle, defined requirements and permissions,
-          designed the web portal and driver app, and handed off to engineering.
-        </Pending>
         <ol className="cs-steps">
           {process.map((s, i) => (
             <li key={s.stage}>
