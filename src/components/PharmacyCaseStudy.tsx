@@ -189,9 +189,7 @@ export default function PharmacyCaseStudy({ project }: { project: Project }) {
         <dl className="cs-facts">
           <div>
             <dt>Role</dt>
-            <dd>
-              {project.role} <Pending>Your title and what you owned end to end</Pending>
-            </dd>
+            <dd>{project.role}</dd>
           </div>
           <div>
             <dt>Platforms</dt>
@@ -199,18 +197,12 @@ export default function PharmacyCaseStudy({ project }: { project: Project }) {
           </div>
           <div>
             <dt>Tools</dt>
-            <dd>
-              Figma <Pending>add others</Pending>
-            </dd>
+            <dd>Figma, Cursor</dd>
           </div>
-          {SHOW_PENDING && (
-            <div>
-              <dt>Team</dt>
-              <dd>
-                <Pending>e.g. Product owner, engineers, franchise operators and pharmacies</Pending>
-              </dd>
-            </div>
-          )}
+          <div>
+            <dt>Team</dt>
+            <dd>Product owner, engineers, franchise operators and pharmacies</dd>
+          </div>
         </dl>
       </header>
 
