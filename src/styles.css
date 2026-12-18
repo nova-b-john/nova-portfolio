@@ -424,9 +424,8 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 .cs-eyebrow { color: var(--cs-accent); margin: 0 0 16px; }
 .cs-title {
   font-family: var(--serif); font-weight: 400; color: #fff3e5;
-  font-size: clamp(52px, 9vw, 128px); line-height: .9; letter-spacing: -.02em; margin: 0 0 14px;
+  font-size: clamp(52px, 9vw, 128px); line-height: .9; letter-spacing: -.02em; margin: 0 0 22px;
 }
-.cs-type { font-family: var(--serif); font-size: clamp(22px, 2.4vw, 32px); color: #fff3e5; margin: 0 0 18px; }
 .cs-desc {
   font-family: var(--sans); font-size: clamp(17px, 1.5vw, 20px); line-height: 1.55;
   color: #fff3e5; opacity: .88; max-width: 46ch; margin: 0 0 clamp(24px, 3vw, 36px);

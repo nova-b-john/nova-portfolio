@@ -181,7 +181,6 @@ export default function PharmacyCaseStudy({ project }: { project: Project }) {
       <header className="cs-hero">
         <p className="cs-eyebrow">Last-Mile Pharmacy Delivery Platform</p>
         <h1 className="cs-title">{project.title}</h1>
-        <p className="cs-type">One order, five roles, three surfaces</p>
         <p className="cs-desc">
           Designing a last-mile delivery platform for pharmacies: a single system where every order, driver and dollar
           is visible to the people who need it, and to no one else.
