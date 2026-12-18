@@ -678,20 +678,20 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
     left: auto;
     width: 180px;
     margin: 0;
-    transform: rotate(-2deg);
+    transform: none;
     transform-origin: 0 50%;
     animation: ribbon-pop-mobile .85s .28s cubic-bezier(.2, .7, .2, 1) both;
   }
   .resume-ribbon:hover,
-  .resume-ribbon:focus-visible { transform: rotate(0deg) translateY(-2px); }
+  .resume-ribbon:focus-visible { transform: translateY(-2px); }
   .hero-title { padding-bottom: clamp(28px, 8vw, 48px); }
   .connect-inner h2, .connect-inner p { padding-left: 0; padding-right: 0; }
   .connect-inner h2 { font-size: clamp(76px, 20vw, 120px); }
   .foot-big { font-size: calc((100vw - 2 * var(--pad)) / 9.5); }
 }
 @keyframes ribbon-pop-mobile {
-  from { transform: rotate(-2deg) translateY(14px); opacity: 0; }
-  to { transform: rotate(-2deg); opacity: 1; }
+  from { transform: translateY(14px); opacity: 0; }
+  to { transform: none; opacity: 1; }
 }
 
 /* ---------- desktop nav (replaces the burger menu) ---------- */
