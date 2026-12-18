@@ -66,12 +66,6 @@ const process: { stage: string; did: string }[] = [
   },
 ]
 
-const ownership = [
-  ['Workflows and information architecture', 'Requirements and scope', 'Product owner'],
-  ['UX and UI for web portal and driver app', 'Billing rules', 'Engineers'],
-  ['Design specs and handoff', 'Success metrics', 'Franchise operators and pharmacies'],
-] as const
-
 const solution = [
   ['Pharmacy booking', 'Made booking fast and mess-free—matching patient records by phone number within each pharmacy, merging duplicates easily, and automating repeat orders overnight.'],
   ['Franchise dispatch', 'Gave operators the ability to assign or bulk-assign drivers, see live locations on a map, and let drivers claim unassigned orders that have been sitting for over five minutes.'],
@@ -244,34 +238,6 @@ export default function PharmacyCaseStudy({ project }: { project: Project }) {
             </li>
           ))}
         </ol>
-        {SHOW_PENDING && (
-          <div className="cs-table-wrap">
-            <table className="cs-table">
-              <thead>
-                <tr>
-                  <th>I owned</th>
-                  <th>I contributed to</th>
-                  <th>Worked with</th>
-                </tr>
-              </thead>
-              <tbody>
-                {ownership.map((row) => (
-                  <tr key={row[0]}>
-                    {row.map((cell) => (
-                      <td key={cell}>
-                        <Pending>e.g. {cell}</Pending>
-                      </td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
-        <Pending block>
-          Collaboration and leadership: how you worked with the product owner and engineers, a disagreement you resolved
-          with evidence, how you handled feedback from franchises and pharmacies, and anything you led.
-        </Pending>
       </Section>
 
       {SHOW_PENDING && (
