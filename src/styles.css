@@ -262,6 +262,7 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
   font-size: clamp(22px, 2.4vw, 42px); line-height: 1.08; letter-spacing: -.01em;
   display: flex; flex-direction: column; gap: .04em; max-width: 14ch;
 }
+.work-lines-2 { display: none; }
 .work-arrow {
   font-family: var(--sans); font-size: clamp(18px, 1.6vw, 26px); line-height: 1;
   align-self: flex-start; margin-top: auto;
@@ -779,11 +780,15 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
   /* Work text cards: slightly shorter + larger type */
   .work-cell { aspect-ratio: 4 / 3; }
   .work-cell-text { padding: 12px 14px 10px; }
-  .work-lines {
-    font-size: clamp(28px, 8.4vw, 34px);
-    line-height: 1.05;
-    max-width: 13ch;
+  /* Phones: every card headline sits on exactly two lines */
+  .work-lines:not(.work-lines-2) { display: none; }
+  .work-lines-2 {
+    display: flex;
+    font-size: clamp(18px, 8.8vw, 34px);
+    line-height: 1.08;
+    max-width: none;
   }
+  .work-lines-2 span { white-space: nowrap; }
   .work-arrow { font-size: 20px; }
 }
 @media (prefers-reduced-motion: reduce) {
