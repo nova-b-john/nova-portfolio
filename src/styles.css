@@ -432,11 +432,11 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
   color: #fff3e5; opacity: .88; max-width: 46ch; margin: 0 0 clamp(24px, 3vw, 36px);
 }
 .cs-facts {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 20px 28px;
+  display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 20px 32px;
   margin: 0; padding: 22px 0; border-top: 1px solid var(--cs-line); border-bottom: 1px solid var(--cs-line);
 }
 .cs-facts dt { color: #fff3e5; opacity: .55; margin-bottom: 6px; }
-.cs-facts dd { font-family: var(--sans); font-size: 15px; line-height: 1.45; color: #fff3e5; margin: 0; }
+.cs-facts dd { font-family: var(--sans); font-size: 15px; line-height: 1.45; color: #fff3e5; margin: 0; max-width: 22ch; }
 .cs-cover { max-width: var(--cs-w); border-radius: 20px; }
 
 .cs-section { padding: clamp(44px, 6vw, 80px) 0 0; }
@@ -577,6 +577,8 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 
 @media (max-width: 860px) {
   .cs-cards-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cs-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); justify-content: stretch; gap: 24px 32px; }
+  .cs-facts dd { max-width: none; }
 }
 @media (max-width: 600px) {
   .cs-cards-2, .cs-cards-3, .cs-dec-split { grid-template-columns: 1fr; }
