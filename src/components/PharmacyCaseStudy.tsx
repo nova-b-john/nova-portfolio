@@ -57,36 +57,6 @@ const ownership = [
   ['Design specs and handoff', 'Success metrics', 'Franchise operators and pharmacies'],
 ] as const
 
-const leftOut = ['Patient app', 'Online payments', 'Automatic pricing', 'Route optimisation']
-
-const decisions: { title: string; options?: string; decision: string; why: string; tradeoff: string }[] = [
-  {
-    title: 'Status-driven actions, not a generic order menu',
-    decision: 'Each role sees only the actions valid for the order’s current status.',
-    why: 'It prevents costly mistakes, such as reassigning a delivered order, and keeps screens small.',
-    tradeoff: 'More state logic to design and test; I documented a status-by-role matrix with engineering.',
-  },
-  {
-    title: 'Fee verification stays a human step',
-    options: 'Price automatically from plan area rates, or let the franchise verify each fee.',
-    decision: 'Manual verification. One confirmation updates dues, both commission records and collections.',
-    why: 'Franchises keep control over exceptions, and every invoice figure traces to a deliberate action.',
-    tradeoff: 'More manual work; automatic pricing is a later candidate once rules are proven.',
-  },
-  {
-    title: 'Evidence is mandatory at the door',
-    decision: 'Delivery needs a signature or photo, and an attempt needs a photo. One adaptive screen changes its requirements by outcome.',
-    why: 'It gives pharmacies and franchises a defensible record when a delivery is disputed.',
-    tradeoff: 'Slightly slower stops, offset by a prompt when the driver is within about 100 m of the destination.',
-  },
-  {
-    title: 'A check-in gate before any delivery action',
-    decision: 'Drivers check in at shift start before pickup or delivery.',
-    why: 'Keeps attendance and availability accurate for dispatch.',
-    tradeoff: 'One extra step, kept to a single action.',
-  },
-]
-
 const solution = [
   ['Pharmacy booking', 'Made booking fast and mess-free—matching patient records by phone number within each pharmacy, merging duplicates easily, and automating repeat orders overnight.'],
   ['Franchise dispatch', 'Gave operators the ability to assign or bulk-assign drivers, see live locations on a map, and let drivers claim unassigned orders that have been sitting for over five minutes.'],
@@ -242,39 +212,6 @@ export default function PharmacyCaseStudy({ project }: { project: Project }) {
             </li>
           ))}
         </ol>
-      </Section>
-
-      <Section title="Key considerations">
-        <div className="cs-consider">
-          {decisions.map((d) => (
-            <article key={d.title}>
-              <h3>{d.title}</h3>
-              {d.options && (
-                <p>
-                  <b>Options.</b> {d.options}
-                </p>
-              )}
-              <p>
-                <b>Decision.</b> {d.decision}
-              </p>
-              <p>
-                <b>Why.</b> {d.why}
-              </p>
-              <p className="cs-consider-trade">
-                <b>Trade-off.</b> {d.tradeoff}
-              </p>
-            </article>
-          ))}
-          <article>
-            <h3>Scope discipline</h3>
-            <p>No patient app, no online payments, no automatic pricing and no route optimisation in this release.</p>
-            <ul className="cs-pills">
-              {leftOut.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </article>
-        </div>
       </Section>
 
       <Section

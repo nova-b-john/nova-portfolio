@@ -524,12 +524,6 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
   padding: clamp(20px, 2.4vw, 28px); display: grid; gap: 10px;
 }
 .cs-consider b { font-weight: 700; color: var(--cs-accent); }
-.cs-consider-trade { padding-top: 10px; border-top: 1px dashed var(--cs-line); }
-.cs-pills { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.cs-pills li {
-  font-family: var(--sans); font-size: 14px; color: #fff3e5; padding: 7px 14px;
-  border: 1px solid var(--cs-line); border-radius: 999px; text-decoration: line-through; text-decoration-color: rgba(255, 243, 230, .5);
-}
 
 .cs-steps { list-style: none; margin: 0; padding: 0; display: grid; }
 .cs-steps li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 18px; position: relative; padding-bottom: 28px; }
