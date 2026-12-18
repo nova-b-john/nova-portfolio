@@ -1,4 +1,4 @@
-import { useEffect, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, type CSSProperties, type MouseEvent, type ReactNode } from 'react'
 import { projects, type Project } from '../data/projects'
 
 /** Unfilled case-study fields render only in local dev, never in the production build. */
@@ -168,7 +168,19 @@ function BeforeDiagram() {
   )
 }
 
-export default function PharmacyCaseStudy({ project }: { project: Project }) {
+export default function PharmacyCaseStudy({
+  project,
+  onNavigate,
+}: {
+  project: Project
+  onNavigate?: (hash: string) => void
+}) {
+  const go = (hash: string) => (e: MouseEvent) => {
+    if (!onNavigate) return
+    e.preventDefault()
+    onNavigate(hash)
+  }
+
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [project.slug])
@@ -179,6 +191,17 @@ export default function PharmacyCaseStudy({ project }: { project: Project }) {
   return (
     <article className="pd cs" data-nav="dark" style={{ '--cs-accent': project.accent } as CSSProperties}>
       <header className="cs-hero">
+        <nav className="cs-crumbs" aria-label="Breadcrumb">
+          <a href="#top" onClick={go('#top')}>
+            Home
+          </a>
+          <span aria-hidden="true">→</span>
+          <a href="#work" onClick={go('#work')}>
+            Work
+          </a>
+          <span aria-hidden="true">→</span>
+          <span>Last-Mile Pharmacy Delivery Platform</span>
+        </nav>
         <h1 className="cs-title">
           <span className="nowrap">Last-Mile</span> Pharmacy Delivery Platform
         </h1>
@@ -212,49 +235,112 @@ export default function PharmacyCaseStudy({ project }: { project: Project }) {
       </figure>
 
       <Section
-        title="The problem"
+        title="What are we solving?"
         lead="Pharmacy home delivery runs on calls, paper and spreadsheets, so four parties working on the same order never see the same truth."
       >
-        <BeforeDiagram />
         <p className="cs-para">
           Medication delivery is time-sensitive and involves patient data and cash at the door, so every miss is costly:
           failed deliveries, unbilled fees, unreconciled collections and privacy exposure. Each party felt a different
           pain on the same order.
         </p>
-        <div className="cs-cards cs-cards-2">
+        <BeforeDiagram />
+        <ol className="cs-numbered">
           {pains.map(([who, pain]) => (
-            <article key={who} className="cs-card">
+            <li key={who}>
               <h3>{who}</h3>
               <p>{pain}</p>
-            </article>
+            </li>
           ))}
-        </div>
+        </ol>
         <blockquote className="cs-hmw">
           <span>How might we</span>
           give every party in the delivery chain a tool that fits their context, while keeping one record they all
           trust?
         </blockquote>
+        <div className="cs-sub">
+          <h3 className="cs-subhead">Constraints and complexity</h3>
+          <ul className="cs-bullets">
+            {constraints.map(([label, text]) => (
+              <li key={label}>{text}</li>
+            ))}
+          </ul>
+        </div>
       </Section>
 
       <Section
-        title="What I did"
+        title="How did we solve it?"
+        lead="Every role looks at the same order but needs to decide something different next. I designed around the next action per role per status, not around data tables."
+      >
+        <Pending block>Insert annotated screens for each highlight. Annotate the decision, not just the interface.</Pending>
+        <ol className="cs-numbered">
+          {solution.map(([label, text]) => (
+            <li key={label}>
+              <h3>{label}</h3>
+              <p>{text}</p>
+            </li>
+          ))}
+        </ol>
+      </Section>
+
+      <Section title="Key considerations">
+        <div className="cs-consider">
+          {decisions.map((d) => (
+            <article key={d.title}>
+              <h3>{d.title}</h3>
+              {d.options && (
+                <p>
+                  <b>Options.</b> {d.options}
+                </p>
+              )}
+              <p>
+                <b>Decision.</b> {d.decision}
+              </p>
+              <p>
+                <b>Why.</b> {d.why}
+              </p>
+              <p className="cs-consider-trade">
+                <b>Trade-off.</b> {d.tradeoff}
+              </p>
+            </article>
+          ))}
+          <article>
+            <h3>Scope discipline</h3>
+            <p>No patient app, no online payments, no automatic pricing and no route optimisation in this release.</p>
+            <ul className="cs-pills">
+              {leftOut.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </article>
+        </div>
+      </Section>
+
+      <Section
+        title="The process"
         lead="Beyond screens, I added value by translating business rules (fee verification, commissions, doorstep collections) into product structure and interface states, which is where this product was hardest."
       >
         <Pending block>
           What I did: your specific contribution, e.g. mapped the order lifecycle, defined requirements and permissions,
           designed the web portal and driver app, and handed off to engineering.
         </Pending>
-        <ul className="cs-did">
-          {process.map((s) => (
+        <ol className="cs-steps">
+          {process.map((s, i) => (
             <li key={s.stage}>
-              <h3>{s.stage}</h3>
+              <span className="cs-step-num">{i + 1}</span>
               <div>
+                <h3>{s.stage}</h3>
                 {s.did ? <p>{s.did}</p> : <Pending block>{s.pendingDid}</Pending>}
+                {i === 0 && (
+                  <Pending block>
+                    How I learned about users: stakeholder interviews, driver ride-alongs, workflow mapping, review of
+                    existing spreadsheets and call logs, competitor review.
+                  </Pending>
+                )}
                 <small>Evidence: {s.evidence}</small>
               </div>
             </li>
           ))}
-        </ul>
+        </ol>
         {SHOW_PENDING && (
           <div className="cs-table-wrap">
             <table className="cs-table">
@@ -279,90 +365,17 @@ export default function PharmacyCaseStudy({ project }: { project: Project }) {
             </table>
           </div>
         )}
-        <Visual section="Journey">Six-stage journey with the gate at each stage</Visual>
-      </Section>
-
-      <Section title="How I learned about users">
         <Pending block>
-          Add the evidence: stakeholder interviews, driver ride-alongs, workflow mapping, review of existing spreadsheets
-          and call logs, competitor review. Hiring managers look for what you did, not only what you concluded.
+          Collaboration and leadership: how you worked with the product owner and engineers, a disagreement you resolved
+          with evidence, how you handled feedback from franchises and pharmacies, and anything you led.
         </Pending>
-        <div className="cs-insight">
-          <span>Core insight</span>
-          <p>
-            Every role looks at the same order but needs to decide something different next. I designed around the next
-            action per role per status, not around data tables.
-          </p>
-        </div>
-      </Section>
-
-      <Section title="Constraints" lead="What made this product hard to design.">
-        <div className="cs-cards cs-cards-2">
-          {constraints.map(([label, text]) => (
-            <article key={label} className="cs-card">
-              <h3>{label}</h3>
-              <p>{text}</p>
-            </article>
-          ))}
-        </div>
-        <div className="cs-leftout">
-          <h3>What we left out of this release</h3>
-          <p>Scope discipline: no patient app, no online payments, no automatic pricing and no route optimisation in this release.</p>
-          <ul>
-            {leftOut.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        </div>
-      </Section>
-
-      <Section title="The decisions" lead="Four decisions and the trade-off behind each.">
-        <ol className="cs-decisions">
-          {decisions.map((d, i) => (
-            <li key={d.title} className="cs-decision">
-              <span className="cs-dec-num">{String(i + 1).padStart(2, '0')}</span>
-              <h3>{d.title}</h3>
-              {d.options && (
-                <div className="cs-dec-step">
-                  <span>The options</span>
-                  <p>{d.options}</p>
-                </div>
-              )}
-              <div className="cs-dec-step cs-dec-chosen">
-                <span>What we decided</span>
-                <p>{d.decision}</p>
-              </div>
-              <div className="cs-dec-split">
-                <div className="cs-dec-step">
-                  <span>Why</span>
-                  <p>{d.why}</p>
-                </div>
-                <div className="cs-dec-step">
-                  <span>Trade-off</span>
-                  <p>{d.tradeoff}</p>
-                </div>
-              </div>
-            </li>
-          ))}
-        </ol>
-        <Visual section="Decisions">Annotated screens, option sketches, status-by-role matrix</Visual>
-      </Section>
-
-      <Section title="How it works" lead="One system across a web portal and a driver app, shaped around each role.">
-        <Pending block>Insert annotated screens for each highlight. Annotate the decision, not just the interface.</Pending>
-        <div className="cs-cards cs-cards-3">
-          {solution.map(([label, text]) => (
-            <article key={label} className="cs-card cs-card-feature">
-              <h3>{label}</h3>
-              <p>{text}</p>
-            </article>
-          ))}
-        </div>
       </Section>
 
       {SHOW_PENDING && (
-        <Section title="Key flows" lead="Screens for each part of the product.">
+        <Section title="Final designs">
           <div className="cs-cards cs-cards-2">
+            <Visual section="Journey">Six-stage journey with the gate at each stage</Visual>
+            <Visual section="Decisions">Annotated screens, option sketches, status-by-role matrix</Visual>
             <Visual section="Driver app">Home, Map, delivery update in sequence, plus a short screen recording</Visual>
             <Visual section="Billing">Fee verification screen and the resulting dues and invoice views</Visual>
           </div>
@@ -370,7 +383,7 @@ export default function PharmacyCaseStudy({ project }: { project: Project }) {
       )}
 
       <Section
-        title="The impact"
+        title="Outcome"
         lead="Success metrics were defined up front, including 100% proof-of-delivery coverage (enforced by the product), dispatch time, pharmacy adoption (weekly active pharmacies) and driver adoption (check-ins on shift days)."
       >
         <Pending block>
@@ -418,24 +431,12 @@ export default function PharmacyCaseStudy({ project }: { project: Project }) {
         <Visual section="Impact">Charts or before and after numbers</Visual>
       </Section>
 
-      {SHOW_PENDING && (
-        <Section title="Collaboration and leadership">
-          <Pending block>
-            Add 3 to 4 lines: how you worked with the product owner and engineers, a disagreement you resolved with
-            evidence, how you handled feedback from franchises and pharmacies, and anything you led.
-          </Pending>
-        </Section>
-      )}
-
-      <Section
-        title="Reflection"
-        lead="In multi-role products, the hard design problem is the shared model underneath, not any single screen."
-      >
-        <div className="cs-cards cs-cards-2">
+      <Section title="Reflection">
+        <div className="cs-consider">
           {reflection
             .filter((r) => r.text || SHOW_PENDING)
             .map((r) => (
-              <article key={r.label} className="cs-card">
+              <article key={r.label}>
                 <h3>{r.label}</h3>
                 {r.text ? <p>{r.text}</p> : <Pending>{r.pending}</Pending>}
               </article>

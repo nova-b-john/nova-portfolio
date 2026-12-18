@@ -293,7 +293,7 @@ export default function App() {
           <a href="#connect" onClick={(e) => { e.preventDefault(); closeProject('#connect') }}>Contact</a>
         </nav>
 
-        <ProjectDetail project={activeProject} />
+        <ProjectDetail project={activeProject} onNavigate={closeProject} />
 
         <footer className="footer" data-nav="dark">
           <div className="foot-brand">
