@@ -43,29 +43,6 @@ const pains = [
   ['Head office', 'No view of revenue, dues or performance across franchises'],
 ] as const
 
-const process: { stage: string; did: string }[] = [
-  {
-    stage: 'Discover',
-    did: 'I dug into existing workflows, call logs, and spreadsheets—and talked through edge cases with stakeholders—to map the booking-to-settlement journey and spot where each role got stuck.',
-  },
-  {
-    stage: 'Define',
-    did: 'We aligned on release goals, non-goals, personas, role permissions, and the success metrics we’d use to measure launch.',
-  },
-  {
-    stage: 'Design',
-    did: 'I turned those business rules into a clear order status model, core flows, and interfaces for both the web portal and the driver mobile app.',
-  },
-  {
-    stage: 'Validate',
-    did: 'We reviewed interactive prototypes with stakeholders to stress-test real-world edge cases—like failed delivery attempts, duplicate patients, and cash/card splits—before locking the build.',
-  },
-  {
-    stage: 'Deliver',
-    did: 'I handed off detailed specs and acceptance criteria so engineering knew exactly how every status, permission, and edge case should behave.',
-  },
-]
-
 const solution = [
   ['Pharmacy booking', 'Made booking fast and mess-free—matching patient records by phone number within each pharmacy, merging duplicates easily, and automating repeat orders overnight.'],
   ['Franchise dispatch', 'Gave operators the ability to assign or bulk-assign drivers, see live locations on a map, and let drivers claim unassigned orders that have been sitting for over five minutes.'],
@@ -218,23 +195,6 @@ export default function PharmacyCaseStudy({ project }: { project: Project }) {
             <li key={label}>
               <h3>{label}</h3>
               <p>{text}</p>
-            </li>
-          ))}
-        </ol>
-      </Section>
-
-      <Section
-        title="The process"
-        lead="The hardest part of this project wasn't the visual UI—it was taking messy real-world rules like fee verification, commissions, and doorstep collections and turning them into a product structure that actually makes sense to use."
-      >
-        <ol className="cs-steps">
-          {process.map((s, i) => (
-            <li key={s.stage}>
-              <span className="cs-step-num">{i + 1}</span>
-              <div>
-                <h3>{s.stage}</h3>
-                <p>{s.did}</p>
-              </div>
             </li>
           ))}
         </ol>

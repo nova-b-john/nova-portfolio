@@ -510,14 +510,7 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 }
 .cs-numbered-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(24px, 4vw, 56px); }
 .cs-numbered-2 li { grid-template-columns: 44px minmax(0, 1fr); }
-.cs-numbered h3, .cs-consider h3, .cs-steps h3 {
-  font-family: var(--serif); font-weight: 400; color: #fff3e5;
-  font-size: clamp(22px, 2vw, 28px); line-height: 1.1; margin: 0;
-}
-.cs-numbered p, .cs-consider p, .cs-steps p {
-  font-family: var(--sans); font-size: 16px; line-height: 1.6; color: #fff3e5; margin: 0; opacity: .9;
-}
-
+.cs-numbered h3, .cs-consider h3, .cs-numbered p, .cs-consider p, 
 .cs-consider { display: grid; gap: 14px; }
 .cs-consider article {
   background: var(--cs-card); border: 1px solid var(--cs-line); border-radius: 18px;
@@ -525,16 +518,6 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 }
 .cs-consider b { font-weight: 700; color: var(--cs-accent); }
 
-.cs-steps { list-style: none; margin: 0; padding: 0; display: grid; }
-.cs-steps li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 18px; position: relative; padding-bottom: 28px; }
-.cs-steps li:not(:last-child)::after {
-  content: ""; position: absolute; left: 21px; top: 48px; bottom: 6px; width: 1px; background: var(--cs-line);
-}
-.cs-step-num {
-  width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
-  background: var(--cs-accent); color: #2a1016; font-family: var(--serif); font-size: 22px;
-}
-.cs-steps li > div { display: grid; gap: 8px; padding-top: 8px; }
 
 .cs-table-wrap { overflow-x: auto; }
 .cs-table { width: 100%; border-collapse: collapse; min-width: 520px; }
