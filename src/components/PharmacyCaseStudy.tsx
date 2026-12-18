@@ -58,14 +58,6 @@ const successMetrics = [
   ['Driver adoption', 'Check-ins on shift days.'],
 ] as const
 
-const metrics = [
-  'Time to book an order',
-  'Order-to-assignment time',
-  'First-attempt delivery rate',
-  'Fee verification lag',
-  'Unreconciled collections after 7 days',
-]
-
 function BeforeDiagram() {
   return (
     <figure className="cs-diagram">
@@ -200,37 +192,6 @@ export default function PharmacyCaseStudy({ project }: { project: Project }) {
             </article>
           ))}
         </div>
-        {SHOW_PENDING && (
-          <div className="cs-table-wrap">
-            <table className="cs-table">
-              <thead>
-                <tr>
-                  <th>Metric</th>
-                  <th>Before</th>
-                  <th>After</th>
-                  <th>How measured</th>
-                </tr>
-              </thead>
-              <tbody>
-                {metrics.map((m) => (
-                  <tr key={m}>
-                    <td>{m}</td>
-                    <td>
-                      <Pending>—</Pending>
-                    </td>
-                    <td>
-                      <Pending>—</Pending>
-                    </td>
-                    <td>
-                      <Pending>—</Pending>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
-        <Visual section="Impact">Charts or before and after numbers</Visual>
       </Section>
 
       {next && next.slug !== project.slug && (
