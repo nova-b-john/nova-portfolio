@@ -414,15 +414,16 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 /* ---------- long-form case study (Vijay-style structure) ---------- */
 .cs { --cs-line: rgba(255, 243, 230, .2); --cs-card: rgba(255, 243, 230, .06); --cs-w: 1040px; }
 .cs > * { max-width: var(--cs-w); margin-inline: auto; }
-.cs-eyebrow, .cs-facts dt, .cs-hmw span, .cs-insight span,
+.cs-facts dt, .cs-hmw span, .cs-insight span,
 .cs-dec-step span, .cs-next > span, .cs-next dt, .cs-visual span, .cs-table th, .cs-dg-tag {
   font-family: var(--sans); font-size: 11px; font-weight: 700;
   letter-spacing: .14em; text-transform: uppercase;
 }
 
 .cs-hero { margin-bottom: clamp(32px, 4vw, 48px); }
-.cs-eyebrow { color: var(--cs-accent); margin: 0 0 16px; }
+.cs-title .nowrap { white-space: nowrap; }
 .cs-title {
+  text-wrap: balance;
   font-family: var(--serif); font-weight: 400; color: #fff3e5;
   font-size: clamp(52px, 9vw, 128px); line-height: .9; letter-spacing: -.02em; margin: 0 0 22px;
 }

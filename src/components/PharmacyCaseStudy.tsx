@@ -179,8 +179,9 @@ export default function PharmacyCaseStudy({ project }: { project: Project }) {
   return (
     <article className="pd cs" data-nav="dark" style={{ '--cs-accent': project.accent } as CSSProperties}>
       <header className="cs-hero">
-        <p className="cs-eyebrow">Last-Mile Pharmacy Delivery Platform</p>
-        <h1 className="cs-title">{project.title}</h1>
+        <h1 className="cs-title">
+          <span className="nowrap">Last-Mile</span> Pharmacy Delivery Platform
+        </h1>
         <p className="cs-desc">
           Designing a last-mile delivery platform for pharmacies: a single system where every order, driver and dollar
           is visible to the people who need it, and to no one else.
