@@ -1,4 +1,4 @@
-import { useEffect, type CSSProperties, type MouseEvent, type ReactNode } from 'react'
+import { useEffect, type CSSProperties, type ReactNode } from 'react'
 import { projects, type Project } from '../data/projects'
 
 /** Unfilled case-study fields render only in local dev, never in the production build. */
@@ -168,18 +168,7 @@ function BeforeDiagram() {
   )
 }
 
-export default function PharmacyCaseStudy({
-  project,
-  onNavigate,
-}: {
-  project: Project
-  onNavigate?: (hash: string) => void
-}) {
-  const go = (hash: string) => (e: MouseEvent) => {
-    if (!onNavigate) return
-    e.preventDefault()
-    onNavigate(hash)
-  }
+export default function PharmacyCaseStudy({ project }: { project: Project }) {
 
   useEffect(() => {
     window.scrollTo(0, 0)
@@ -191,17 +180,6 @@ export default function PharmacyCaseStudy({
   return (
     <article className="pd cs" data-nav="dark" style={{ '--cs-accent': project.accent } as CSSProperties}>
       <header className="cs-hero">
-        <nav className="cs-crumbs" aria-label="Breadcrumb">
-          <a href="#top" onClick={go('#top')}>
-            Home
-          </a>
-          <span aria-hidden="true">→</span>
-          <a href="#work" onClick={go('#work')}>
-            Work
-          </a>
-          <span aria-hidden="true">→</span>
-          <span>Last-Mile Pharmacy Delivery Platform</span>
-        </nav>
         <h1 className="cs-title">
           <span className="nowrap">Last-Mile</span> Pharmacy Delivery Platform
         </h1>

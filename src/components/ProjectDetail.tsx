@@ -4,11 +4,10 @@ import PharmacyCaseStudy from './PharmacyCaseStudy'
 
 type Props = {
   project: Project
-  onNavigate?: (hash: string) => void
 }
 
-export default function ProjectDetail({ project, onNavigate }: Props) {
-  if (project.slug === 'pharmacy-delivery') return <PharmacyCaseStudy project={project} onNavigate={onNavigate} />
+export default function ProjectDetail({ project }: Props) {
+  if (project.slug === 'pharmacy-delivery') return <PharmacyCaseStudy project={project} />
   return <StandardDetail project={project} />
 }
 
