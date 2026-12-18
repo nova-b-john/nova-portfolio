@@ -501,13 +501,15 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 
 .cs-numbered { list-style: none; margin: 0; padding: 0; counter-reset: n; display: grid; }
 .cs-numbered li {
-  counter-increment: n; display: grid; grid-template-columns: 56px minmax(0, 1fr) minmax(0, 1.6fr); column-gap: 24px; align-items: baseline;
-  padding: 20px 0; border-bottom: 1px solid var(--cs-line);
+  counter-increment: n; display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: 12px; row-gap: 6px;
+  padding: 18px 0; border-bottom: 1px solid var(--cs-line);
 }
 .cs-numbered li::before {
-  content: counter(n) ".";
+  content: counter(n) "."; grid-row: span 2;
   font-family: var(--serif); font-size: 30px; line-height: 1; color: var(--cs-accent);
 }
+.cs-numbered-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(24px, 4vw, 56px); }
+.cs-numbered-2 li { grid-template-columns: 44px minmax(0, 1fr); }
 .cs-numbered h3, .cs-consider h3, .cs-steps h3, .cs-subhead {
   font-family: var(--serif); font-weight: 400; color: #fff3e5;
   font-size: clamp(22px, 2vw, 28px); line-height: 1.1; margin: 0;
@@ -593,8 +595,8 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 @media (max-width: 600px) {
   .cs-cards-2, .cs-cards-3 { grid-template-columns: 1fr; }
   .cs-demonstrates > div { grid-template-columns: 1fr; gap: 6px; }
-  .cs-numbered li { grid-template-columns: 40px minmax(0, 1fr); row-gap: 6px; }
-  .cs-numbered p { grid-column: 2; }
+  .cs-numbered-2 { grid-template-columns: 1fr; }
+  .cs-numbered li { grid-template-columns: 40px minmax(0, 1fr); }
   .cs-dg-row { grid-template-columns: 1fr; gap: 0; }
   .cs-dg-side { grid-template-columns: 1fr 1fr; }
   .cs-dg-link { height: 28px; width: 0; border-top: 0; border-left: 2px dashed #e86a3e; justify-self: center; }

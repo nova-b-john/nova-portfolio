@@ -222,7 +222,7 @@ export default function PharmacyCaseStudy({ project }: { project: Project }) {
           pain on the same order.
         </p>
         <BeforeDiagram />
-        <ol className="cs-numbered">
+        <ol className="cs-numbered cs-numbered-2">
           {pains.map(([who, pain]) => (
             <li key={who}>
               <h3>{who}</h3>
