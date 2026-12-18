@@ -38,10 +38,13 @@ function slugFromHash() {
   return m?.[1] ?? null
 }
 
+/** How many projects appear in the work grid. */
+const WORK_LIMIT = 4
+
 /** Checkerboard cells: text | art on even rows, art | text on odd rows. */
 function workCells(cols: number) {
   const cells: { key: string; kind: 'text' | 'art'; project: Project }[] = []
-  projects.forEach((project, i) => {
+  projects.slice(0, WORK_LIMIT).forEach((project, i) => {
     let textFirst = true
     if (cols <= 1) textFirst = true
     else if (cols === 2) textFirst = i % 2 === 0
