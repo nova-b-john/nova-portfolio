@@ -1,4 +1,4 @@
-import pharmacyDelivery from '../assets/work/pharmacy-delivery.png'
+import pharmacyDelivery from '../assets/work/pharmacy-delivery.jpg'
 import softLaunch from '../assets/work/soft-launch.png'
 import romanceBookish from '../assets/work/romance-bookish.png'
 import goCompare from '../assets/work/go-compare.jpg'
