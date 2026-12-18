@@ -23,15 +23,17 @@ export default function ProjectDetail({ project }: Props) {
         <img src={project.cover} alt="" />
       </figure>
 
-      <dl className="pd-meta">
+      <dl className="pd-meta" style={{ ['--meta-cols' as string]: project.year ? 4 : 3 }}>
         <div>
           <dt>Role</dt>
           <dd>{project.role}</dd>
         </div>
-        <div>
-          <dt>Year</dt>
-          <dd>{project.year}</dd>
-        </div>
+        {project.year && (
+          <div>
+            <dt>Year</dt>
+            <dd>{project.year}</dd>
+          </div>
+        )}
         <div>
           <dt>Scope</dt>
           <dd>{project.scope}</dd>

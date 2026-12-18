@@ -380,11 +380,12 @@ export default function App() {
       {/* ----------------------------------------------------------- work */}
       <section className="work" id="work" data-nav="dark">
         <div className="work-grid" style={{ '--work-cols': workCols } as CSSProperties}>
-          {workCells(workCols).map((cell) =>
-            cell.kind === 'text' ? (
+          {workCells(workCols).map((cell, idx, all) => {
+            const wide = workCols === 4 && all.length % 4 === 2 && idx >= all.length - 2
+            return cell.kind === 'text' ? (
               <a
                 key={cell.key}
-                className="work-cell work-cell-text"
+                className={`work-cell work-cell-text${wide ? ' work-cell-wide' : ''}`}
                 href={`#work/${cell.project.slug}`}
                 data-cursor-label="View"
                 aria-label={cell.project.title}
@@ -403,7 +404,7 @@ export default function App() {
             ) : (
               <a
                 key={cell.key}
-                className="work-cell work-cell-art"
+                className={`work-cell work-cell-art${wide ? ' work-cell-wide' : ''}`}
                 href={`#work/${cell.project.slug}`}
                 data-cursor-label="View"
                 aria-label={cell.project.title}
@@ -414,8 +415,8 @@ export default function App() {
               >
                 <img src={cell.project.cover} alt="" />
               </a>
-            ),
-          )}
+            )
+          })}
         </div>
       </section>
 

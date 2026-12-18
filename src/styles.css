@@ -249,6 +249,8 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 .work { background: #541623; padding: 0; position: relative; z-index: 3; }
 .work-grid { display: grid; grid-template-columns: repeat(var(--work-cols, 4), 1fr); gap: 0; }
 .work-cell { position: relative; aspect-ratio: 1; min-height: 0; overflow: hidden; }
+/* 4-col grid with an odd project count: last pair splits the final row evenly */
+.work-cell-wide { grid-column: span 2; aspect-ratio: 2 / 1; }
 .work-cell-text {
   display: flex; flex-direction: column; justify-content: space-between;
   padding: clamp(16px, 2vw, 28px); background: #d0e0f6; color: var(--wine); text-decoration: none;
@@ -352,7 +354,7 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 }
 .pd-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .pd-meta {
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  display: grid; grid-template-columns: repeat(var(--meta-cols, 4), minmax(0, 1fr));
   gap: clamp(16px, 2vw, 28px); padding: clamp(28px, 3.5vw, 40px) 0;
   border-top: 1px solid rgba(255, 243, 230, .18);
   border-bottom: 1px solid rgba(255, 243, 230, .18);
@@ -377,7 +379,7 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
   letter-spacing: .12em; text-transform: uppercase; color: #fff3e5; opacity: .6; margin: 0 0 12px;
 }
 .pd-story p, .pd-outcome p {
-  font-family: var(--serif); font-size: clamp(20px, 2.1vw, 28px); line-height: 1.35;
+  font-family: var(--sans); font-size: clamp(16px, 1.4vw, 19px); line-height: 1.6;
   color: #fff3e5; opacity: .92;
 }
 .pd-story-grid {

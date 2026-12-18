@@ -1,3 +1,4 @@
+import pharmacyDelivery from '../assets/work/pharmacy-delivery.svg'
 import softLaunch from '../assets/work/soft-launch.png'
 import romanceBookish from '../assets/work/romance-bookish.png'
 import goCompare from '../assets/work/go-compare.jpg'
@@ -10,7 +11,7 @@ export type Project = {
   cover: string
   services: string[]
   role: string
-  year: string
+  year?: string
   scope: string
   tools: string[]
   summary: string
@@ -23,6 +24,27 @@ export type Project = {
 }
 
 export const projects: Project[] = [
+  {
+    slug: 'pharmacy-delivery',
+    title: 'Pharmacy Delivery Platform',
+    lines: ['One order,', 'five roles,', 'three surfaces'] as const,
+    cover: pharmacyDelivery,
+    services: ['Product design', 'Web portal', 'Driver app'],
+    role: 'Product designer',
+    scope: 'Web portal + driver app',
+    tools: ['Figma'],
+    summary:
+      'Pharmacy home delivery runs on calls, paper and spreadsheets, so four parties working on the same order never see the same truth. I designed one system where every order, driver and dollar is visible to the people who need it, and to no one else.',
+    challenge:
+      'Medication delivery is time-sensitive and involves patient data and cash at the door, so every miss is costly: failed deliveries, unbilled fees, unreconciled collections and privacy exposure. Pharmacies could not book or reconcile, franchise operators dispatched by phone, drivers missed door notes, and head office had no view across franchises.',
+    approach:
+      'I designed around the next action per role per status, not data tables. A shared status model decides what each of five roles can do, fee verification stays a human step, delivery needs a signature or photo, and drivers check in before any delivery action — across a web portal and a one-handed driver app.',
+    outcome:
+      'Success was defined up front: 100% proof-of-delivery coverage enforced by the product, faster dispatch, weekly active pharmacies and driver check-ins on shift days. In a multi-role product, the hard design problem is the shared model underneath, not any single screen.',
+    pull: 'One order, five roles, three surfaces.',
+    accent: '#7FD1B9',
+    galleryNote: 'Portal and driver app frames',
+  },
   {
     slug: 'soft-launch',
     title: 'Soft Launch',
