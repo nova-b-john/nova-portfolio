@@ -548,10 +548,10 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
   --brick-w: clamp(30px, 4.2vw, 44px); --brick-h: clamp(11px, 1.4vw, 15px);
   max-width: none; margin: 0 calc(-1 * var(--pad));
   height: calc(var(--brick-h) * 2);
-  --brick: #8aa6dc;
+  --brick: #8aa6dc; --brick-alt: #f5522a;
   background:
-    linear-gradient(90deg, transparent 50%, var(--brick) 0) 0 0 / calc(var(--brick-w) * 2) var(--brick-h) repeat-x,
-    linear-gradient(90deg, var(--brick) 50%, transparent 0) 0 100% / calc(var(--brick-w) * 2) var(--brick-h) repeat-x;
+    linear-gradient(90deg, var(--brick-alt) 50%, var(--brick) 0) 0 0 / calc(var(--brick-w) * 2) var(--brick-h) repeat-x,
+    linear-gradient(90deg, var(--brick) 50%, var(--brick-alt) 0) 0 100% / calc(var(--brick-w) * 2) var(--brick-h) repeat-x;
   animation: ab-bricks 2.4s linear infinite;
 }
 /* One brick period per loop: top row drifts left, bottom row drifts right */
