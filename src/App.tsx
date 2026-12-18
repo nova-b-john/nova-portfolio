@@ -416,7 +416,7 @@ export default function App() {
                   openProject(cell.project.slug)
                 }}
               >
-                <img src={cell.project.cover} alt="" />
+                <img src={cell.project.card ?? cell.project.cover} alt="" />
               </a>
             )
           })}

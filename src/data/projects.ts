@@ -1,4 +1,5 @@
 import pharmacyDelivery from '../assets/work/pharmacy-delivery.png'
+import pharmacyDeliveryCard from '../assets/work/pharmacy-delivery-card.jpg'
 import softLaunch from '../assets/work/soft-launch.png'
 import romanceBookish from '../assets/work/romance-bookish.png'
 import goCompare from '../assets/work/go-compare.jpg'
@@ -9,6 +10,7 @@ export type Project = {
   title: string
   lines: readonly [string, string, string]
   cover: string
+  card?: string
   services: string[]
   role: string
   year?: string
@@ -29,6 +31,7 @@ export const projects: Project[] = [
     title: 'Pharmacy Delivery Platform',
     lines: ['One order,', 'five roles,', 'three surfaces'] as const,
     cover: pharmacyDelivery,
+    card: pharmacyDeliveryCard,
     services: ['Product design', 'Web portal', 'Driver app'],
     role: 'Product designer',
     scope: 'Web portal + driver app',
