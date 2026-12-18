@@ -88,11 +88,11 @@ const decisions: { title: string; options?: string; decision: string; why: strin
 ]
 
 const solution = [
-  ['Pharmacy booking', 'Patient records matched by phone inside the pharmacy, duplicate merge, nightly repeat orders.'],
-  ['Franchise dispatch', 'Assign or bulk-assign drivers, delivery managers and drivers claim unassigned orders older than five minutes, live driver tracking on a map.'],
-  ['Driver app', 'Four tabs (Home, Map, Report, Profile), route and one-tap navigation, adaptive delivery update screen.'],
-  ['Billing', 'Dues, invoices and settlements as visible states, PDF invoices, payment-method filters, 1.2% card fee applied to card collections only.'],
-  ['Roles', 'Head office sees all, franchises their network, pharmacies their own data, drivers their assigned orders, delivery managers franchise-wide.'],
+  ['Pharmacy booking', 'Made booking fast and mess-free—matching patient records by phone number within each pharmacy, merging duplicates easily, and automating repeat orders overnight.'],
+  ['Franchise dispatch', 'Gave operators the ability to assign or bulk-assign drivers, see live locations on a map, and let drivers claim unassigned orders that have been sitting for over five minutes.'],
+  ['Driver app', 'Kept the mobile experience simple with four core tabs (Home, Map, Report, Profile), one-tap navigation along the route, and a delivery screen that adapts to whatever happens at the door.'],
+  ['Billing', 'Turned dues, invoices, and settlements into clear, trackable states—complete with PDF downloads, payment-method filters, and a 1.2% fee applied automatically to card collections.'],
+  ['Roles & visibility', 'Built strict boundaries so everyone sees only what matters to them: head office gets the full picture, franchises see their network, pharmacies see their own orders, and drivers focus on their assigned stops (with franchise-wide access for delivery managers).'],
 ] as const
 
 const successMetrics = [
