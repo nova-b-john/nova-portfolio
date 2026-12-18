@@ -363,7 +363,7 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 }
 .pd-meta dt {
   font-family: var(--sans); font-size: 11px; font-weight: 700;
-  letter-spacing: .14em; text-transform: uppercase; color: #fff3e5; opacity: .55; margin-bottom: 8px;
+  letter-spacing: .14em; text-transform: uppercase; color: #fff3e5; opacity: .3; margin-bottom: 8px;
 }
 .pd-meta dd {
   font-family: var(--serif); font-size: clamp(18px, 1.8vw, 26px); line-height: 1.2;
@@ -436,7 +436,7 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
   display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 20px 32px;
   margin: 0; padding: 22px 0; border-top: 1px solid var(--cs-line); border-bottom: 1px solid var(--cs-line);
 }
-.cs-facts dt { color: #fff3e5; opacity: .55; margin-bottom: 6px; }
+.cs-facts dt { color: #fff3e5; opacity: .3; margin-bottom: 6px; }
 .cs-facts dd { font-family: var(--sans); font-size: 15px; line-height: 1.45; color: #fff3e5; margin: 0; max-width: 22ch; }
 .cs-cover { max-width: var(--cs-w); border-radius: 20px; }
 
@@ -542,9 +542,56 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 .cs-pending b { font-weight: 700; letter-spacing: .1em; text-transform: uppercase; font-size: 10px; margin-right: 4px; }
 .cs .cs-pending-block { display: block; padding: 12px 14px; font-size: 14px; margin: 0; color: #ffd98a; opacity: 1; }
 /* ---------- about page ---------- */
-.ab-script {
-  font-family: 'Nothing You Could Do', cursive; font-size: clamp(20px, 2vw, 28px);
-  color: var(--cs-accent); transform: rotate(-2deg); transform-origin: left; margin: 0 0 10px;
+.ab-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* Poster: a graph-paper grid of statements, halftone photos and tiny glyphs */
+.ab-poster {
+  --paper: #fff3e5; --ink: #541623;
+  margin: 0; position: relative; border-radius: 20px; background: var(--paper); color: var(--ink);
+  padding: clamp(12px, 5%, 56px); container-type: inline-size;
+}
+.ab-poster::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: .3;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .33 0 0 0 0 .09 0 0 0 0 .14 0 0 0 1.6 -.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.ab-grid {
+  --cols: 12; --rows: 15; --cell: calc(100cqw / var(--cols));
+  --line: rgba(84, 22, 35, .28);
+  position: relative; display: grid; aspect-ratio: var(--cols) / var(--rows);
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); grid-template-rows: repeat(var(--rows), minmax(0, 1fr));
+  background-image: linear-gradient(to right, var(--line) 1px, transparent 1px), linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  background-size: calc(100% / var(--cols)) calc(100% / var(--rows));
+  border-right: 1px solid var(--line); border-bottom: 1px solid var(--line);
+}
+.ab-cell {
+  grid-column: var(--c) / span var(--s); grid-row: var(--r) / span var(--h);
+  min-width: 0; min-height: 0; overflow: hidden; background: var(--paper);
+}
+.ab-text p {
+  margin: 0; padding-left: calc(var(--cell) * .12); white-space: nowrap; text-transform: uppercase;
+  font-family: var(--serif); font-weight: 400; letter-spacing: -.01em;
+  font-size: calc(var(--cell) * .8); line-height: var(--cell);
+}
+.ab-text span { display: block; }
+.ab-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ab-swatch i { display: block; width: 100%; height: 100%; }
+.ab-glyph { display: grid; place-items: center; }
+.ab-glyph svg { width: 58%; height: 58%; }
+.ab-note, .ab-tag { display: flex; align-items: center; }
+.ab-note span {
+  font-family: 'Nothing You Could Do', cursive; font-size: calc(var(--cell) * .4); line-height: 1;
+  padding-left: calc(var(--cell) * .12); transform: rotate(-2deg); white-space: nowrap;
+}
+.ab-tag span {
+  font-family: var(--sans); font-weight: 700; font-size: calc(var(--cell) * .15); letter-spacing: .1em;
+  text-transform: uppercase; padding-left: calc(var(--cell) * .12); white-space: nowrap;
+}
+@media (max-width: 600px) {
+  .ab-grid { --cols: 8; --rows: 18; }
+  .ab-text p { font-size: calc(var(--cell) * .78); }
+  .ab-cell { grid-column: var(--mc) / span var(--ms); grid-row: var(--mr) / span var(--mh); }
+  .ab-cell[data-hide-m] { display: none; }
+  .ab-tag span { font-size: calc(var(--cell) * .2); }
+  .ab-note span { font-size: calc(var(--cell) * .36); }
 }
 .ab-chips { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; }
 .ab-chips li {
