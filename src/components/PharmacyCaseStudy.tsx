@@ -216,7 +216,7 @@ export default function PharmacyCaseStudy({ project }: { project: Project }) {
 
       <Section
         title="The process"
-        lead="Beyond screens, I added value by translating business rules (fee verification, commissions, doorstep collections) into product structure and interface states, which is where this product was hardest."
+        lead="The hardest part of this project wasn't the visual UI—it was taking messy real-world rules like fee verification, commissions, and doorstep collections and turning them into a product structure that actually makes sense to use."
       >
         <Pending block>
           What I did: your specific contribution, e.g. mapped the order lifecycle, defined requirements and permissions,
