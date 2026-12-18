@@ -118,75 +118,47 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 }
 .hero-title .small > span { display: block; }
 
-/* Postage-stamp resume CTA — above the “E” in “before” (desktop) */
-.resume-stamp {
-  --stamp-ink: #f4ecc0;
+/* Resume CTA — ribbon banner with a fleur-style download arrow */
+.resume-ribbon {
+  --rr-fill: #8ba7d6;
+  --rr-rim: #a9c0ea;
+  --rr-ink: #2b1310;
   position: absolute;
   z-index: 2;
   top: 0;
-  left: 0.55em;
-  right: auto;
-  bottom: auto;
-  display: grid;
-  width: clamp(120px, 11em, 168px);
-  aspect-ratio: 168 / 86;
-  color: var(--stamp-ink);
-  transform: rotate(-8deg) translate(-20%, -118%);
-  filter: drop-shadow(3px 5px 0 rgba(0, 0, 0, .35));
+  left: 0;
+  width: clamp(200px, 17vw, 260px);
+  aspect-ratio: 330 / 104;
+  display: block;
+  transform: rotate(-3deg) translateY(-104%);
+  transform-origin: 0 100%;
+  filter: drop-shadow(0 4px 0 rgba(0, 0, 0, .3));
   transition: transform .28s cubic-bezier(.2, .7, .2, 1), filter .28s ease;
-  animation: stamp-pop .85s .28s cubic-bezier(.2, .7, .2, 1) both;
+  animation: ribbon-pop .85s .28s cubic-bezier(.2, .7, .2, 1) both;
 }
-.resume-stamp:hover,
-.resume-stamp:focus-visible {
-  transform: rotate(-3deg) translate(-20%, -118%) scale(1.04);
-  filter: drop-shadow(4px 7px 0 rgba(0, 0, 0, .4));
+.resume-ribbon:hover,
+.resume-ribbon:focus-visible {
+  --rr-fill: #a3bbe4;
+  transform: rotate(-1deg) translateY(-108%);
+  filter: drop-shadow(0 6px 0 rgba(0, 0, 0, .34));
   outline: none;
 }
-.resume-stamp-svg {
-  grid-area: 1 / 1;
-  width: 100%;
-  height: 100%;
-  display: block;
-  overflow: visible;
+.resume-ribbon-svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.rr-rim { fill: none; stroke: var(--rr-rim); stroke-width: 6; stroke-linejoin: round; stroke-linecap: round; }
+.rr-fill { fill: var(--rr-fill); stroke: var(--rr-ink); stroke-width: 1.6; stroke-linejoin: round; transition: fill .28s ease; }
+.rr-line { fill: none; stroke: var(--rr-ink); stroke-width: 1.6; stroke-linecap: round; }
+.rr-text {
+  font-family: var(--serif);
+  font-size: 38px;
+  letter-spacing: .02em;
+  fill: var(--rr-ink);
+  pointer-events: none;
 }
-.resume-stamp-face {
-  grid-area: 1 / 1;
-  position: relative;
-  z-index: 1;
-  display: grid;
-  place-items: center;
-  align-self: stretch;
-  justify-self: stretch;
-  margin: 10% 9% 9%;
-  padding: 0 2px;
-  overflow: hidden;
-  background: transparent;
-}
-.resume-stamp-copy {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  font-family: 'Nothing You Could Do', cursive;
-  font-weight: 400;
-  font-size: clamp(18px, 1.8vw, 23px);
-  line-height: 1.2;
-  letter-spacing: .01em;
-  text-transform: none;
-  color: var(--stamp-ink);
-  text-shadow: 0 1px 0 rgba(0, 0, 0, .25);
-  white-space: nowrap;
-}
-.resume-stamp-icon {
-  width: 1.15em;
-  height: 1.15em;
-  flex-shrink: 0;
-  color: var(--stamp-ink);
-}
-@keyframes stamp-pop {
-  from { transform: rotate(-8deg) translate(-20%, -90%) scale(.92); opacity: 0; }
-  to { transform: rotate(-8deg) translate(-20%, -118%); opacity: 1; }
+.resume-ribbon:hover .rr-fill,
+.resume-ribbon:focus-visible .rr-fill { fill: var(--rr-fill); }
+@keyframes ribbon-pop {
+  from { transform: rotate(-3deg) translateY(-80%); opacity: 0; }
+  to { transform: rotate(-3deg) translateY(-104%); opacity: 1; }
 }
 /* ---------- about: split art + striped panel ---------- */
 .about { display: grid; grid-template-columns: 1fr 1fr; min-height: max(100svh, 680px); color: var(--wine); }
@@ -659,7 +631,7 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
   .work-arrow { font-size: 20px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .d-burst, .hero-title .row, .resume-stamp { animation: none !important; }
+  .d-burst, .hero-title .row, .resume-ribbon { animation: none !important; }
   .aside-card, .aside-card:hover { transition: none; transform: none; }
   .bar { transition: color .3s ease, background .3s ease, border-color .3s ease; }
   .bar.is-hidden { transform: translateY(0); opacity: 0; }
@@ -700,28 +672,26 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
     line-height: 1.1;
   }
   /* Below the ruled text — bottom line stays under “the screen.” */
-  .resume-stamp {
+  .resume-ribbon {
     position: relative;
     top: auto;
     left: auto;
-    width: 128px;
+    width: 210px;
     margin: 0;
-    transform: rotate(-7deg);
-    animation: stamp-pop-mobile .85s .28s cubic-bezier(.2, .7, .2, 1) both;
+    transform: rotate(-2deg);
+    transform-origin: 0 50%;
+    animation: ribbon-pop-mobile .85s .28s cubic-bezier(.2, .7, .2, 1) both;
   }
-  .resume-stamp:hover,
-  .resume-stamp:focus-visible {
-    transform: rotate(-3deg) scale(1.04);
-  }
-  .resume-stamp-copy { font-size: 18px; }
+  .resume-ribbon:hover,
+  .resume-ribbon:focus-visible { transform: rotate(0deg) translateY(-2px); }
   .hero-title { padding-bottom: clamp(28px, 8vw, 48px); }
   .connect-inner h2, .connect-inner p { padding-left: 0; padding-right: 0; }
   .connect-inner h2 { font-size: clamp(76px, 20vw, 120px); }
   .foot-big { font-size: calc((100vw - 2 * var(--pad)) / 9.5); }
 }
-@keyframes stamp-pop-mobile {
-  from { transform: rotate(-7deg) translateY(14px) scale(.92); opacity: 0; }
-  to { transform: rotate(-7deg); opacity: 1; }
+@keyframes ribbon-pop-mobile {
+  from { transform: rotate(-2deg) translateY(14px); opacity: 0; }
+  to { transform: rotate(-2deg); opacity: 1; }
 }
 
 /* ---------- desktop nav (replaces the burger menu) ---------- */

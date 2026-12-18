@@ -347,63 +347,40 @@ export default function App() {
                 <span>the screen.</span>
               </span>
               <a
-                className="resume-stamp"
+                className="resume-ribbon"
                 href="/resume.pdf"
                 download="Nova-B-John-Resume.pdf"
+                aria-label="Download resume"
                 data-cursor-label="CV"
               >
-                <svg className="resume-stamp-svg" viewBox="0 0 168 86" aria-hidden="true">
-                  <defs>
-                    <mask id="resume-stamp-perf" maskUnits="userSpaceOnUse">
-                      <rect width="168" height="86" fill="#fff" />
-                      {Array.from({ length: 14 }, (_, i) => (
-                        <circle key={`t${i}`} cx={12 + i * 12} cy={0} r={5} fill="#000" />
-                      ))}
-                      {Array.from({ length: 14 }, (_, i) => (
-                        <circle key={`b${i}`} cx={12 + i * 12} cy={86} r={5} fill="#000" />
-                      ))}
-                      {Array.from({ length: 6 }, (_, i) => (
-                        <circle key={`l${i}`} cx={0} cy={12 + i * 12} r={5} fill="#000" />
-                      ))}
-                      {Array.from({ length: 6 }, (_, i) => (
-                        <circle key={`r${i}`} cx={168} cy={12 + i * 12} r={5} fill="#000" />
-                      ))}
-                    </mask>
-                    <pattern id="resume-stamp-grain" width="24" height="24" patternUnits="userSpaceOnUse">
-                      <rect width="24" height="24" fill="#2a4f9c" />
-                      <path
-                        d="M12 2c2.2 3.2 2.2 6.8 0 10-2.2-3.2-2.2-6.8 0-10zm0 10c2.2 3.2 2.2 6.8 0 10-2.2-3.2-2.2-6.8 0-10zM2 12c3.2-2.2 6.8-2.2 10 0-3.2 2.2-6.8 2.2-10 0zm10 0c3.2-2.2 6.8-2.2 10 0-3.2 2.2-6.8 2.2-10 0z"
-                        fill="#3d6bb8"
-                        fillOpacity=".55"
-                      />
-                      <circle cx="4" cy="5" r=".7" fill="#1e3f7a" fillOpacity=".45" />
-                      <circle cx="18" cy="7" r=".55" fill="#f4ecc0" fillOpacity=".12" />
-                      <circle cx="9" cy="16" r=".6" fill="#1e3f7a" fillOpacity=".35" />
-                      <circle cx="20" cy="19" r=".5" fill="#f4ecc0" fillOpacity=".1" />
-                      <circle cx="14" cy="4" r=".45" fill="#1e3f7a" fillOpacity=".3" />
-                      <path d="M0 12h24M12 0v24" stroke="#24488f" strokeOpacity=".35" strokeWidth=".4" />
-                    </pattern>
-                    <filter id="resume-stamp-noise" x="0%" y="0%" width="100%" height="100%">
-                      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" stitchTiles="stitch" result="n" />
-                      <feColorMatrix type="matrix" values="0 0 0 0 0.12  0 0 0 0 0.22  0 0 0 0 0.45  0 0 0 0.18 0" />
-                      <feBlend in="SourceGraphic" in2="n" mode="multiply" />
-                    </filter>
-                  </defs>
-                  <rect width="168" height="86" fill="#fff3e5" mask="url(#resume-stamp-perf)" />
-                  <rect x="11" y="10" width="146" height="66" fill="url(#resume-stamp-grain)" filter="url(#resume-stamp-noise)" />
-                  <rect x="15" y="14" width="138" height="58" fill="none" stroke="#f4ecc0" strokeOpacity=".35" strokeWidth="1" />
+                <svg className="resume-ribbon-svg" viewBox="0 0 330 104" aria-hidden="true">
+                  {/* Ribbon body: swallowtail left, curved right end, neck into the download ornament */}
+                  <path
+                    className="rr-rim"
+                    d="M12 26H232Q248 26 252 40Q254 46 258 48Q254 50 252 56Q248 70 232 70H12L34 48Z"
+                  />
+                  <path
+                    className="rr-fill"
+                    d="M12 26H232Q248 26 252 40Q254 46 258 48Q254 50 252 56Q248 70 232 70H12L34 48Z"
+                  />
+                  {/* Neck */}
+                  <path className="rr-rim" d="M256 48H270" />
+                  <path className="rr-line" d="M256 48H270" />
+                  {/* Download ornament: fleur-style arrow pointing down + tray */}
+                  <path
+                    className="rr-rim"
+                    d="M290 80C286 71 272 65 268 54C266 46 274 44 279 48C282 50 285 50 285 46V16H295V46C295 50 298 50 301 48C306 44 314 46 312 54C308 65 294 71 290 80Z"
+                  />
+                  <path
+                    className="rr-fill"
+                    d="M290 80C286 71 272 65 268 54C266 46 274 44 279 48C282 50 285 50 285 46V16H295V46C295 50 298 50 301 48C306 44 314 46 312 54C308 65 294 71 290 80Z"
+                  />
+                  <rect className="rr-rim" x="262" y="88" width="56" height="8" rx="4" />
+                  <rect className="rr-fill" x="262" y="88" width="56" height="8" rx="4" />
+                  <text className="rr-text" x="134" y="49" textAnchor="middle" dominantBaseline="central">
+                    RESUME
+                  </text>
                 </svg>
-                <span className="resume-stamp-face">
-                  <span className="resume-stamp-copy">
-                    <svg className="resume-stamp-icon" viewBox="0 0 24 24" aria-hidden="true">
-                      <path
-                        fill="currentColor"
-                        d="M11 3h2v10.2l3.1-3.1 1.4 1.4L12 17l-5.5-5.5 1.4-1.4L11 13.2V3zM5 19h14v2H5v-2z"
-                      />
-                    </svg>
-                    <span>resume</span>
-                  </span>
-                </span>
               </a>
             </span>
           </span>
