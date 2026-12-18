@@ -154,12 +154,25 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
   position: relative;
   z-index: 1;
   display: grid;
-  place-items: center;
+  grid-template-rows: auto 1fr auto;
+  justify-items: center;
+  align-items: center;
   align-self: stretch;
   justify-self: stretch;
-  margin: 10% 9% 9%;
-  padding: 0 2px;
+  margin: 8% 8% 7%;
+  padding: 2px 4px;
   background: transparent;
+}
+/* Small letterpress caption, like “antique deuce 2023” on the reference */
+.resume-stamp-cap {
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: clamp(6px, .62vw, 8px);
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--stamp-ink);
+  opacity: .75;
+  white-space: nowrap;
 }
 .resume-stamp-copy {
   display: flex;
@@ -169,13 +182,24 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
   gap: 8px;
   font-family: 'Nothing You Could Do', cursive;
   font-weight: 400;
-  font-size: clamp(16px, 1.7vw, 22px);
+  font-size: clamp(18px, 1.95vw, 25px);
   line-height: 1;
-  letter-spacing: .02em;
+  letter-spacing: .01em;
   text-transform: none;
   color: var(--stamp-ink);
-  text-shadow: 0 1px 0 rgba(0, 0, 0, .2);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, .25);
   white-space: nowrap;
+}
+/* Denomination mark, bottom-right like the “20º” on real stamps */
+.resume-stamp-denom {
+  justify-self: end;
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: clamp(6px, .62vw, 8px);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--stamp-ink);
+  opacity: .75;
 }
 .resume-stamp-icon {
   width: 1.15em;
@@ -712,7 +736,8 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
   .resume-stamp:focus-visible {
     transform: rotate(-3deg) scale(1.04);
   }
-  .resume-stamp-copy { font-size: 15px; }
+  .resume-stamp-copy { font-size: 17px; }
+  .resume-stamp-cap, .resume-stamp-denom { font-size: 6.5px; }
   .hero-title { padding-bottom: clamp(28px, 8vw, 48px); }
   .connect-inner h2, .connect-inner p { padding-left: 0; padding-right: 0; }
   .connect-inner h2 { font-size: clamp(76px, 20vw, 120px); }
