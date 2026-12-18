@@ -43,12 +43,32 @@ const pains = [
   ['Head office', 'No view of revenue, dues or performance across franchises'],
 ] as const
 
-const process: { stage: string; did: string | null; pendingDid?: string; evidence: string }[] = [
-  { stage: 'Discover', did: 'Mapped the booking-to-settlement journey and each role’s pain', evidence: 'Journey map, stakeholder notes' },
-  { stage: 'Define', did: 'Set goals, non-goals, personas, permissions and success metrics', evidence: 'Personas, scope slide' },
-  { stage: 'Design', did: 'Order status model, flows, web portal, driver app', evidence: 'Flows, wireframes, key screens' },
-  { stage: 'Validate', did: null, pendingDid: 'Reviews, prototype tests, field feedback', evidence: 'Findings and what changed' },
-  { stage: 'Deliver', did: 'Specs and handoff, acceptance criteria', evidence: 'Spec excerpt, QA notes' },
+const process: { stage: string; did: string; evidence: string }[] = [
+  {
+    stage: 'Discover',
+    did: 'I dug into existing workflows, call logs, and spreadsheets—and talked through edge cases with stakeholders—to map the booking-to-settlement journey and spot where each role got stuck.',
+    evidence: 'Journey map, stakeholder notes',
+  },
+  {
+    stage: 'Define',
+    did: 'We aligned on release goals, non-goals, personas, role permissions, and the success metrics we’d use to measure launch.',
+    evidence: 'Personas, scope slide',
+  },
+  {
+    stage: 'Design',
+    did: 'I turned those business rules into a clear order status model, core flows, and interfaces for both the web portal and the driver mobile app.',
+    evidence: 'Flows, wireframes, key screens',
+  },
+  {
+    stage: 'Validate',
+    did: 'We reviewed interactive prototypes with stakeholders to stress-test real-world edge cases—like failed delivery attempts, duplicate patients, and cash/card splits—before locking the build.',
+    evidence: 'Findings and what changed',
+  },
+  {
+    stage: 'Deliver',
+    did: 'I handed off detailed specs and acceptance criteria so engineering knew exactly how every status, permission, and edge case should behave.',
+    evidence: 'Spec excerpt, QA notes',
+  },
 ]
 
 const ownership = [
@@ -228,13 +248,7 @@ export default function PharmacyCaseStudy({ project }: { project: Project }) {
               <span className="cs-step-num">{i + 1}</span>
               <div>
                 <h3>{s.stage}</h3>
-                {s.did ? <p>{s.did}</p> : <Pending block>{s.pendingDid}</Pending>}
-                {i === 0 && (
-                  <Pending block>
-                    How I learned about users: stakeholder interviews, driver ride-alongs, workflow mapping, review of
-                    existing spreadsheets and call logs, competitor review.
-                  </Pending>
-                )}
+                <p>{s.did}</p>
                 <small>Evidence: {s.evidence}</small>
               </div>
             </li>
