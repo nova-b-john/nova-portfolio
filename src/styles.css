@@ -416,7 +416,7 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 .cs { --cs-line: rgba(255, 243, 230, .2); --cs-card: rgba(255, 243, 230, .06); --cs-w: 920px; }
 .cs > * { max-width: var(--cs-w); margin-inline: auto; }
 .cs-facts dt, .cs-hmw span,
-.cs-next > span, .cs-next dt, .cs-visual span, .cs-table th, .cs-dg-tag {
+.cs-next > span, .cs-next dt, .cs-table th, .cs-dg-tag {
   font-family: var(--sans); font-size: 11px; font-weight: 700;
   letter-spacing: .14em; text-transform: uppercase;
 }
@@ -544,12 +544,8 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 }
 .cs-pending b { font-weight: 700; letter-spacing: .1em; text-transform: uppercase; font-size: 10px; margin-right: 4px; }
 .cs .cs-pending-block { display: block; padding: 12px 14px; font-size: 14px; margin: 0; color: #ffd98a; opacity: 1; }
-.cs-visual {
-  margin: 0; border: 1px dashed rgba(255, 217, 138, .55); background: rgba(255, 217, 138, .04); border-radius: 20px;
-  min-height: 180px; display: grid; place-content: center; gap: 8px; text-align: center; padding: 24px;
-}
-.cs-visual span { color: #ffd98a; }
-.cs-visual p { font-family: var(--sans); color: #ffd98a; opacity: .8; font-size: 14px; max-width: 40ch; margin: 0; }
+.cs-final { margin: 0; border-radius: 20px; overflow: hidden; }
+.cs-final img { width: 100%; height: auto; display: block; }
 
 @media (max-width: 860px) {
   .cs-cards-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }

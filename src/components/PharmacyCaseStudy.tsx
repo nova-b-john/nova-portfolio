@@ -1,5 +1,6 @@
 import { useEffect, type CSSProperties, type ReactNode } from 'react'
 import { projects, type Project } from '../data/projects'
+import finalDesign from '../assets/work/pharmacy-final-design.jpg'
 
 /** Unfilled case-study fields render only in local dev, never in the production build. */
 const SHOW_PENDING = import.meta.env.DEV
@@ -11,16 +12,6 @@ function Pending({ children, block = false }: { children: ReactNode; block?: boo
     <Tag className={`cs-pending${block ? ' cs-pending-block' : ''}`}>
       <b>To add</b> {children}
     </Tag>
-  )
-}
-
-function Visual({ section, children }: { section: string; children: ReactNode }) {
-  if (!SHOW_PENDING) return null
-  return (
-    <figure className="cs-visual">
-      <span>Visual · {section}</span>
-      <p>{children}</p>
-    </figure>
   )
 }
 
@@ -169,16 +160,11 @@ export default function PharmacyCaseStudy({ project }: { project: Project }) {
         </ol>
       </Section>
 
-      {SHOW_PENDING && (
-        <Section title="Final designs">
-          <div className="cs-cards cs-cards-2">
-            <Visual section="Journey">Six-stage journey with the gate at each stage</Visual>
-            <Visual section="Decisions">Annotated screens, option sketches, status-by-role matrix</Visual>
-            <Visual section="Driver app">Home, Map, delivery update in sequence, plus a short screen recording</Visual>
-            <Visual section="Billing">Fee verification screen and the resulting dues and invoice views</Visual>
-          </div>
-        </Section>
-      )}
+      <Section title="Final designs">
+        <figure className="cs-final">
+          <img src={finalDesign} alt="Admin dashboard of the pharmacy delivery platform on a laptop" />
+        </figure>
+      </Section>
 
       <Section
         title="Outcome"
