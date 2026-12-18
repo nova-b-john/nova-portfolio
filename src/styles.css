@@ -552,6 +552,15 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
   background:
     linear-gradient(90deg, transparent 50%, var(--brick) 0) 0 0 / calc(var(--brick-w) * 2) var(--brick-h) repeat-x,
     linear-gradient(90deg, var(--brick) 50%, transparent 0) 0 100% / calc(var(--brick-w) * 2) var(--brick-h) repeat-x;
+  animation: ab-bricks 2.4s linear infinite;
+}
+/* One brick period per loop: top row drifts left, bottom row drifts right */
+@keyframes ab-bricks {
+  from { background-position: 0 0, 0 100%; }
+  to { background-position: calc(var(--brick-w) * -2) 0, calc(var(--brick-w) * 2) 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cs > .ab-checker { animation: none; }
 }
 .ab-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 /* Poster: a graph-paper grid of statements, halftone photos and tiny glyphs */
@@ -566,7 +575,14 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
   background-size: var(--cell) var(--cell);
   background-position: calc(50% - (var(--cols) - 1) / 2 * var(--cell)) var(--vpad);
 }
-.cs > .ab-poster { max-width: none; margin: 0 calc(-1 * var(--pad)); border-radius: 0; }
+.cs > .ab-split { max-width: none; margin: 0 calc(-1 * var(--pad)); display: grid; grid-template-columns: 1fr; }
+.ab-side { position: relative; margin: 0; background: #1a1410; aspect-ratio: 4 / 3; overflow: hidden; }
+.ab-side img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
+@media (min-width: 861px) {
+  .cs > .ab-split { grid-template-columns: 1fr 1fr; }
+  .ab-side { aspect-ratio: auto; min-height: 100%; }
+  .ab-poster { --cell: min(76px, calc((50vw - 9px) / var(--cols))); }
+}
 .ab-poster::after {
   content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .3;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .33 0 0 0 0 .09 0 0 0 0 .14 0 0 0 1.6 -.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");

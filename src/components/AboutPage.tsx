@@ -1,7 +1,7 @@
 import { useEffect, type CSSProperties, type ReactNode } from 'react'
 import portrait from '../assets/about/portrait.png'
 import sketch from '../assets/about/sketch.png'
-import lilies from '../assets/about/lilies.png'
+import lilies from '../assets/lilies.jpg'
 import watchlist from '../assets/about/watchlist.png'
 import midSong from '../assets/about/mid-song.png'
 import tabs from '../assets/about/tabs.png'
@@ -37,7 +37,6 @@ const items: Item[] = [
   { kind: 'photo', src: portrait, alt: 'Portrait of Nova, laughing', at: [7, 3, 2, 3], m: [6, 3, 1, 3] },
   { kind: 'glyph', icon: 'cursor', at: [11, 1, 3, 1], m: [5, 1, 4, 1] },
   { kind: 'swatch', at: [10, 1, 4, 1], m: null },
-  { kind: 'photo', src: lilies, alt: 'Lilies', at: [1, 2, 5, 3], m: [1, 2, 5, 3] },
   { kind: 'swatch', at: [12, 1, 5, 1], m: [8, 1, 5, 1] },
   { kind: 'text', lines: ['Pixels', 'second.'], at: [5, 4, 6, 2], m: [4, 4, 6, 2] },
   { kind: 'photo', src: tabs, alt: 'A long list of open browser tabs', at: [10, 2, 6, 2], m: [6, 2, 9, 2] },
@@ -125,7 +124,12 @@ export default function AboutPage({ useful, steps }: Props) {
     <article className="pd cs ab" data-nav="dark" style={{ '--cs-accent': '#f2a9bc' } as CSSProperties}>
       <div className="ab-checker" aria-hidden="true" />
       <h1 className="ab-sr">About me</h1>
-      <Poster />
+      <div className="ab-split" data-nav="light">
+        <figure className="ab-side">
+          <img src={lilies} alt="Lilies in warm light" />
+        </figure>
+        <Poster />
+      </div>
 
       <section className="cs-section" aria-label="Background">
         <header className="cs-head">
