@@ -541,6 +541,25 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 }
 .cs-pending b { font-weight: 700; letter-spacing: .1em; text-transform: uppercase; font-size: 10px; margin-right: 4px; }
 .cs .cs-pending-block { display: block; padding: 12px 14px; font-size: 14px; margin: 0; color: #ffd98a; opacity: 1; }
+/* ---------- about page ---------- */
+.ab-script {
+  font-family: 'Nothing You Could Do', cursive; font-size: clamp(20px, 2vw, 28px);
+  color: var(--cs-accent); transform: rotate(-2deg); transform-origin: left; margin: 0 0 10px;
+}
+.ab-chips { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; }
+.ab-chips li {
+  font-family: var(--sans); font-size: 15px; color: #fff3e5;
+  border: 1px solid var(--cs-line); background: var(--cs-card); border-radius: 999px; padding: 9px 18px;
+}
+.ab-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.ab-btn {
+  display: inline-block; background: #fff3e5; color: #541623; border-radius: 999px; padding: 13px 32px;
+  font-family: var(--sans); font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase;
+  border: 1px solid #fff3e5; text-decoration: none;
+}
+.ab-btn:hover { filter: brightness(.94); }
+.ab-btn-ghost { background: transparent; color: #fff3e5; border-color: var(--cs-line); }
+
 .cs-final-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 2vw, 20px); }
 .cs-final { margin: 0; border-radius: 20px; overflow: hidden; }
 .cs-final img { width: 100%; height: auto; display: block; }

@@ -9,6 +9,7 @@ import { projects, projectBySlug, type Project } from './data/projects'
 import Flow from './components/Flow'
 import Cursor from './components/Cursor'
 import ProjectDetail from './components/ProjectDetail'
+import AboutPage from './components/AboutPage'
 
 const CheckerGL = lazy(() => import('./components/CheckerGL'))
 
@@ -36,6 +37,11 @@ function LiveChecker({ a, b }: { a?: string; b?: string }) {
 function slugFromHash() {
   const m = window.location.hash.match(/^#work\/([a-z0-9-]+)/i)
   return m?.[1] ?? null
+}
+
+const ABOUT_HASH = '#about-me'
+function aboutFromHash() {
+  return window.location.hash === ABOUT_HASH
 }
 
 /** How many projects appear in the work grid. */
@@ -165,12 +171,21 @@ export default function App() {
   const [activeSlug, setActiveSlug] = useState<string | null>(() =>
     typeof window !== 'undefined' ? slugFromHash() : null,
   )
+  const [aboutOpen, setAboutOpen] = useState(() => (typeof window !== 'undefined' ? aboutFromHash() : false))
   const [returnHash, setReturnHash] = useState<string | null>(null)
 
   const activeProject = projectBySlug(activeSlug)
 
+  const openAbout = useCallback(() => {
+    setMenu(false)
+    setActiveSlug(null)
+    setAboutOpen(true)
+    if (window.location.hash !== ABOUT_HASH) window.location.hash = ABOUT_HASH
+  }, [])
+
   const openProject = useCallback((slug: string) => {
     setMenu(false)
+    setAboutOpen(false)
     setActiveSlug(slug)
     const next = `#work/${slug}`
     if (window.location.hash !== next) window.location.hash = next
@@ -178,21 +193,25 @@ export default function App() {
 
   const closeProject = useCallback((hash = '#work') => {
     setActiveSlug(null)
+    setAboutOpen(false)
     setReturnHash(hash)
     const path = `${window.location.pathname}${window.location.search}${hash}`
     window.history.pushState(null, '', path)
   }, [])
 
   useEffect(() => {
-    if (activeSlug || !returnHash) return
+    if (activeSlug || aboutOpen || !returnHash) return
     const id = returnHash.replace('#', '')
     const el = document.getElementById(id)
     el?.scrollIntoView({ behavior: 'instant' as ScrollBehavior })
     setReturnHash(null)
-  }, [activeSlug, returnHash])
+  }, [activeSlug, aboutOpen, returnHash])
 
   useEffect(() => {
-    const sync = () => setActiveSlug(slugFromHash())
+    const sync = () => {
+      setActiveSlug(slugFromHash())
+      setAboutOpen(aboutFromHash())
+    }
     window.addEventListener('hashchange', sync)
     return () => window.removeEventListener('hashchange', sync)
   }, [])
@@ -200,8 +219,10 @@ export default function App() {
   useEffect(() => {
     document.title = activeProject
       ? `${activeProject.title} — Nova B. John`
-      : 'Nova B. John — Product Designer'
-  }, [activeProject])
+      : aboutOpen
+        ? 'About — Nova B. John'
+        : 'Nova B. John — Product Designer'
+  }, [activeProject, aboutOpen])
 
   useEffect(() => {
     const mqTablet = window.matchMedia('(max-width: 860px)')
@@ -247,7 +268,7 @@ export default function App() {
     update()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
-  }, [activeSlug])
+  }, [activeSlug, aboutOpen])
 
   useEffect(() => {
     document.body.style.overflow = menu ? 'hidden' : ''
@@ -268,7 +289,7 @@ export default function App() {
 
   const go = () => setMenu(false)
 
-  if (activeProject) {
+  if (activeProject || aboutOpen) {
     return (
       <>
         <Cursor />
@@ -287,7 +308,7 @@ export default function App() {
             <a href="#top" onClick={(e) => { e.preventDefault(); closeProject('#top') }}>Home</a>
             <a href="#work" onClick={(e) => { e.preventDefault(); closeProject('#work') }}>Work</a>
             <a href="#process" onClick={(e) => { e.preventDefault(); closeProject('#process') }}>Process</a>
-            <a href="#about" onClick={(e) => { e.preventDefault(); closeProject('#about') }}>About</a>
+            <a href={ABOUT_HASH} onClick={(e) => { e.preventDefault(); openAbout() }}>About</a>
             <a href="#connect" onClick={(e) => { e.preventDefault(); closeProject('#connect') }}>Contact</a>
           </nav>
           <button className="burger" aria-label={menu ? 'Close menu' : 'Open menu'} aria-expanded={menu} onClick={() => setMenu(!menu)}>
@@ -298,10 +319,15 @@ export default function App() {
         <nav className={`menu${menu ? ' open' : ''}`} aria-label="Primary" aria-hidden={!menu}>
           <a href="#top" onClick={(e) => { e.preventDefault(); closeProject('#top') }}>Home</a>
           <a href="#work" onClick={(e) => { e.preventDefault(); closeProject('#work') }}>Work</a>
+          <a href={ABOUT_HASH} onClick={(e) => { e.preventDefault(); openAbout() }}>About</a>
           <a href="#connect" onClick={(e) => { e.preventDefault(); closeProject('#connect') }}>Contact</a>
         </nav>
 
-        <ProjectDetail project={activeProject} />
+        {activeProject ? (
+          <ProjectDetail project={activeProject} />
+        ) : (
+          <AboutPage useful={useful} steps={steps as [string, string, string][]} />
+        )}
 
         <footer className="footer" data-nav="dark">
           <div className="foot-brand">
@@ -328,7 +354,7 @@ export default function App() {
           <a href="#top">Home</a>
           <a href="#work">Work</a>
           <a href="#process">Process</a>
-          <a href="#about">About</a>
+          <a href={ABOUT_HASH} onClick={(e) => { e.preventDefault(); openAbout() }}>About</a>
           <a href="#connect">Contact</a>
         </nav>
         <button className="burger" aria-label={menu ? 'Close menu' : 'Open menu'} aria-expanded={menu} onClick={() => setMenu(!menu)}>
@@ -340,7 +366,7 @@ export default function App() {
         <a href="#top" onClick={go}>Home</a>
         <a href="#work" onClick={go}>Work</a>
         <a href="#process" onClick={go}>Process</a>
-        <a href="#about" onClick={go}>About</a>
+        <a href={ABOUT_HASH} onClick={(e) => { e.preventDefault(); openAbout() }}>About</a>
         <a href="#connect" onClick={go}>Contact</a>
       </nav>
 
@@ -457,7 +483,7 @@ export default function App() {
                 <li key={u}>{u}</li>
               ))}
             </ul>
-            <a className="pill" href="#about">Know About Me</a>
+            <a className="pill" href={ABOUT_HASH} onClick={(e) => { e.preventDefault(); openAbout() }}>Know About Me</a>
           </div>
         </div>
       </section>
