@@ -90,43 +90,6 @@ export function LazzaArt() {
   )
 }
 
-export function D2DArt() {
-  return (
-    <Svg label="Coastal road with a delivery van">
-      <defs>
-        <linearGradient id="dSea" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#5f93c2" />
-          <stop offset="1" stopColor="#5050c8" />
-        </linearGradient>
-      </defs>
-      <rect width={W} height={H} fill="#fff3e6" />
-      <rect y={60} width={W} height={150} fill="url(#dSea)" />
-      <path d="M0 100 C 70 90 150 120 300 96 V 120 H 0 Z" fill="#fff3e6" opacity={0.25} />
-      <path d="M170 60 C 215 54 270 66 300 60 V 70 C 260 78 210 72 170 74 Z" fill="#9fae10" />
-      <g fill="#fff3e6" opacity={0.9}>
-        <ellipse cx={60} cy={34} rx={36} ry={10} />
-        <ellipse cx={86} cy={26} rx={24} ry={9} />
-      </g>
-      <path d="M-10 190 C 60 170 140 200 190 160 S 290 90 320 100 V 340 H -10 Z" fill="#9fae10" />
-      <path d="M-10 240 C 70 215 150 250 210 205 S 290 150 320 150 V 340 H -10 Z" fill="#c4e04f" />
-      <path d="M20 340 C 90 290 150 280 200 240 S 260 190 310 180" stroke="#fff3e6" strokeWidth={20} fill="none" strokeLinecap="round" />
-      <path d="M20 340 C 90 290 150 280 200 240 S 260 190 310 180" stroke="#fbc3a6" strokeWidth={2} strokeDasharray="8 8" fill="none" />
-      {/* van */}
-      <g transform="translate(150 262) rotate(-26)">
-        <rect x={-18} y={-14} width={36} height={22} rx={4} fill="#fff3e6" stroke="#d8a4e4" />
-        <rect x={6} y={-10} width={10} height={9} fill="#a9c7fb" />
-        <rect x={-14} y={-8} width={14} height={4} fill="#f5522a" />
-        <circle cx={-9} cy={9} r={4.5} fill="#5c0008" />
-        <circle cx={10} cy={9} r={4.5} fill="#5c0008" />
-      </g>
-      <g fill="#fff3e6">
-        <path d="M40 140 l10 -6 l10 6 l-3 4 h-14 Z" />
-        <path d="M120 120 l8 -5 l8 5 l-2 3 h-12 Z" />
-      </g>
-    </Svg>
-  )
-}
-
 export function VQArt() {
   const bricks = Array.from({ length: 6 }, (_, row) =>
     Array.from({ length: 5 }, (_, col) => (
