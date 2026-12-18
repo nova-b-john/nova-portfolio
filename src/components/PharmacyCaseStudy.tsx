@@ -192,10 +192,6 @@ export default function PharmacyCaseStudy({ project }: { project: Project }) {
         title="Outcome"
         lead="Success metrics were defined up front, including 100% proof-of-delivery coverage (enforced by the product), dispatch time, pharmacy adoption (weekly active pharmacies) and driver adoption (check-ins on shift days)."
       >
-        <Pending block>
-          Add measured results. Show baseline, change and how you measured it. If you do not have production data, say
-          so and show how success was defined.
-        </Pending>
         <div className="cs-cards cs-cards-2">
           {successMetrics.map(([label, text]) => (
             <article key={label} className="cs-card cs-card-metric">
