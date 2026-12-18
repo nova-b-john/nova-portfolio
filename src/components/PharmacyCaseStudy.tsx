@@ -57,13 +57,6 @@ const ownership = [
   ['Design specs and handoff', 'Success metrics', 'Franchise operators and pharmacies'],
 ] as const
 
-const constraints = [
-  ['Five roles', 'Five roles with strict data boundaries: a pharmacy never sees another pharmacy’s customers, and drivers cannot use the web portal.'],
-  ['Money at the door', 'Money moves between pharmacy, franchise and head office, including card, cash and cheque collected at the door.'],
-  ['On the move', 'Drivers work one-handed, in motion, outdoors.'],
-  ['Sensitive data', 'Sensitive data: driver licence and SIN, patient addresses, live location.'],
-] as const
-
 const leftOut = ['Patient app', 'Online payments', 'Automatic pricing', 'Route optimisation']
 
 const decisions: { title: string; options?: string; decision: string; why: string; tradeoff: string }[] = [
@@ -235,14 +228,6 @@ export default function PharmacyCaseStudy({ project }: { project: Project }) {
           give every party in the delivery chain a tool that fits their context, while keeping one record they all
           trust?
         </blockquote>
-        <div className="cs-sub">
-          <h3 className="cs-subhead">Constraints and complexity</h3>
-          <ul className="cs-bullets">
-            {constraints.map(([label, text]) => (
-              <li key={label}>{text}</li>
-            ))}
-          </ul>
-        </div>
       </Section>
 
       <Section

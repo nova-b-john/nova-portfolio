@@ -510,17 +510,12 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 }
 .cs-numbered-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(24px, 4vw, 56px); }
 .cs-numbered-2 li { grid-template-columns: 44px minmax(0, 1fr); }
-.cs-numbered h3, .cs-consider h3, .cs-steps h3, .cs-subhead {
+.cs-numbered h3, .cs-consider h3, .cs-steps h3 {
   font-family: var(--serif); font-weight: 400; color: #fff3e5;
   font-size: clamp(22px, 2vw, 28px); line-height: 1.1; margin: 0;
 }
-.cs-numbered p, .cs-consider p, .cs-steps p, .cs-bullets li {
-  font-family: var(--sans); font-size: 16px; line-height: 1.6; color: #fff3e5; margin: 0; opacity: .9;
+.cs-numbered p, .cs-consider p, .cs-steps p,   font-family: var(--sans); font-size: 16px; line-height: 1.6; color: #fff3e5; margin: 0; opacity: .9;
 }
-.cs-sub { display: grid; gap: 12px; margin-top: 8px; }
-.cs-bullets { margin: 0; padding-left: 20px; display: grid; gap: 8px; list-style: disc outside; }
-.cs-bullets li { display: list-item; }
-.cs-bullets li::marker { color: var(--cs-accent); }
 
 .cs-consider { display: grid; gap: 14px; }
 .cs-consider article {
