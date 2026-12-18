@@ -416,7 +416,7 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 .cs { --cs-line: rgba(255, 243, 230, .2); --cs-card: rgba(255, 243, 230, .06); --cs-w: 920px; }
 .cs > * { max-width: var(--cs-w); margin-inline: auto; }
 .cs-facts dt, .cs-hmw span,
-.cs-next > span, .cs-next dt, .cs-table th, .cs-dg-tag {
+.cs-next > span, .cs-table th, .cs-dg-tag {
   font-family: var(--sans); font-size: 11px; font-weight: 700;
   letter-spacing: .14em; text-transform: uppercase;
 }
@@ -533,9 +533,6 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 .cs-next > span { color: #9e2a2b; }
 .cs-next strong { font-family: var(--serif); font-weight: 400; text-transform: uppercase; font-size: clamp(44px, 6vw, 80px); line-height: .9; }
 .cs-next p { font-family: var(--sans); font-size: 16px; line-height: 1.55; margin: 0; max-width: 56ch; }
-.cs-next dl { display: flex; flex-wrap: wrap; gap: 12px 32px; margin: 6px 0 0; }
-.cs-next dt { color: #9e2a2b; margin-bottom: 4px; }
-.cs-next dd { font-family: var(--sans); font-size: 15px; margin: 0; }
 
 .cs-pending {
   display: inline-block; font-family: var(--sans); font-size: 13px; line-height: 1.45;
@@ -555,7 +552,7 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 }
 @media (max-width: 600px) {
   .cs-cards-2, .cs-cards-3 { grid-template-columns: 1fr; }
-  .cs-next p, .cs-next dl { display: none; }
+  .cs-next p { display: none; }
   .cs-title { font-size: clamp(30px, 9.6vw, 48px); max-width: none; text-wrap: wrap; }
   .cs-numbered-2 { grid-template-columns: 1fr; }
   .cs-final-row { grid-template-columns: 1fr; }

@@ -191,16 +191,6 @@ export default function PharmacyCaseStudy({ project }: { project: Project }) {
           <span>Next case study</span>
           <strong>{next.title}</strong>
           <p>{next.summary}</p>
-          <dl>
-            <div>
-              <dt>Role</dt>
-              <dd>{next.role}</dd>
-            </div>
-            <div>
-              <dt>Scope</dt>
-              <dd>{next.scope}</dd>
-            </div>
-          </dl>
         </a>
       )}
     </article>
