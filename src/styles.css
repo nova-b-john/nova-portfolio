@@ -546,7 +546,7 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 /* Poster: a graph-paper grid of statements, halftone photos and tiny glyphs */
 .ab-poster {
   --paper: #fff3e5; --ink: #541623;
-  margin: 0; position: relative; border-radius: 20px; background: var(--paper); color: var(--ink);
+  margin: 0 auto; position: relative; border-radius: 20px; background: var(--paper); color: var(--ink);
   padding: clamp(12px, 5%, 56px); container-type: inline-size;
 }
 .ab-poster::after {
@@ -573,12 +573,12 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 }
 .ab-text span { display: block; }
 .ab-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.ab-swatch i { display: block; width: 100%; height: 100%; }
+.ab-swatch i { display: block; width: 100%; height: 100%; background: var(--ink); }
 .ab-glyph { display: grid; place-items: center; }
 .ab-glyph svg { width: 58%; height: 58%; }
 .ab-note, .ab-tag { display: flex; align-items: center; }
 .ab-note span {
-  font-family: 'Nothing You Could Do', cursive; font-size: calc(var(--cell) * .4); line-height: 1;
+  font-family: 'Nothing You Could Do', cursive; font-size: calc(var(--cell) * .34); line-height: 1;
   padding-left: calc(var(--cell) * .12); transform: rotate(-2deg); white-space: nowrap;
 }
 .ab-tag span {
