@@ -546,7 +546,7 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 /* Two offset rows of blue bricks, full-bleed under the nav */
 .cs > .ab-checker {
   --brick-w: clamp(30px, 4.2vw, 44px); --brick-h: clamp(11px, 1.4vw, 15px);
-  max-width: none; margin: 0 calc(-1 * var(--pad)) clamp(40px, 5vw, 72px);
+  max-width: none; margin: 0 calc(-1 * var(--pad));
   height: calc(var(--brick-h) * 2);
   --brick: #8aa6dc;
   background:
