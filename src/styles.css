@@ -556,6 +556,7 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
   .cs-facts dd { max-width: none; }
 }
 @media (max-width: 600px) {
+  .cs-next { display: none; }
   .cs-cards-2, .cs-cards-3 { grid-template-columns: 1fr; }
   .cs-numbered-2 { grid-template-columns: 1fr; }
   .cs-numbered li { grid-template-columns: 40px minmax(0, 1fr); }
