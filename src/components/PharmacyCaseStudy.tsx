@@ -232,7 +232,7 @@ export default function PharmacyCaseStudy({ project }: { project: Project }) {
 
       <Section
         title="How did we solve it?"
-        lead="Every role looks at the same order but needs to decide something different next. I designed around the next action per role per status, not around data tables."
+        lead="Everyone looks at the same order, but they all need something different from it. Instead of just dumping information into data tables, I designed the experience around what each person actually needs to do next."
       >
         <ol className="cs-numbered">
           {solution.map(([label, text]) => (
