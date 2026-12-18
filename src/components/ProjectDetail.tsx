@@ -1,11 +1,17 @@
 import { useEffect } from 'react'
 import { type Project } from '../data/projects'
+import PharmacyCaseStudy from './PharmacyCaseStudy'
 
 type Props = {
   project: Project
 }
 
 export default function ProjectDetail({ project }: Props) {
+  if (project.slug === 'pharmacy-delivery') return <PharmacyCaseStudy project={project} />
+  return <StandardDetail project={project} />
+}
+
+function StandardDetail({ project }: Props) {
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [project.slug])
