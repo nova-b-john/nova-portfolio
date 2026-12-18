@@ -544,7 +544,8 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 }
 .cs-pending b { font-weight: 700; letter-spacing: .1em; text-transform: uppercase; font-size: 10px; margin-right: 4px; }
 .cs .cs-pending-block { display: block; padding: 12px 14px; font-size: 14px; margin: 0; color: #ffd98a; opacity: 1; }
-.cs-final { margin: 0 auto; max-width: 540px; border-radius: 20px; overflow: hidden; }
+.cs-final-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 2vw, 20px); }
+.cs-final { margin: 0; border-radius: 20px; overflow: hidden; }
 .cs-final img { width: 100%; height: auto; display: block; }
 
 @media (max-width: 860px) {
@@ -557,6 +558,7 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
   .cs-next p, .cs-next dl { display: none; }
   .cs-title { font-size: clamp(30px, 9.6vw, 48px); max-width: none; text-wrap: wrap; }
   .cs-numbered-2 { grid-template-columns: 1fr; }
+  .cs-final-row { grid-template-columns: 1fr; }
   .cs-numbered li { grid-template-columns: 40px minmax(0, 1fr); }
   .cs-dg-row { grid-template-columns: 1fr; gap: 0; }
   .cs-dg-side { grid-template-columns: 1fr 1fr; }

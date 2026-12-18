@@ -1,6 +1,7 @@
 import { useEffect, type CSSProperties, type ReactNode } from 'react'
 import { projects, type Project } from '../data/projects'
 import finalDesign from '../assets/work/pharmacy-final-design.jpg'
+import driverApp from '../assets/work/pharmacy-driver-app.jpg'
 
 /** Unfilled case-study fields render only in local dev, never in the production build. */
 const SHOW_PENDING = import.meta.env.DEV
@@ -161,9 +162,14 @@ export default function PharmacyCaseStudy({ project }: { project: Project }) {
       </Section>
 
       <Section title="Final designs">
-        <figure className="cs-final">
-          <img src={finalDesign} alt="Admin dashboard of the pharmacy delivery platform on a laptop" />
-        </figure>
+        <div className="cs-final-row">
+          <figure className="cs-final">
+            <img src={finalDesign} alt="Admin dashboard of the pharmacy delivery platform on a laptop" />
+          </figure>
+          <figure className="cs-final">
+            <img src={driverApp} alt="Driver app home screen with deliveries and pending orders on a phone" />
+          </figure>
+        </div>
       </Section>
 
       <Section
