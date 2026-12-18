@@ -66,29 +66,6 @@ const metrics = [
   'Unreconciled collections after 7 days',
 ]
 
-const reflection: { label: string; text: string | null; pending?: string }[] = [
-  { label: 'What went well', text: null, pending: 'e.g. a shared status model kept five roles consistent.' },
-  {
-    label: 'What I would do differently',
-    text: 'Settle open product questions (automatic pricing, patient tracking, unused leave screens) before design, define baselines from day one so impact is provable, and test the delivery screen with real drivers earlier.',
-  },
-  { label: 'What I learned', text: 'In multi-role products, the hard design problem is the shared model underneath, not any single screen.' },
-  {
-    label: 'What is next',
-    text: 'Complete push-notification handling, connect website forms, correct marketing copy that mentions patient tracking, and add success-metric reporting.',
-  },
-]
-
-const demonstrates: { q: string; a: string | null; pending?: string }[] = [
-  { q: 'Can you frame ambiguous problems?', a: 'Turned a four-party coordination problem into one order lifecycle' },
-  { q: 'Do you think in systems?', a: 'Status model, permissions matrix and billing states shared across web and mobile' },
-  { q: 'Can you make and defend trade-offs?', a: 'Manual fee verification, mandatory proof, check-in gate' },
-  { q: 'Do you understand the business?', a: 'Commissions, dues, doorstep collections, HST, subscription plans' },
-  { q: 'Can you design across devices?', a: 'Desk-based web portal and one-handed driver app' },
-  { q: 'Do you work with engineers and stakeholders?', a: null, pending: 'Add your evidence' },
-  { q: 'Can you prove impact?', a: 'Defined metrics and targets', pending: 'Add measured results' },
-]
-
 function BeforeDiagram() {
   return (
     <figure className="cs-diagram">
@@ -258,36 +235,6 @@ export default function PharmacyCaseStudy({ project }: { project: Project }) {
           </div>
         )}
         <Visual section="Impact">Charts or before and after numbers</Visual>
-      </Section>
-
-      <Section title="Reflection">
-        <div className="cs-consider">
-          {reflection
-            .filter((r) => r.text || SHOW_PENDING)
-            .map((r) => (
-              <article key={r.label}>
-                <h3>{r.label}</h3>
-                {r.text ? <p>{r.text}</p> : <Pending>{r.pending}</Pending>}
-              </article>
-            ))}
-        </div>
-      </Section>
-
-      <Section title="What this project demonstrates">
-        <dl className="cs-demonstrates">
-          {demonstrates
-            .filter((r) => r.a || SHOW_PENDING)
-            .map((r) => (
-              <div key={r.q}>
-                <dt>{r.q}</dt>
-                <dd>
-                  {r.a}
-                  {r.a && r.pending && SHOW_PENDING ? '; ' : null}
-                  {r.pending && <Pending>{r.pending}</Pending>}
-                </dd>
-              </div>
-            ))}
-        </dl>
       </Section>
 
       {next && next.slug !== project.slug && (

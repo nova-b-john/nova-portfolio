@@ -463,7 +463,7 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
   font-family: var(--serif); font-weight: 400; color: #fff3e5;
   font-size: clamp(24px, 2.2vw, 30px); line-height: 1.05; margin: 0;
 }
-.cs-card p, .cs-demonstrates dd {
+.cs-card p {
   font-family: var(--sans); font-size: 16px; line-height: 1.55; color: #fff3e5; margin: 0; opacity: .9;
 }
 .cs-card-feature { border-top: 3px solid var(--cs-accent); }
@@ -510,27 +510,18 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 }
 .cs-numbered-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(24px, 4vw, 56px); }
 .cs-numbered-2 li { grid-template-columns: 44px minmax(0, 1fr); }
-.cs-numbered h3, .cs-consider h3, .cs-numbered p, .cs-consider p, 
-.cs-consider { display: grid; gap: 14px; }
-.cs-consider article {
-  background: var(--cs-card); border: 1px solid var(--cs-line); border-radius: 18px;
-  padding: clamp(20px, 2.4vw, 28px); display: grid; gap: 10px;
+.cs-numbered h3 {
+  font-family: var(--serif); font-weight: 400; color: #fff3e5;
+  font-size: clamp(22px, 2vw, 28px); line-height: 1.1; margin: 0;
 }
-.cs-consider b { font-weight: 700; color: var(--cs-accent); }
-
+.cs-numbered p {
+  font-family: var(--sans); font-size: 16px; line-height: 1.6; color: #fff3e5; margin: 0; opacity: .9;
+}
 
 .cs-table-wrap { overflow-x: auto; }
 .cs-table { width: 100%; border-collapse: collapse; min-width: 520px; }
 .cs-table th { text-align: left; color: var(--cs-accent); padding: 0 16px 12px 0; border-bottom: 1px solid var(--cs-line); }
 .cs-table td { font-family: var(--sans); font-size: 15px; color: #fff3e5; padding: 14px 16px 14px 0; border-bottom: 1px solid var(--cs-line); vertical-align: top; }
-
-.cs-demonstrates { margin: 0; display: grid; }
-.cs-demonstrates > div {
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 20px;
-  padding: 18px 0; border-bottom: 1px solid var(--cs-line);
-}
-.cs-demonstrates > div:first-child { padding-top: 4px; }
-.cs-demonstrates dt { font-family: var(--serif); font-size: clamp(20px, 1.9vw, 26px); line-height: 1.15; color: #fff3e5; }
 
 .cs-next {
   display: grid; gap: 12px; margin-top: clamp(56px, 8vw, 100px); margin-bottom: clamp(24px, 4vw, 48px);
@@ -566,7 +557,6 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 }
 @media (max-width: 600px) {
   .cs-cards-2, .cs-cards-3 { grid-template-columns: 1fr; }
-  .cs-demonstrates > div { grid-template-columns: 1fr; gap: 6px; }
   .cs-numbered-2 { grid-template-columns: 1fr; }
   .cs-numbered li { grid-template-columns: 40px minmax(0, 1fr); }
   .cs-dg-row { grid-template-columns: 1fr; gap: 0; }
