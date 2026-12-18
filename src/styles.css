@@ -514,7 +514,8 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
   font-family: var(--serif); font-weight: 400; color: #fff3e5;
   font-size: clamp(22px, 2vw, 28px); line-height: 1.1; margin: 0;
 }
-.cs-numbered p, .cs-consider p, .cs-steps p,   font-family: var(--sans); font-size: 16px; line-height: 1.6; color: #fff3e5; margin: 0; opacity: .9;
+.cs-numbered p, .cs-consider p, .cs-steps p {
+  font-family: var(--sans); font-size: 16px; line-height: 1.6; color: #fff3e5; margin: 0; opacity: .9;
 }
 
 .cs-consider { display: grid; gap: 14px; }

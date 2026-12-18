@@ -234,7 +234,6 @@ export default function PharmacyCaseStudy({ project }: { project: Project }) {
         title="How did we solve it?"
         lead="Every role looks at the same order but needs to decide something different next. I designed around the next action per role per status, not around data tables."
       >
-        <Pending block>Insert annotated screens for each highlight. Annotate the decision, not just the interface.</Pending>
         <ol className="cs-numbered">
           {solution.map(([label, text]) => (
             <li key={label}>
