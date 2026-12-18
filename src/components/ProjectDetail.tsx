@@ -29,21 +29,13 @@ function StandardDetail({ project }: Props) {
         <img src={project.cover} alt="" />
       </figure>
 
-      <dl className="pd-meta" style={{ ['--meta-cols' as string]: project.year ? 4 : 3 }}>
-        <div>
-          <dt>Role</dt>
-          <dd>{project.role}</dd>
-        </div>
+      <dl className="pd-meta" style={{ ['--meta-cols' as string]: project.year ? 2 : 1 }}>
         {project.year && (
           <div>
             <dt>Year</dt>
             <dd>{project.year}</dd>
           </div>
         )}
-        <div>
-          <dt>Scope</dt>
-          <dd>{project.scope}</dd>
-        </div>
         <div>
           <dt>Tools</dt>
           <dd>{project.tools.join(', ')}</dd>
