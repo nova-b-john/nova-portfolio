@@ -123,6 +123,7 @@ export default function AboutPage({ useful, steps }: Props) {
 
   return (
     <article className="pd cs ab" data-nav="dark" style={{ '--cs-accent': '#f2a9bc' } as CSSProperties}>
+      <div className="ab-checker" aria-hidden="true" />
       <h1 className="ab-sr">About me</h1>
       <Poster />
 

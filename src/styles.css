@@ -542,6 +542,17 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 .cs-pending b { font-weight: 700; letter-spacing: .1em; text-transform: uppercase; font-size: 10px; margin-right: 4px; }
 .cs .cs-pending-block { display: block; padding: 12px 14px; font-size: 14px; margin: 0; color: #ffd98a; opacity: 1; }
 /* ---------- about page ---------- */
+.pd.ab { padding-top: 76px; }
+/* Two offset rows of blue bricks, full-bleed under the nav */
+.cs > .ab-checker {
+  --brick-w: clamp(30px, 4.2vw, 44px); --brick-h: clamp(11px, 1.4vw, 15px);
+  max-width: none; margin: 0 calc(-1 * var(--pad)) clamp(40px, 5vw, 72px);
+  height: calc(var(--brick-h) * 2);
+  --brick: #8aa6dc;
+  background:
+    linear-gradient(90deg, transparent 50%, var(--brick) 0) 0 0 / calc(var(--brick-w) * 2) var(--brick-h) repeat-x,
+    linear-gradient(90deg, var(--brick) 50%, transparent 0) 0 100% / calc(var(--brick-w) * 2) var(--brick-h) repeat-x;
+}
 .ab-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 /* Poster: a graph-paper grid of statements, halftone photos and tiny glyphs */
 .ab-poster {
