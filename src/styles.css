@@ -414,7 +414,7 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 /* ---------- long-form case study (Vijay-style structure) ---------- */
 .cs { --cs-line: rgba(255, 243, 230, .2); --cs-card: rgba(255, 243, 230, .06); --cs-w: 1040px; }
 .cs > * { max-width: var(--cs-w); margin-inline: auto; }
-.cs-eyebrow, .cs-outcome-label, .cs-facts dt, .cs-hmw span, .cs-insight span,
+.cs-eyebrow, .cs-facts dt, .cs-hmw span, .cs-insight span,
 .cs-dec-step span, .cs-next > span, .cs-next dt, .cs-visual span, .cs-table th, .cs-dg-tag {
   font-family: var(--sans); font-size: 11px; font-weight: 700;
   letter-spacing: .14em; text-transform: uppercase;
@@ -430,12 +430,6 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
   font-family: var(--sans); font-size: clamp(17px, 1.5vw, 20px); line-height: 1.55;
   color: #fff3e5; opacity: .88; max-width: 46ch; margin: 0 0 clamp(24px, 3vw, 36px);
 }
-.cs-outcome {
-  border-left: 3px solid var(--cs-accent); padding: 4px 0 4px 20px;
-  display: grid; gap: 8px; max-width: 60ch; margin-bottom: clamp(28px, 3.5vw, 44px);
-}
-.cs-outcome-label { color: var(--cs-accent); }
-.cs-outcome p { font-family: var(--sans); font-size: 16px; line-height: 1.55; color: #fff3e5; margin: 0; }
 .cs-facts {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 20px 28px;
   margin: 0; padding: 22px 0; border-top: 1px solid var(--cs-line); border-bottom: 1px solid var(--cs-line);

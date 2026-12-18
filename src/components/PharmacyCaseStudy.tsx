@@ -186,14 +186,6 @@ export default function PharmacyCaseStudy({ project }: { project: Project }) {
           is visible to the people who need it, and to no one else.
         </p>
 
-        <div className="cs-outcome">
-          <span className="cs-outcome-label">Outcome</span>
-          <p>
-            Success metrics were defined up front, including 100% proof-of-delivery coverage, enforced by the product.
-          </p>
-          <Pending>Result: your headline outcome, with a number and how you measured it.</Pending>
-        </div>
-
         <dl className="cs-facts">
           <div>
             <dt>Role</dt>
