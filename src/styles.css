@@ -437,7 +437,8 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 }
 .cs-facts dt { color: #fff3e5; opacity: .55; margin-bottom: 6px; }
 .cs-facts dd { font-family: var(--sans); font-size: 15px; line-height: 1.45; color: #fff3e5; margin: 0; max-width: 22ch; }
-.cs-cover { max-width: var(--cs-w); border-radius: 20px; }
+.cs-cover { max-width: var(--cs-w); border-radius: 20px; aspect-ratio: auto; background: #fff; }
+.cs-cover img { height: auto; }
 
 .cs-section { padding: clamp(44px, 6vw, 80px) 0 0; }
 .cs-head { padding-bottom: clamp(18px, 2.2vw, 24px); margin-bottom: clamp(22px, 2.8vw, 32px); border-bottom: 1px solid var(--cs-line); }
