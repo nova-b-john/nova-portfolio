@@ -535,7 +535,6 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
   background: var(--cs-accent); color: #2a1016; font-family: var(--serif); font-size: 22px;
 }
 .cs-steps li > div { display: grid; gap: 8px; padding-top: 8px; }
-.cs-steps small { font-family: var(--sans); font-size: 13px; color: #fff3e5; opacity: .6; }
 
 .cs-table-wrap { overflow-x: auto; }
 .cs-table { width: 100%; border-collapse: collapse; min-width: 520px; }
