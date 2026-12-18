@@ -1,11 +1,17 @@
 import { useEffect } from 'react'
 import { type Project } from '../data/projects'
+import PharmacyCaseStudy from './PharmacyCaseStudy'
 
 type Props = {
   project: Project
 }
 
 export default function ProjectDetail({ project }: Props) {
+  if (project.slug === 'pharmacy-delivery') return <PharmacyCaseStudy project={project} />
+  return <StandardDetail project={project} />
+}
+
+function StandardDetail({ project }: Props) {
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [project.slug])
@@ -23,19 +29,13 @@ export default function ProjectDetail({ project }: Props) {
         <img src={project.cover} alt="" />
       </figure>
 
-      <dl className="pd-meta">
-        <div>
-          <dt>Role</dt>
-          <dd>{project.role}</dd>
-        </div>
-        <div>
-          <dt>Year</dt>
-          <dd>{project.year}</dd>
-        </div>
-        <div>
-          <dt>Scope</dt>
-          <dd>{project.scope}</dd>
-        </div>
+      <dl className="pd-meta" style={{ ['--meta-cols' as string]: project.year ? 2 : 1 }}>
+        {project.year && (
+          <div>
+            <dt>Year</dt>
+            <dd>{project.year}</dd>
+          </div>
+        )}
         <div>
           <dt>Tools</dt>
           <dd>{project.tools.join(', ')}</dd>

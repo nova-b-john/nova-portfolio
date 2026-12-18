@@ -38,10 +38,21 @@ function slugFromHash() {
   return m?.[1] ?? null
 }
 
+/** How many projects appear in the work grid. */
+const WORK_LIMIT = 4
+
+/** Merge the three display lines into two, picking the most even split (phones). */
+function twoLines(lines: readonly [string, string, string]): [string, string] {
+  const a: [string, string] = [`${lines[0]} ${lines[1]}`, lines[2]]
+  const b: [string, string] = [lines[0], `${lines[1]} ${lines[2]}`]
+  const gap = (l: [string, string]) => Math.abs(l[0].length - l[1].length)
+  return gap(a) <= gap(b) ? a : b
+}
+
 /** Checkerboard cells: text | art on even rows, art | text on odd rows. */
 function workCells(cols: number) {
   const cells: { key: string; kind: 'text' | 'art'; project: Project }[] = []
-  projects.forEach((project, i) => {
+  projects.slice(0, WORK_LIMIT).forEach((project, i) => {
     let textFirst = true
     if (cols <= 1) textFirst = true
     else if (cols === 2) textFirst = i % 2 === 0
@@ -70,8 +81,8 @@ const steps = [
 const asideCards = [
   { title: 'Too many tabs open, always exploring something new.', tone: '#86a6d7', rotate: -6, scale: 0.94, visual: 'tabs' as const, image: tabsShot },
   { title: 'My watchlist takes over once the work is done.', tone: '#f5522a', rotate: 5, scale: 1.1, visual: 'reel' as const, image: watchlist },
-  { title: "If you catch me quiet, I'm probably mid-song.", tone: '#7b7748', rotate: -5, scale: 0.98, visual: 'music' as const, image: midSong },
-  { title: "Exploring LinkedIn for ideas, people and what's new.", tone: '#f482b5', rotate: 3, scale: 1.04, visual: 'network' as const, image: linkedin },
+  { title: "Exploring LinkedIn for ideas, people and what's new.", tone: '#f482b5', rotate: -5, scale: 0.98, visual: 'network' as const, image: linkedin },
+  { title: "If you catch me quiet, I'm probably mid-song.", tone: '#7b7748', rotate: 3, scale: 1.04, visual: 'music' as const, image: midSong },
   { title: 'Vibe coding prototypes to see what AI can really do.', tone: '#e9a93d', rotate: 7, scale: 1.14, visual: 'code' as const, image: vibeCoding },
 ]
 
@@ -380,11 +391,12 @@ export default function App() {
       {/* ----------------------------------------------------------- work */}
       <section className="work" id="work" data-nav="dark">
         <div className="work-grid" style={{ '--work-cols': workCols } as CSSProperties}>
-          {workCells(workCols).map((cell) =>
-            cell.kind === 'text' ? (
+          {workCells(workCols).map((cell, idx, all) => {
+            const wide = workCols === 4 && all.length % 4 === 2 && idx >= all.length - 2
+            return cell.kind === 'text' ? (
               <a
                 key={cell.key}
-                className="work-cell work-cell-text"
+                className={`work-cell work-cell-text${wide ? ' work-cell-wide' : ''}`}
                 href={`#work/${cell.project.slug}`}
                 data-cursor-label="View"
                 aria-label={cell.project.title}
@@ -398,12 +410,17 @@ export default function App() {
                   <span>{cell.project.lines[1]}</span>
                   <span>{cell.project.lines[2]}</span>
                 </p>
+                <p className="work-lines work-lines-2" aria-hidden="true">
+                  {twoLines(cell.project.lines).map((line) => (
+                    <span key={line}>{line}</span>
+                  ))}
+                </p>
                 <span className="work-arrow" aria-hidden="true">→</span>
               </a>
             ) : (
               <a
                 key={cell.key}
-                className="work-cell work-cell-art"
+                className={`work-cell work-cell-art${wide ? ' work-cell-wide' : ''}`}
                 href={`#work/${cell.project.slug}`}
                 data-cursor-label="View"
                 aria-label={cell.project.title}
@@ -412,10 +429,10 @@ export default function App() {
                   openProject(cell.project.slug)
                 }}
               >
-                <img src={cell.project.cover} alt="" />
+                <img src={cell.project.card ?? cell.project.cover} alt="" />
               </a>
-            ),
-          )}
+            )
+          })}
         </div>
       </section>
 
