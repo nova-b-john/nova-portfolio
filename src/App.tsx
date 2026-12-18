@@ -353,8 +353,7 @@ export default function App() {
                 aria-label="Download resume"
                 data-cursor-label="CV"
               >
-                <svg className="resume-ribbon-svg" viewBox="0 0 330 104" aria-hidden="true">
-                  {/* Ribbon body: swallowtail left, curved right end, neck into the download ornament */}
+                <svg className="resume-ribbon-svg" viewBox="0 20 270 56" aria-hidden="true">
                   <path
                     className="rr-rim"
                     d="M12 26H232Q248 26 252 40Q254 46 258 48Q254 50 252 56Q248 70 232 70H12L34 48Z"
@@ -363,23 +362,14 @@ export default function App() {
                     className="rr-fill"
                     d="M12 26H232Q248 26 252 40Q254 46 258 48Q254 50 252 56Q248 70 232 70H12L34 48Z"
                   />
-                  {/* Neck */}
-                  <path className="rr-rim" d="M256 48H270" />
-                  <path className="rr-line" d="M256 48H270" />
-                  {/* Download ornament: fleur-style arrow pointing down + tray */}
-                  <path
-                    className="rr-rim"
-                    d="M290 80C286 71 272 65 268 54C266 46 274 44 279 48C282 50 285 50 285 46V16H295V46C295 50 298 50 301 48C306 44 314 46 312 54C308 65 294 71 290 80Z"
-                  />
-                  <path
-                    className="rr-fill"
-                    d="M290 80C286 71 272 65 268 54C266 46 274 44 279 48C282 50 285 50 285 46V16H295V46C295 50 298 50 301 48C306 44 314 46 312 54C308 65 294 71 290 80Z"
-                  />
-                  <rect className="rr-rim" x="262" y="88" width="56" height="8" rx="4" />
-                  <rect className="rr-fill" x="262" y="88" width="56" height="8" rx="4" />
-                  <text className="rr-text" x="134" y="49" textAnchor="middle" dominantBaseline="central">
+                  <text className="rr-text" x="122" y="49" textAnchor="middle" dominantBaseline="central">
                     RESUME
                   </text>
+                  {/* Fleur-style download arrow + tray, inside the ribbon */}
+                  <g className="rr-icon" transform="translate(220 48) scale(.42) translate(-290 -56)">
+                    <path d="M290 80C286 71 272 65 268 54C266 46 274 44 279 48C282 50 285 50 285 46V16H295V46C295 50 298 50 301 48C306 44 314 46 312 54C308 65 294 71 290 80Z" />
+                    <rect x="262" y="88" width="56" height="8" rx="4" />
+                  </g>
                 </svg>
               </a>
             </span>
