@@ -1,5 +1,6 @@
 import pharmacyDelivery from '../assets/work/pharmacy-delivery.png'
 import pharmacyDeliveryCard from '../assets/work/pharmacy-delivery-card.jpg'
+import laundryManagement from '../assets/work/laundry-management.svg'
 import softLaunch from '../assets/work/soft-launch.png'
 import romanceBookish from '../assets/work/romance-bookish.png'
 import goCompare from '../assets/work/go-compare.jpg'
@@ -8,7 +9,8 @@ import groovyClub from '../assets/work/groovy-club.png'
 export type Project = {
   slug: string
   title: string
-  lines: readonly [string, string, string]
+  /** Card headline, one string per line (two or three lines). */
+  lines: readonly string[]
   cover: string
   card?: string
   services: string[]
@@ -47,6 +49,27 @@ export const projects: Project[] = [
     pull: 'One order, five roles, three surfaces.',
     accent: '#7FD1B9',
     galleryNote: 'Portal and driver app frames',
+  },
+  {
+    slug: 'laundry-management',
+    title: 'Laundry Management System',
+    lines: ['From counter', 'to doorstep'] as const,
+    cover: laundryManagement,
+    services: ['Product design', 'Admin system', 'Customer web app'],
+    role: 'Product designer',
+    scope: 'Admin system + customer web app',
+    tools: ['Figma'],
+    summary:
+      'A laundry order crosses billing, processing, payment and delivery, and nobody can see where it is or what is still owed. I designed one system from counter to doorstep, plus a simple way for customers to track their laundry.',
+    challenge:
+      'Staff lose time billing at the counter, the floor cannot see basket capacity, managers cannot see pending payments across stores, and customers phone to ask if their clothes are ready.',
+    approach:
+      'An order is a promise with a state. I designed each role’s view around the order’s stage and the balance due, not around separate modules: one short counter-billing flow, baskets grouped by process, payment tied to status, store-scoped access and a no-login tracking app for customers.',
+    outcome:
+      'Measured by time to bill an order, status enquiry calls and enquiry-to-order conversion. In operations software, the best interface tells people the next step.',
+    pull: 'From counter to doorstep.',
+    accent: '#A9C7FB',
+    galleryNote: 'Admin system and customer tracking frames',
   },
   {
     slug: 'soft-launch',

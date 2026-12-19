@@ -363,7 +363,7 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 }
 .pd-meta dt {
   font-family: var(--sans); font-size: 11px; font-weight: 700;
-  letter-spacing: .14em; text-transform: uppercase; color: #fff3e5; opacity: .55; margin-bottom: 8px;
+  letter-spacing: .14em; text-transform: uppercase; color: #fff3e5; opacity: .3; margin-bottom: 8px;
 }
 .pd-meta dd {
   font-family: var(--serif); font-size: clamp(18px, 1.8vw, 26px); line-height: 1.2;
@@ -436,7 +436,7 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
   display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 20px 32px;
   margin: 0; padding: 22px 0; border-top: 1px solid var(--cs-line); border-bottom: 1px solid var(--cs-line);
 }
-.cs-facts dt { color: #fff3e5; opacity: .55; margin-bottom: 6px; }
+.cs-facts dt { color: #fff3e5; opacity: .3; margin-bottom: 6px; }
 .cs-facts dd { font-family: var(--sans); font-size: 15px; line-height: 1.45; color: #fff3e5; margin: 0; max-width: 22ch; }
 .cs-cover { max-width: var(--cs-w); border-radius: 20px; }
 
@@ -541,6 +541,38 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 }
 .cs-pending b { font-weight: 700; letter-spacing: .1em; text-transform: uppercase; font-size: 10px; margin-right: 4px; }
 .cs .cs-pending-block { display: block; padding: 12px 14px; font-size: 14px; margin: 0; color: #ffd98a; opacity: 1; }
+/* ---------- about page ---------- */
+.pd.ab { padding-top: 76px; }
+/* Two offset rows of blue bricks, full-bleed under the nav */
+.cs > .ab-checker {
+  --brick-w: clamp(30px, 4.2vw, 44px); --brick-h: clamp(11px, 1.4vw, 15px);
+  max-width: none; margin: 0 calc(-1 * var(--pad));
+  height: calc(var(--brick-h) * 2);
+  --brick: #8aa6dc; --brick-alt: #f5522a;
+  background:
+    linear-gradient(90deg, var(--brick-alt) 50%, var(--brick) 0) 0 0 / calc(var(--brick-w) * 2) var(--brick-h) repeat-x,
+    linear-gradient(90deg, var(--brick) 50%, var(--brick-alt) 0) 0 100% / calc(var(--brick-w) * 2) var(--brick-h) repeat-x;
+  animation: ab-bricks 2.4s linear infinite;
+}
+/* One brick period per loop: top row drifts left, bottom row drifts right */
+@keyframes ab-bricks {
+  from { background-position: 0 0, 0 100%; }
+  to { background-position: calc(var(--brick-w) * -2) 0, calc(var(--brick-w) * 2) 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cs > .ab-checker { animation: none; }
+}
+.ab-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.cs > .ab-about { max-width: none; margin: 0 calc(-1 * var(--pad)); }
+.ab-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.ab-btn {
+  display: inline-block; background: #fff3e5; color: #541623; border-radius: 999px; padding: 13px 32px;
+  font-family: var(--sans); font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase;
+  border: 1px solid #fff3e5; text-decoration: none;
+}
+.ab-btn:hover { filter: brightness(.94); }
+.ab-btn-ghost { background: transparent; color: #fff3e5; border-color: var(--cs-line); }
+
 .cs-final-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 2vw, 20px); }
 .cs-final { margin: 0; border-radius: 20px; overflow: hidden; }
 .cs-final img { width: 100%; height: auto; display: block; }

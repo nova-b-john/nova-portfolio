@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { type Project } from '../data/projects'
 import PharmacyCaseStudy from './PharmacyCaseStudy'
+import LaundryCaseStudy from './LaundryCaseStudy'
 
 type Props = {
   project: Project
@@ -8,6 +9,7 @@ type Props = {
 
 export default function ProjectDetail({ project }: Props) {
   if (project.slug === 'pharmacy-delivery') return <PharmacyCaseStudy project={project} />
+  if (project.slug === 'laundry-management') return <LaundryCaseStudy project={project} />
   return <StandardDetail project={project} />
 }
 
@@ -21,7 +23,7 @@ function StandardDetail({ project }: Props) {
       <header className="pd-hero">
         <h1 className="pd-title">{project.title}</h1>
         <p className="pd-tagline">
-          {project.lines[0]} {project.lines[1]} {project.lines[2]}
+          {project.lines.join(' ')}
         </p>
       </header>
 
