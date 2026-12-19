@@ -13,7 +13,6 @@ export default function AboutPage({ useful, steps }: Props) {
 
   return (
     <article className="pd cs ab" data-nav="dark" style={{ '--cs-accent': '#f2a9bc' } as CSSProperties}>
-      <div className="ab-checker" aria-hidden="true" />
       <section className="about ab-about" data-nav="light">
         <div className="about-art">
           <img src={lilies} alt="" />
