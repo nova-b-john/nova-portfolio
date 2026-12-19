@@ -518,6 +518,7 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 .cs-numbered p {
   font-family: var(--sans); font-size: 16px; line-height: 1.6; color: #fff3e5; margin: 0; opacity: .9;
 }
+.cs-tradeoff { display: block; margin-top: 4px; font-size: 14px; color: var(--cs-accent); }
 
 .cs-table-wrap { overflow-x: auto; }
 .cs-table { width: 100%; border-collapse: collapse; min-width: 520px; }

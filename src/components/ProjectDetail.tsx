@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { type Project } from '../data/projects'
 import PharmacyCaseStudy from './PharmacyCaseStudy'
+import LaundryCaseStudy from './LaundryCaseStudy'
 
 type Props = {
   project: Project
@@ -8,6 +9,7 @@ type Props = {
 
 export default function ProjectDetail({ project }: Props) {
   if (project.slug === 'pharmacy-delivery') return <PharmacyCaseStudy project={project} />
+  if (project.slug === 'laundry-management') return <LaundryCaseStudy project={project} />
   return <StandardDetail project={project} />
 }
 

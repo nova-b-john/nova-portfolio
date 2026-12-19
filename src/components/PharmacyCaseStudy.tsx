@@ -1,32 +1,8 @@
-import { useEffect, type CSSProperties, type ReactNode } from 'react'
-import { projects, type Project } from '../data/projects'
+import { useEffect, type CSSProperties } from 'react'
+import { type Project } from '../data/projects'
+import { NextCase, Section } from './CaseStudyKit'
 import finalDesign from '../assets/work/pharmacy-final-design.jpg'
 import driverApp from '../assets/work/pharmacy-driver-app.jpg'
-
-/** Unfilled case-study fields render only in local dev, never in the production build. */
-const SHOW_PENDING = import.meta.env.DEV
-
-function Pending({ children, block = false }: { children: ReactNode; block?: boolean }) {
-  if (!SHOW_PENDING) return null
-  const Tag = block ? 'p' : 'span'
-  return (
-    <Tag className={`cs-pending${block ? ' cs-pending-block' : ''}`}>
-      <b>To add</b> {children}
-    </Tag>
-  )
-}
-
-function Section({ title, lead, children }: { title: string; lead?: ReactNode; children: ReactNode }) {
-  return (
-    <section className="cs-section" aria-label={title}>
-      <header className="cs-head">
-        <h2>{title}</h2>
-        {lead && <p className="cs-intro">{lead}</p>}
-      </header>
-      <div className="cs-body">{children}</div>
-    </section>
-  )
-}
 
 const pains = [
   ['Pharmacies', 'No reliable way to book, see status or reconcile what they owe'],
@@ -83,9 +59,6 @@ export default function PharmacyCaseStudy({ project }: { project: Project }) {
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [project.slug])
-
-  const idx = projects.findIndex((p) => p.slug === project.slug)
-  const next = projects[(idx + 1) % projects.length]
 
   return (
     <article className="pd cs" data-nav="dark" style={{ '--cs-accent': project.accent } as CSSProperties}>
@@ -186,13 +159,7 @@ export default function PharmacyCaseStudy({ project }: { project: Project }) {
         </div>
       </Section>
 
-      {next && next.slug !== project.slug && (
-        <a className="cs-next" href={`#work/${next.slug}`}>
-          <span>Next case study</span>
-          <strong>{next.title}</strong>
-          <p>{next.summary}</p>
-        </a>
-      )}
+      <NextCase project={project} />
     </article>
   )
 }
