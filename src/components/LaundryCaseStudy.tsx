@@ -10,11 +10,11 @@ const pains = [
 ] as const
 
 const decisions = [
-  ['Counter billing in one short flow', 'Customer, category, service, bill, then a receipt with a barcode, for speed at a busy counter.', 'A larger price list to set up.'],
-  ['Baskets grouped by process', 'Item limits and full warnings, because floor staff think in loads, not orders.', 'One more concept to learn.'],
-  ['Payment tied to status', 'An order moves to ready automatically when paid and cannot close with a balance, so staff never calculate handover eligibility.', 'Less flexibility at the counter.'],
-  ['Store-scoped access', 'Role-fit dashboards keep each person focused and protect finance and settings. The owner sees every store; staff see only their own.', 'More role variations to design.'],
-  ['Customer tracking without a login', 'Customers track by order ID and send pickup enquiries from a web app, which removes status calls without needing accounts.', 'No online payment in this release.'],
+  ['Counter billing in one short flow', 'Customer, category, service, bill, then a receipt with a barcode, for speed at a busy counter.'],
+  ['Baskets grouped by process', 'Item limits and full warnings, because floor staff think in loads, not orders.'],
+  ['Payment tied to status', 'An order moves to ready automatically when paid and cannot close with a balance, so staff never calculate handover eligibility.'],
+  ['Store-scoped access', 'Role-fit dashboards keep each person focused and protect finance and settings. The owner sees every store; staff see only their own.'],
+  ['Customer tracking without a login', 'Customers track by order ID and send pickup enquiries from a web app, which removes status calls without needing accounts.'],
 ] as const
 
 const metrics = [
@@ -85,12 +85,10 @@ export default function LaundryCaseStudy({ project }: { project: Project }) {
         lead="An order is a promise with a state. I designed each role’s view around the order’s stage and the balance due, not around separate modules."
       >
         <ol className="cs-numbered">
-          {decisions.map(([label, text, tradeOff]) => (
+          {decisions.map(([label, text]) => (
             <li key={label}>
               <h3>{label}</h3>
-              <p>
-                {text} <span className="cs-tradeoff">Trade-off: {tradeOff}</span>
-              </p>
+              <p>{text}</p>
             </li>
           ))}
         </ol>
