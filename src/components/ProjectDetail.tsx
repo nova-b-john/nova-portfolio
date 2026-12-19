@@ -23,7 +23,7 @@ function StandardDetail({ project }: Props) {
       <header className="pd-hero">
         <h1 className="pd-title">{project.title}</h1>
         <p className="pd-tagline">
-          {project.lines[0]} {project.lines[1]} {project.lines[2]}
+          {project.lines.join(' ')}
         </p>
       </header>
 

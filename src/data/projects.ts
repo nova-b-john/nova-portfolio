@@ -9,7 +9,8 @@ import groovyClub from '../assets/work/groovy-club.png'
 export type Project = {
   slug: string
   title: string
-  lines: readonly [string, string, string]
+  /** Card headline, one string per line (two or three lines). */
+  lines: readonly string[]
   cover: string
   card?: string
   services: string[]
@@ -52,7 +53,7 @@ export const projects: Project[] = [
   {
     slug: 'laundry-management',
     title: 'Laundry Management System',
-    lines: ['From counter', 'to', 'doorstep'] as const,
+    lines: ['From counter', 'to doorstep'] as const,
     cover: laundryManagement,
     services: ['Product design', 'Admin system', 'Customer web app'],
     role: 'Product designer',

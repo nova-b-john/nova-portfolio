@@ -48,7 +48,8 @@ function aboutFromHash() {
 const WORK_LIMIT = 4
 
 /** Merge the three display lines into two, picking the most even split (phones). */
-function twoLines(lines: readonly [string, string, string]): [string, string] {
+function twoLines(lines: readonly string[]): [string, string] {
+  if (lines.length < 3) return [lines[0], lines[1] ?? '']
   const a: [string, string] = [`${lines[0]} ${lines[1]}`, lines[2]]
   const b: [string, string] = [lines[0], `${lines[1]} ${lines[2]}`]
   const gap = (l: [string, string]) => Math.abs(l[0].length - l[1].length)
@@ -432,9 +433,9 @@ export default function App() {
                 }}
               >
                 <p className="work-lines">
-                  <span>{cell.project.lines[0]}</span>
-                  <span>{cell.project.lines[1]}</span>
-                  <span>{cell.project.lines[2]}</span>
+                  {cell.project.lines.map((line) => (
+                    <span key={line}>{line}</span>
+                  ))}
                 </p>
                 <p className="work-lines work-lines-2" aria-hidden="true">
                   {twoLines(cell.project.lines).map((line) => (
