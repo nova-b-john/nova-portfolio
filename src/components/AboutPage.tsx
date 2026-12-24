@@ -160,33 +160,6 @@ function ExperienceCollage() {
   )
 }
 
-function ExperienceTicket() {
-  return (
-    <div className="ab-exp-ticket" aria-hidden="true">
-      <svg viewBox="0 0 148 84">
-        {/* Die-cut scalloped corner + edge notches */}
-        <path
-          d="M14 4 H67 A7 7 0 0 0 81 4 H134 A10 10 0 0 0 144 14 V35 A7 7 0 0 0 144 49 V70 A10 10 0 0 0 134 80 H81 A7 7 0 0 0 67 80 H14 A10 10 0 0 0 4 70 V49 A7 7 0 0 0 4 35 V14 A10 10 0 0 0 14 4 Z"
-          fill="#cc352b"
-        />
-        <path
-          d="M18 10 H130 A4 4 0 0 0 138 18 V66 A4 4 0 0 0 130 74 H18 A4 4 0 0 0 10 66 V18 A4 4 0 0 0 18 10 Z"
-          fill="none"
-          stroke="#fff3e5"
-          strokeWidth="1.1"
-          opacity=".72"
-        />
-        <text x="74" y="37" textAnchor="middle" className="ab-exp-ticket-t1">
-          2+ YEARS
-        </text>
-        <text x="74" y="54" textAnchor="middle" className="ab-exp-ticket-t2">
-          EXPERIENCE
-        </text>
-      </svg>
-    </div>
-  )
-}
-
 export default function AboutPage({ useful, steps }: Props) {
   useEffect(() => {
     window.scrollTo(0, 0)
@@ -220,7 +193,6 @@ export default function AboutPage({ useful, steps }: Props) {
       </section>
 
       <section className="ab-exp" aria-label="Experience" data-nav="light">
-        <ExperienceTicket />
         <div className="ab-exp-inner">
           <ExperienceCollage />
           <p className="ab-exp-script">two years, lots of workflows</p>

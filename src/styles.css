@@ -671,34 +671,6 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
   .ab-exp-items li { flex-direction: column; gap: 3px; }
   .ab-exp-items i { display: none; }
 }
-.ab-exp-ticket {
-  position: absolute;
-  left: clamp(20px, 4.2vw, 68px);
-  top: clamp(148px, 34%, 210px);
-  width: clamp(114px, 10.5vw, 138px);
-  transform: rotate(-8.5deg);
-  filter: drop-shadow(0 4px 8px rgba(60, 12, 16, .15));
-  pointer-events: none;
-}
-.ab-exp-ticket svg { width: 100%; height: auto; }
-.ab-exp-ticket-t1,
-.ab-exp-ticket-t2 {
-  fill: #fff3e5;
-  font-family: var(--sans);
-  font-weight: 700;
-  font-size: 12px;
-  letter-spacing: .11em;
-}
-@media (max-width: 980px) {
-  .ab-exp-ticket {
-    position: relative;
-    left: auto;
-    top: auto;
-    margin: 0 auto 14px;
-    width: 118px;
-  }
-}
-
 /* About: skills / industries / CTA */
 .ab-script { font-family: 'Nothing You Could Do', cursive; font-size: clamp(20px, 2.2vw, 28px); color: #f2a9bc; transform: rotate(-2deg); transform-origin: left; margin: 0 0 12px; }
 .ab-lead { font-family: var(--serif); font-weight: 400; font-size: clamp(22px, 3vw, 36px); line-height: 1.28; letter-spacing: -.01em; color: #fff3e5; margin: 0 0 clamp(20px, 3vw, 32px); max-width: 28em; }
