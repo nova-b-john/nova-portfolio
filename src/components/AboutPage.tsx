@@ -117,17 +117,10 @@ export default function AboutPage({ useful, steps }: Props) {
           </span>
           <div className="ab-exp-foot">
             <h3 className="ab-exp-sub">What that looked like</h3>
-            <ul className="ab-exp-items">
-              <li>
-                <span>{EXPERIENCE[0]}</span>
-                <i aria-hidden="true">&middot;</i>
-                <span>{EXPERIENCE[1]}</span>
-              </li>
-              <li>
-                <span>{EXPERIENCE[2]}</span>
-                <i aria-hidden="true">&middot;</i>
-                <span>{EXPERIENCE[3]}</span>
-              </li>
+            <ul className="chips ab-exp-chips">
+              {EXPERIENCE.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
             </ul>
           </div>
         </div>
