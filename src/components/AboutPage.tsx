@@ -6,6 +6,53 @@ type Props = {
   steps: [string, string, string][]
 }
 
+const EXPERIENCE = [
+  'Web & mobile apps',
+  'Complex dashboards',
+  'Internal management systems',
+  'Client & team coordination',
+]
+
+const SKILLS: [string, string[]][] = [
+  ['Design', ['User flows', 'Information architecture', 'Wireframes & prototypes', 'Design systems']],
+  ['Beyond design', ['Requirements gathering', 'Workflow mapping', 'AI-assisted frontend', 'Project coordination']],
+  ['Tools', ['Figma', 'Framer', 'Webflow', 'Cursor', 'Figma Make']],
+]
+
+const INDUSTRIES = [
+  'Manufacturing',
+  'Logistics',
+  'Healthcare',
+  'E-commerce',
+  'Construction',
+  'Dairy & agriculture',
+  'Education',
+  'Hospitality',
+]
+
+/** Turns ==marked== text into scribble highlights. */
+function hl(text: string) {
+  return text.split('==').map((part, i) =>
+    i % 2 ? (
+      <span key={i} className="scribble-hl">
+        {part}
+      </span>
+    ) : (
+      part
+    ),
+  )
+}
+
+function Chips({ items }: { items: string[] }) {
+  return (
+    <ul className="ab-chips">
+      {items.map((c) => (
+        <li key={c}>{c}</li>
+      ))}
+    </ul>
+  )
+}
+
 export default function AboutPage({ useful, steps }: Props) {
   useEffect(() => {
     window.scrollTo(0, 0)
@@ -36,6 +83,44 @@ export default function AboutPage({ useful, steps }: Props) {
             </ul>
           </div>
         </div>
+      </section>
+
+      <section className="cs-section ab-block" aria-label="Experience">
+        <p className="ab-script">two years, lots of workflows</p>
+        <p className="ab-lead">
+          {hl(
+            "I've spent the last two-plus years at Woodenclouds designing ==custom business software== for clients: factory systems, logistics platforms, e-commerce stores and the dashboards that tie them together. My role grew from UI/UX into ==product design and business analysis==.",
+          )}
+        </p>
+        <h3 className="ab-sub">What that looked like</h3>
+        <Chips items={EXPERIENCE} />
+      </section>
+
+      <section className="cs-section ab-block" aria-label="Skills">
+        <p className="ab-script">the toolkit</p>
+        <p className="ab-lead">{hl('I cover the whole path from ==messy requirement to working prototype==.')}</p>
+        <div className="ab-groups">
+          {SKILLS.map(([title, items]) => (
+            <div key={title}>
+              <h3 className="ab-sub">{title}</h3>
+              <Chips items={items} />
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="cs-section ab-block" aria-label="Industries">
+        <p className="ab-script">places my work has lived</p>
+        <p className="ab-lead">{hl('Each industry taught me ==a new way a business runs==.')}</p>
+        <Chips items={INDUSTRIES} />
+      </section>
+
+      <section className="ab-cta" aria-label="Call to action" data-nav="light">
+        <p className="ab-script">got a problem worth solving?</p>
+        <p className="ab-lead">{hl("I'm always up for ==a good product conversation==.")}</p>
+        <a className="pill" href="mailto:hello@example.com">
+          Let&rsquo;s Connect
+        </a>
       </section>
 
       <section className="cs-section" aria-label="How a project flows">

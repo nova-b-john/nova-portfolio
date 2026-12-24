@@ -564,6 +564,22 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 }
 .ab-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .cs > .ab-about { max-width: none; margin: 0 calc(-1 * var(--pad)); }
+/* About: experience / skills / industries / CTA */
+.ab-script { font-family: 'Nothing You Could Do', cursive; font-size: clamp(20px, 2.2vw, 28px); color: #f2a9bc; transform: rotate(-2deg); transform-origin: left; margin: 0 0 12px; }
+.ab-lead { font-family: var(--serif); font-weight: 400; font-size: clamp(22px, 3vw, 36px); line-height: 1.28; letter-spacing: -.01em; color: #fff3e5; margin: 0 0 clamp(20px, 3vw, 32px); max-width: 28em; }
+.ab-block .scribble-hl, .ab-cta .scribble-hl { color: var(--wine); }
+.ab-sub { font-family: var(--serif); font-weight: 400; font-size: clamp(20px, 2vw, 24px); color: #fff3e5; margin: 0 0 12px; }
+.ab-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.ab-chips li { border: 1px solid rgba(255, 243, 230, .5); border-radius: 999px; padding: 7px 15px; font-size: 13px; color: #fff3e5; }
+.ab-groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(22px, 3vw, 40px); }
+.cs > .ab-cta {
+  max-width: none; margin: clamp(56px, 7vw, 96px) calc(-1 * var(--pad)) 0; text-align: center; color: var(--wine);
+  padding: clamp(56px, 8vw, 110px) var(--pad);
+  background: repeating-linear-gradient(90deg, #d3e0f4 0 16px, var(--cream) 16px 34px);
+}
+.ab-cta .ab-script { color: var(--wine); transform-origin: center; }
+.ab-cta .ab-lead { color: var(--wine); margin-inline: auto; }
+@media (max-width: 860px) { .ab-groups { grid-template-columns: 1fr; } }
 .ab-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .ab-btn {
   display: inline-block; background: #fff3e5; color: #541623; border-radius: 999px; padding: 13px 32px;
