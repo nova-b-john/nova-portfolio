@@ -593,11 +593,20 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
   margin: 0 auto;
 }
 .ab-exp-collage {
-  width: clamp(220px, 23vw, 286px);
-  height: auto;
-  margin: 0 auto clamp(10px, 1.4vw, 16px);
-  overflow: visible;
+  position: relative;
+  width: clamp(280px, 32vw, 420px);
+  aspect-ratio: 16 / 9;
+  margin: 0 auto clamp(14px, 2vw, 24px);
 }
+.ab-exp-collage img {
+  position: absolute;
+  display: block;
+  height: auto;
+  filter: drop-shadow(0 8px 10px rgba(60, 12, 16, .22));
+}
+.ab-exp-notebook { left: 3%; bottom: 3%; width: 25%; transform: rotate(-8deg); z-index: 1; }
+.ab-exp-laptop { right: 0; bottom: 8%; width: 47%; transform: rotate(5deg); z-index: 1; }
+.ab-exp-mug { left: 28%; bottom: 0; width: 31%; transform: rotate(-2deg); z-index: 2; }
 .ab-exp-script {
   font-family: 'Nothing You Could Do', cursive;
   font-size: clamp(19px, 1.8vw, 24px);
