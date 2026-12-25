@@ -312,6 +312,20 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 @media (max-width: 700px) {
   .ct-script { margin-left: 0; }
   .ct-l1, .ct-l3 { justify-self: center; }
+  .ct-stage { align-content: center; padding: 40px 20px 56px; }
+  .ct-title { font-size: clamp(40px, 13vw, 56px); }
+  /* Minimal: flat rows, icon left, no tape or tags */
+  .ct-cards { display: grid; width: min(100%, 360px); gap: 10px; margin-top: 28px; }
+  .ct-card, .ct-card:hover { width: 100%; transform: none; }
+  .ct-card a {
+    grid-template-columns: 34px 1fr; grid-template-areas: 'icon title' 'icon note'; column-gap: 14px; row-gap: 0;
+    align-items: center; padding: 14px 16px; clip-path: none; border-radius: 12px; filter: none; background-image: none;
+  }
+  .ct-tape, .ct-card-tag, .ct-card-line { display: none; }
+  .ct-card-icon { grid-area: icon; width: 30px; height: 30px; }
+  .ct-card-title { grid-area: title; margin: 0; font-size: 19px; }
+  .ct-card-note { grid-area: note; font-size: 10px; }
+  .ct-card-mint .ct-card-note { font-size: 10px; white-space: normal; overflow-wrap: anywhere; }
 }
 @media (prefers-reduced-motion: reduce) {
   .ct-bricks, .ct-title span { animation: none; }
