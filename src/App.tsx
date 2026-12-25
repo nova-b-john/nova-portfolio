@@ -360,7 +360,7 @@ export default function App() {
           <div className="footer-links">
             <a href="https://www.linkedin.com/in/nova-b-john" target="_blank" rel="noopener noreferrer">LinkedIn</a>
             <a href="#">Instagram</a>
-            {works === null && (
+            {works === null && !contactOpen && (
               <button type="button" className="foot-top" onClick={() => openWorks(activeProject?.kind ?? '')}>Back to work</button>
             )}
           </div>
