@@ -249,35 +249,45 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 .work { background: #541623; padding: 0; position: relative; z-index: 3; }
 .work-grid { display: grid; grid-template-columns: repeat(var(--work-cols, 4), 1fr); gap: 0; }
 
-/* ---------- works page: software / creative slider ---------- */
-.works { background: #541623; min-height: 100svh; }
+/* ---------- works page: card grid + floating software / creative switch ---------- */
+.works { background: #541623; min-height: 100svh; padding: clamp(72px, 7vw, 92px) 8px 120px; }
 .works-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.works-hero {
-  min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: clamp(18px, 2.4vw, 28px); padding: 96px var(--pad) 48px;
+.works-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; animation: works-in .45s ease both; }
+.works-card { position: relative; display: block; aspect-ratio: 16 / 10; border-radius: 20px; overflow: hidden; background: #3a0f18; }
+.works-card img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+.works-card:hover img { transform: scale(1.03); }
+.works-card-title {
+  position: absolute; left: 14px; bottom: 14px; padding: 8px 14px; border-radius: 999px;
+  background: rgba(255, 243, 229, .9); color: var(--wine); font-family: var(--serif); font-size: 18px; line-height: 1;
+  opacity: 0; transform: translateY(6px); transition: opacity .25s ease, transform .25s ease;
 }
+.works-card:hover .works-card-title, .works-card:focus-visible .works-card-title { opacity: 1; transform: none; }
 .works-switch {
-  --h: clamp(84px, 11vw, 150px);
-  position: relative; display: grid; grid-template-columns: 1fr 1fr;
-  width: min(880px, 100%); height: var(--h); border-radius: 999px;
-  background: rgba(255, 243, 229, .12);
+  position: fixed; left: 50%; bottom: clamp(16px, 3vw, 28px); z-index: 40; transform: translateX(-50%);
+  display: grid; grid-template-columns: 1fr 1fr; width: min(360px, calc(100% - 32px)); height: 64px; border-radius: 999px;
+  background: rgba(255, 243, 229, .72); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  box-shadow: 0 10px 30px rgba(20, 4, 8, .25);
 }
 .works-knob {
-  position: absolute; top: 0; left: 0; width: 50%; height: 100%; border-radius: 999px;
-  background: #541623;
+  position: absolute; top: 0; left: 0; width: 50%; height: 100%; border-radius: 999px; background: #541623;
   transition: transform .4s cubic-bezier(.06, .58, .3, 1);
 }
 .works-opt {
   position: relative; z-index: 1; border-radius: 999px;
-  font-family: var(--serif); font-size: clamp(34px, 5vw, 72px); line-height: 1; letter-spacing: -.01em;
-  color: rgba(255, 243, 229, .62); transition: color .3s ease;
+  font-family: var(--serif); font-size: 26px; line-height: 1; letter-spacing: -.01em;
+  color: var(--wine); transition: color .3s ease;
 }
 .works-opt.is-on { color: var(--cream); }
-.works-opt:focus-visible { outline: 2px solid var(--cream); outline-offset: 4px; }
-.works-note { font-family: var(--sans); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: rgba(255, 243, 229, .6); }
-.works-list { scroll-margin-top: 0; animation: works-in .5s ease both; }
+.works-opt:focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; }
 @keyframes works-in { from { opacity: 0; transform: translateY(16px); } }
-@media (prefers-reduced-motion: reduce) { .works-knob { transition: none; } .works-list { animation: none; } }
+@media (max-width: 600px) {
+  .works-grid { grid-template-columns: 1fr; }
+  .works-card { border-radius: 16px; }
+  .works-card-title { opacity: 1; transform: none; font-size: 16px; }
+  .works-switch { height: 56px; }
+  .works-opt { font-size: 22px; }
+}
+@media (prefers-reduced-motion: reduce) { .works-knob { transition: none; } .works-grid { animation: none; } }
 .work-cell { position: relative; aspect-ratio: 1; min-height: 0; overflow: hidden; }
 /* 4-col grid with an odd project count: last pair splits the final row evenly */
 .work-cell-wide { grid-column: span 2; aspect-ratio: 2 / 1; }

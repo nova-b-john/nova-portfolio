@@ -322,7 +322,7 @@ export default function App() {
         {activeProject ? (
           <ProjectDetail project={activeProject} />
         ) : works !== null ? (
-          <WorksPage kind={works || null} cols={workCols} onPick={openWorks} onOpen={openProject} />
+          <WorksPage kind={works || null} onPick={openWorks} onOpen={openProject} />
         ) : (
           <AboutPage useful={useful} steps={steps as [string, string, string][]} />
         )}
