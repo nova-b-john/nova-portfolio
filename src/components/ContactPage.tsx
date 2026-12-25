@@ -75,8 +75,6 @@ export default function ContactPage() {
 
   return (
     <main className="ct" data-nav="dark">
-      <div className="ct-bricks ct-bricks-top" aria-hidden="true" />
-
       <section className="ct-stage">
         <div className="ct-art" aria-hidden="true">
           <img src={lilies} alt="" />
@@ -86,7 +84,7 @@ export default function ContactPage() {
           <p className="ct-script">psst, over here</p>
           <h1 className="ct-title">
             <span className="ct-l1">Let&rsquo;s make</span>
-            <span className="ct-l2">the &mdash; next thing</span>
+            <span className="ct-l2">the next thing</span>
             <span className="ct-l3">together!</span>
           </h1>
 

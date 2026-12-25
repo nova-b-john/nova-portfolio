@@ -308,7 +308,6 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
     linear-gradient(90deg, var(--brick) 50%, var(--brick-alt) 0) 0 100% / calc(var(--brick-w) * 2) var(--brick-h) repeat-x;
   animation: ab-bricks 2.4s linear infinite;
 }
-.ct-bricks-top { --brick: #8aa6dc; --brick-alt: #541623; }
 .ct-bricks-bottom { --brick: #f2a9bc; --brick-alt: #c8323c; animation-direction: reverse; }
 @media (max-width: 700px) {
   .ct-script { margin-left: 0; }
