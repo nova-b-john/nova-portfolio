@@ -2,6 +2,9 @@ import { useEffect } from 'react'
 import lilies from '../assets/lilies.jpg'
 
 const EMAIL = 'hello.novab@gmail.com'
+/** Banner with a notched tail and a fleur arrow tip. */
+const RIBBON =
+  'M10 13H236Q242 13 245 19Q250 9 264 6Q270 20 298 32Q270 44 264 58Q250 55 245 45Q242 51 236 51H10L24 32Z'
 const INSTAGRAM = 'https://www.instagram.com/'
 
 const CARDS = [
@@ -76,12 +79,10 @@ export default function ContactPage() {
           </h1>
 
           <a className="ct-ribbon" href={`mailto:${EMAIL}`} aria-label={`Email ${EMAIL}`}>
-            <svg viewBox="0 0 300 56" aria-hidden="true">
-              <path
-                className="ct-ribbon-shape"
-                d="M10 8H232L250 2L246 18L292 28L246 38L250 54L232 48H10L24 28Z"
-              />
-              <text x="128" y="29" textAnchor="middle" dominantBaseline="central">
+            <svg viewBox="0 0 310 64" aria-hidden="true">
+              <path className="ct-ribbon-rim" d={RIBBON} />
+              <path className="ct-ribbon-shape" d={RIBBON} />
+              <text x="124" y="34" textAnchor="middle" dominantBaseline="central">
                 SAY HELLO
               </text>
             </svg>
