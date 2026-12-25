@@ -9,6 +9,21 @@ const INSTAGRAM = 'https://www.instagram.com/'
 
 const CARDS = [
   {
+    key: 'mail',
+    href: `mailto:${EMAIL}`,
+    external: false,
+    tag: 'Replies fast',
+    title: 'Mail',
+    note: EMAIL,
+    tone: 'mint',
+    icon: (
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <rect x="8" y="14" width="48" height="36" rx="5" />
+        <path d="M10 18l22 17 22-17" />
+      </svg>
+    ),
+  },
+  {
     key: 'instagram',
     href: INSTAGRAM,
     external: true,
@@ -93,9 +108,11 @@ export default function ContactPage() {
               <li key={c.key} className={`ct-card ct-card-${i + 1} ct-card-${c.tone}`}>
                 <a
                   href={c.href}
-                  {...(c.external
-                    ? { target: '_blank', rel: 'noopener noreferrer' }
-                    : { download: 'Nova-B-John-Resume.pdf' })}
+                  {...(c.key === 'mail'
+                    ? {}
+                    : c.external
+                      ? { target: '_blank', rel: 'noopener noreferrer' }
+                      : { download: 'Nova-B-John-Resume.pdf' })}
                 >
                   <span className="ct-tape" aria-hidden="true" />
                   <span className="ct-card-tag">{c.tag}</span>

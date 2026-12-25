@@ -282,10 +282,14 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 .ct-ribbon text { font-family: var(--serif); font-size: 30px; letter-spacing: .01em; fill: #2b1310; }
 /* Scrapbook link cards */
 .ct-cards { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(14px, 2vw, 28px); margin-top: clamp(30px, 3.4vw, 48px); }
-.ct-card { width: clamp(150px, 15vw, 200px); transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
+.ct-card { width: clamp(158px, 15vw, 200px); transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
 .ct-card-1 { transform: rotate(-4deg); }
 .ct-card-2 { transform: rotate(2deg) translateY(10px); }
 .ct-card-3 { transform: rotate(-2deg); }
+.ct-card-4 { transform: rotate(3deg) translateY(6px); }
+.ct-card-mint .ct-tape { background: rgba(176, 224, 190, .85); transform: translateX(-50%) rotate(-5deg); }
+.ct-card-mint .ct-card-tag { background: #2e6b4a; }
+.ct-card-mint .ct-card-note { font-size: 8.8px; letter-spacing: 0; white-space: nowrap; }
 .ct-card:hover { transform: rotate(0) translateY(-8px); z-index: 2; }
 .ct-card a {
   position: relative; display: grid; gap: 6px; padding: 26px 16px 14px; text-align: left; color: #3a1a1c;
