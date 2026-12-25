@@ -12,6 +12,7 @@ import ProjectDetail from './components/ProjectDetail'
 import AboutPage from './components/AboutPage'
 import WorkGrid from './components/WorkGrid'
 import WorksPage from './components/WorksPage'
+import ContactPage from './components/ContactPage'
 
 const CheckerGL = lazy(() => import('./components/CheckerGL'))
 
@@ -44,6 +45,11 @@ function slugFromHash() {
 const ABOUT_HASH = '#about-me'
 function aboutFromHash() {
   return window.location.hash === ABOUT_HASH
+}
+
+const CONTACT_HASH = '#contact'
+function contactFromHash() {
+  return window.location.hash === CONTACT_HASH
 }
 
 const WORKS_HASH = '#works'
@@ -153,6 +159,7 @@ export default function App() {
     typeof window !== 'undefined' ? slugFromHash() : null,
   )
   const [aboutOpen, setAboutOpen] = useState(() => (typeof window !== 'undefined' ? aboutFromHash() : false))
+  const [contactOpen, setContactOpen] = useState(() => (typeof window !== 'undefined' ? contactFromHash() : false))
   const [works, setWorks] = useState<WorkKind | '' | null>(() => (typeof window !== 'undefined' ? worksFromHash() : null))
   const [returnHash, setReturnHash] = useState<string | null>(null)
 
@@ -162,15 +169,26 @@ export default function App() {
     setMenu(false)
     setActiveSlug(null)
     setAboutOpen(false)
+    setContactOpen(false)
     setWorks(kind)
     const next = kind ? `${WORKS_HASH}/${kind}` : WORKS_HASH
     if (window.location.hash !== next) window.location.hash = next
+  }, [])
+
+  const openContact = useCallback(() => {
+    setMenu(false)
+    setActiveSlug(null)
+    setAboutOpen(false)
+    setWorks(null)
+    setContactOpen(true)
+    if (window.location.hash !== CONTACT_HASH) window.location.hash = CONTACT_HASH
   }, [])
 
   const openAbout = useCallback(() => {
     setMenu(false)
     setActiveSlug(null)
     setWorks(null)
+    setContactOpen(false)
     setAboutOpen(true)
     if (window.location.hash !== ABOUT_HASH) window.location.hash = ABOUT_HASH
   }, [])
@@ -178,6 +196,7 @@ export default function App() {
   const openProject = useCallback((slug: string) => {
     setMenu(false)
     setAboutOpen(false)
+    setContactOpen(false)
     setWorks(null)
     setActiveSlug(slug)
     const next = `#work/${slug}`
@@ -187,6 +206,7 @@ export default function App() {
   const closeProject = useCallback((hash = '#work') => {
     setActiveSlug(null)
     setAboutOpen(false)
+    setContactOpen(false)
     setWorks(null)
     setReturnHash(hash)
     const path = `${window.location.pathname}${window.location.search}${hash}`
@@ -194,18 +214,19 @@ export default function App() {
   }, [])
 
   useEffect(() => {
-    if (activeSlug || aboutOpen || works !== null || !returnHash) return
+    if (activeSlug || aboutOpen || contactOpen || works !== null || !returnHash) return
     const id = returnHash.replace('#', '')
     const el = document.getElementById(id)
     el?.scrollIntoView({ behavior: 'instant' as ScrollBehavior })
     setReturnHash(null)
-  }, [activeSlug, aboutOpen, works, returnHash])
+  }, [activeSlug, aboutOpen, contactOpen, works, returnHash])
 
   useEffect(() => {
     const sync = () => {
       setActiveSlug(slugFromHash())
       setAboutOpen(aboutFromHash())
       setWorks(worksFromHash())
+      setContactOpen(contactFromHash())
     }
     window.addEventListener('hashchange', sync)
     return () => window.removeEventListener('hashchange', sync)
@@ -216,10 +237,12 @@ export default function App() {
       ? `${activeProject.title} — Nova B. John`
       : aboutOpen
         ? 'About — Nova B. John'
-        : works !== null
+        : contactOpen
+          ? 'Contact — Nova B. John'
+          : works !== null
           ? 'Work — Nova B. John'
           : 'Nova B. John — Product Designer'
-  }, [activeProject, aboutOpen, works])
+  }, [activeProject, aboutOpen, contactOpen, works])
 
   useEffect(() => {
     const mqTablet = window.matchMedia('(max-width: 860px)')
@@ -265,7 +288,7 @@ export default function App() {
     update()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
-  }, [activeSlug, aboutOpen, works])
+  }, [activeSlug, aboutOpen, contactOpen, works])
 
   useEffect(() => {
     document.body.style.overflow = menu ? 'hidden' : ''
@@ -286,7 +309,7 @@ export default function App() {
 
   const go = () => setMenu(false)
 
-  if (activeProject || aboutOpen || works !== null) {
+  if (activeProject || aboutOpen || contactOpen || works !== null) {
     return (
       <>
         <Cursor />
@@ -305,7 +328,7 @@ export default function App() {
             <a href="#top" onClick={(e) => { e.preventDefault(); closeProject('#top') }}>Home</a>
             <a href={WORKS_HASH} onClick={(e) => { e.preventDefault(); openWorks() }}>Work</a>
             <a href={ABOUT_HASH} onClick={(e) => { e.preventDefault(); openAbout() }}>About</a>
-            <a href="#connect" onClick={(e) => { e.preventDefault(); closeProject('#connect') }}>Contact</a>
+            <a href={CONTACT_HASH} onClick={(e) => { e.preventDefault(); openContact() }}>Contact</a>
           </nav>
           <button className="burger" aria-label={menu ? 'Close menu' : 'Open menu'} aria-expanded={menu} onClick={() => setMenu(!menu)}>
             <span /><span /><span />
@@ -316,11 +339,13 @@ export default function App() {
           <a href="#top" onClick={(e) => { e.preventDefault(); closeProject('#top') }}>Home</a>
           <a href={WORKS_HASH} onClick={(e) => { e.preventDefault(); openWorks() }}>Work</a>
           <a href={ABOUT_HASH} onClick={(e) => { e.preventDefault(); openAbout() }}>About</a>
-          <a href="#connect" onClick={(e) => { e.preventDefault(); closeProject('#connect') }}>Contact</a>
+          <a href={CONTACT_HASH} onClick={(e) => { e.preventDefault(); openContact() }}>Contact</a>
         </nav>
 
         {activeProject ? (
           <ProjectDetail project={activeProject} />
+        ) : contactOpen ? (
+          <ContactPage />
         ) : works !== null ? (
           <WorksPage kind={works || null} onPick={openWorks} onOpen={openProject} />
         ) : (
@@ -354,7 +379,7 @@ export default function App() {
           <a href="#top">Home</a>
           <a href={WORKS_HASH} onClick={(e) => { e.preventDefault(); openWorks() }}>Work</a>
           <a href={ABOUT_HASH} onClick={(e) => { e.preventDefault(); openAbout() }}>About</a>
-          <a href="#connect">Contact</a>
+          <a href={CONTACT_HASH} onClick={(e) => { e.preventDefault(); openContact() }}>Contact</a>
         </nav>
         <button className="burger" aria-label={menu ? 'Close menu' : 'Open menu'} aria-expanded={menu} onClick={() => setMenu(!menu)}>
           <span /><span /><span />
@@ -365,7 +390,7 @@ export default function App() {
         <a href="#top" onClick={go}>Home</a>
         <a href={WORKS_HASH} onClick={(e) => { e.preventDefault(); openWorks() }}>Work</a>
         <a href={ABOUT_HASH} onClick={(e) => { e.preventDefault(); openAbout() }}>About</a>
-        <a href="#connect" onClick={go}>Contact</a>
+        <a href={CONTACT_HASH} onClick={(e) => { e.preventDefault(); openContact() }}>Contact</a>
       </nav>
 
       {/* ---------------------------------------------------------- hero */}

@@ -249,6 +249,68 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 .work { background: #541623; padding: 0; position: relative; z-index: 3; }
 .work-grid { display: grid; grid-template-columns: repeat(var(--work-cols, 4), 1fr); gap: 0; }
 
+/* ---------- contact page ---------- */
+.ct {
+  --brick-w: clamp(30px, 4.2vw, 44px); --brick-h: clamp(11px, 1.4vw, 15px);
+  background: #541623; color: var(--cream); padding-top: 76px;
+}
+.ct-stage {
+  position: relative; overflow: hidden; min-height: calc(100svh - 76px - var(--brick-h) * 4);
+  display: grid; place-items: center; padding: clamp(56px, 8vw, 110px) var(--pad); background: #0f2a2e;
+}
+.ct-art { position: absolute; inset: 0; }
+.ct-art img { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(.8); }
+.ct-art::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(26, 13, 15, .55), rgba(26, 13, 15, .82) 70%); }
+.ct-copy { position: relative; z-index: 1; display: grid; justify-items: center; text-align: center; }
+.ct-script { font-family: 'Nothing You Could Do', cursive; font-size: clamp(20px, 2vw, 28px); color: #f2a9bc; transform: rotate(-4deg); margin: 0 0 6px -12em; }
+.ct-title { font-family: var(--serif); font-weight: 400; line-height: .98; letter-spacing: -.015em; font-size: clamp(48px, 7.4vw, 124px); display: grid; }
+.ct-title span { display: block; animation: ct-rise .9s cubic-bezier(.2, .7, .2, 1) both; }
+.ct-l1 { justify-self: start; }
+.ct-l2 { animation-delay: .1s !important; }
+.ct-l3 { justify-self: end; animation-delay: .2s !important; }
+@keyframes ct-rise { from { opacity: 0; transform: translateY(30px); } }
+.ct-ribbon {
+  display: block; width: clamp(200px, 20vw, 270px); margin-top: clamp(22px, 2.6vw, 34px);
+  transform: rotate(-3deg); transition: transform .3s cubic-bezier(.2, .7, .2, 1);
+  filter: drop-shadow(0 4px 0 rgba(0, 0, 0, .3));
+}
+.ct-ribbon:hover { transform: rotate(0) translateX(6px); }
+.ct-ribbon svg { display: block; width: 100%; height: auto; overflow: visible; }
+.ct-ribbon-shape { fill: #f482b5; stroke: #fff3e5; stroke-width: 3; stroke-linejoin: round; paint-order: stroke; }
+.ct-ribbon text { font-family: var(--serif); font-size: 28px; letter-spacing: .02em; fill: #541623; }
+.ct-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 14px; margin-top: clamp(26px, 3vw, 40px); }
+.ct-tag a {
+  display: inline-block; padding: 10px 18px; border-radius: 999px; font-size: 14px; font-weight: 600; letter-spacing: .02em;
+  transition: transform .25s cubic-bezier(.2, .7, .2, 1);
+}
+.ct-tag-1 a { background: var(--cream); color: var(--wine); transform: rotate(-2deg); }
+.ct-tag-2 a { background: #a9c7fb; color: #1d2a55; transform: rotate(3deg); }
+.ct-tag-3 a { background: #fdf9b5; color: var(--wine); transform: rotate(-1deg); }
+.ct-tag a:hover { transform: rotate(0) translateY(-3px); }
+.ct-stamp { position: absolute; right: clamp(16px, 5vw, 80px); top: clamp(20px, 5vw, 64px); width: clamp(96px, 9vw, 132px); z-index: 1; animation: ct-spin 18s linear infinite; }
+.ct-stamp-disc { fill: #f5522a; }
+.ct-stamp-text { font-family: var(--sans); font-size: 9.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; fill: #fff3e5; }
+.ct-stamp-star { font-size: 30px; fill: #fff3e5; }
+@keyframes ct-spin { to { transform: rotate(360deg); } }
+/* Counter-scrolling brick marquee */
+.ct-bricks {
+  height: calc(var(--brick-h) * 2);
+  background:
+    linear-gradient(90deg, var(--brick-alt) 50%, var(--brick) 0) 0 0 / calc(var(--brick-w) * 2) var(--brick-h) repeat-x,
+    linear-gradient(90deg, var(--brick) 50%, var(--brick-alt) 0) 0 100% / calc(var(--brick-w) * 2) var(--brick-h) repeat-x;
+  animation: ab-bricks 2.4s linear infinite;
+}
+.ct-bricks-top { --brick: #8aa6dc; --brick-alt: #541623; }
+.ct-bricks-bottom { --brick: #f2a9bc; --brick-alt: #c8323c; animation-direction: reverse; }
+@media (max-width: 700px) {
+  .ct-script { margin-left: 0; }
+  .ct-l1, .ct-l3 { justify-self: center; }
+  .ct-stamp { top: auto; bottom: 16px; right: 16px; width: 84px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ct-bricks, .ct-stamp, .ct-title span { animation: none; }
+}
+
 /* ---------- works page: card grid + floating software / creative switch ---------- */
 .works { background: #541623; min-height: 100svh; padding: clamp(72px, 7vw, 92px) 8px 120px; }
 .works-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
