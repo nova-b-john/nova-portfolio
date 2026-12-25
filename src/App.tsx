@@ -529,7 +529,6 @@ export default function App() {
         <div className="footer-links">
           <a href="https://www.linkedin.com/in/nova-b-john" target="_blank" rel="noopener noreferrer">LinkedIn</a>
           <a href="#">Instagram</a>
-          <a className="foot-top" href="#top">Back to top</a>
         </div>
       </footer>
     </>
