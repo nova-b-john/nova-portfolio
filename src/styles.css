@@ -269,17 +269,6 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 .ct-l2 { animation-delay: .1s !important; }
 .ct-l3 { justify-self: end; animation-delay: .2s !important; }
 @keyframes ct-rise { from { opacity: 0; transform: translateY(30px); } }
-.ct-ribbon {
-  display: block; width: clamp(210px, 21vw, 290px); margin-top: clamp(22px, 2.6vw, 34px);
-  transform: rotate(-3deg); transition: transform .3s cubic-bezier(.2, .7, .2, 1);
-  filter: drop-shadow(0 4px 0 rgba(0, 0, 0, .3));
-}
-.ct-ribbon:hover { transform: rotate(0) translateX(6px); }
-.ct-ribbon svg { display: block; width: 100%; height: auto; overflow: visible; }
-/* Double outline: pale rim outside, dark keyline, pink body */
-.ct-ribbon-rim { fill: none; stroke: #f9bfd9; stroke-width: 9; stroke-linejoin: round; }
-.ct-ribbon-shape { fill: #f482b5; stroke: #2b1310; stroke-width: 2.2; stroke-linejoin: round; }
-.ct-ribbon text { font-family: var(--serif); font-size: 30px; letter-spacing: .01em; fill: #2b1310; }
 /* Scrapbook link cards */
 .ct-cards { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(14px, 2vw, 28px); margin-top: clamp(30px, 3.4vw, 48px); }
 .ct-card { width: clamp(158px, 15vw, 200px); transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
