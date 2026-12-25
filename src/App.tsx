@@ -5,11 +5,13 @@ import watchlist from './assets/aside/watchlist-friends.jpg'
 import vibeCoding from './assets/aside/vibe-coding.png'
 import linkedin from './assets/aside/linkedin.jpg'
 import tabsShot from './assets/aside/tabs.png'
-import { projects, projectBySlug, type Project } from './data/projects'
+import { projects, projectBySlug, type WorkKind } from './data/projects'
 import Flow from './components/Flow'
 import Cursor from './components/Cursor'
 import ProjectDetail from './components/ProjectDetail'
 import AboutPage from './components/AboutPage'
+import WorkGrid from './components/WorkGrid'
+import WorksPage from './components/WorksPage'
 
 const CheckerGL = lazy(() => import('./components/CheckerGL'))
 
@@ -44,37 +46,15 @@ function aboutFromHash() {
   return window.location.hash === ABOUT_HASH
 }
 
-/** How many projects appear in the work grid. */
+const WORKS_HASH = '#works'
+/** `null` when the works page is closed, '' for the picker alone, else the chosen kind. */
+function worksFromHash(): WorkKind | '' | null {
+  const m = window.location.hash.match(/^#works(?:\/(software|creative))?$/)
+  return m ? ((m[1] as WorkKind | undefined) ?? '') : null
+}
+
+/** How many projects appear in the home work grid. */
 const WORK_LIMIT = 4
-
-/** Merge the three display lines into two, picking the most even split (phones). */
-function twoLines(lines: readonly string[]): [string, string] {
-  if (lines.length < 3) return [lines[0], lines[1] ?? '']
-  const a: [string, string] = [`${lines[0]} ${lines[1]}`, lines[2]]
-  const b: [string, string] = [lines[0], `${lines[1]} ${lines[2]}`]
-  const gap = (l: [string, string]) => Math.abs(l[0].length - l[1].length)
-  return gap(a) <= gap(b) ? a : b
-}
-
-/** Checkerboard cells: text | art on even rows, art | text on odd rows. */
-function workCells(cols: number) {
-  const cells: { key: string; kind: 'text' | 'art'; project: Project }[] = []
-  projects.slice(0, WORK_LIMIT).forEach((project, i) => {
-    let textFirst = true
-    if (cols <= 1) textFirst = true
-    else if (cols === 2) textFirst = i % 2 === 0
-    else textFirst = Math.floor((i * 2) / cols) % 2 === 0
-
-    if (textFirst) {
-      cells.push({ key: `${project.slug}-text`, kind: 'text', project })
-      cells.push({ key: `${project.slug}-art`, kind: 'art', project })
-    } else {
-      cells.push({ key: `${project.slug}-art`, kind: 'art', project })
-      cells.push({ key: `${project.slug}-text`, kind: 'text', project })
-    }
-  })
-  return cells
-}
 
 const steps = [
   ['Find the problem', 'Who is stuck, what it costs them, and whether an app is the answer.', '#d8a4e4'],
@@ -173,13 +153,24 @@ export default function App() {
     typeof window !== 'undefined' ? slugFromHash() : null,
   )
   const [aboutOpen, setAboutOpen] = useState(() => (typeof window !== 'undefined' ? aboutFromHash() : false))
+  const [works, setWorks] = useState<WorkKind | '' | null>(() => (typeof window !== 'undefined' ? worksFromHash() : null))
   const [returnHash, setReturnHash] = useState<string | null>(null)
 
   const activeProject = projectBySlug(activeSlug)
 
+  const openWorks = useCallback((kind: WorkKind | '' = '') => {
+    setMenu(false)
+    setActiveSlug(null)
+    setAboutOpen(false)
+    setWorks(kind)
+    const next = kind ? `${WORKS_HASH}/${kind}` : WORKS_HASH
+    if (window.location.hash !== next) window.location.hash = next
+  }, [])
+
   const openAbout = useCallback(() => {
     setMenu(false)
     setActiveSlug(null)
+    setWorks(null)
     setAboutOpen(true)
     if (window.location.hash !== ABOUT_HASH) window.location.hash = ABOUT_HASH
   }, [])
@@ -187,6 +178,7 @@ export default function App() {
   const openProject = useCallback((slug: string) => {
     setMenu(false)
     setAboutOpen(false)
+    setWorks(null)
     setActiveSlug(slug)
     const next = `#work/${slug}`
     if (window.location.hash !== next) window.location.hash = next
@@ -195,23 +187,25 @@ export default function App() {
   const closeProject = useCallback((hash = '#work') => {
     setActiveSlug(null)
     setAboutOpen(false)
+    setWorks(null)
     setReturnHash(hash)
     const path = `${window.location.pathname}${window.location.search}${hash}`
     window.history.pushState(null, '', path)
   }, [])
 
   useEffect(() => {
-    if (activeSlug || aboutOpen || !returnHash) return
+    if (activeSlug || aboutOpen || works !== null || !returnHash) return
     const id = returnHash.replace('#', '')
     const el = document.getElementById(id)
     el?.scrollIntoView({ behavior: 'instant' as ScrollBehavior })
     setReturnHash(null)
-  }, [activeSlug, aboutOpen, returnHash])
+  }, [activeSlug, aboutOpen, works, returnHash])
 
   useEffect(() => {
     const sync = () => {
       setActiveSlug(slugFromHash())
       setAboutOpen(aboutFromHash())
+      setWorks(worksFromHash())
     }
     window.addEventListener('hashchange', sync)
     return () => window.removeEventListener('hashchange', sync)
@@ -222,8 +216,10 @@ export default function App() {
       ? `${activeProject.title} — Nova B. John`
       : aboutOpen
         ? 'About — Nova B. John'
-        : 'Nova B. John — Product Designer'
-  }, [activeProject, aboutOpen])
+        : works !== null
+          ? 'Work — Nova B. John'
+          : 'Nova B. John — Product Designer'
+  }, [activeProject, aboutOpen, works])
 
   useEffect(() => {
     const mqTablet = window.matchMedia('(max-width: 860px)')
@@ -269,7 +265,7 @@ export default function App() {
     update()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
-  }, [activeSlug, aboutOpen])
+  }, [activeSlug, aboutOpen, works])
 
   useEffect(() => {
     document.body.style.overflow = menu ? 'hidden' : ''
@@ -290,7 +286,7 @@ export default function App() {
 
   const go = () => setMenu(false)
 
-  if (activeProject || aboutOpen) {
+  if (activeProject || aboutOpen || works !== null) {
     return (
       <>
         <Cursor />
@@ -307,8 +303,7 @@ export default function App() {
           </a>
           <nav className="topnav" aria-label="Primary">
             <a href="#top" onClick={(e) => { e.preventDefault(); closeProject('#top') }}>Home</a>
-            <a href="#work" onClick={(e) => { e.preventDefault(); closeProject('#work') }}>Work</a>
-            <a href="#process" onClick={(e) => { e.preventDefault(); closeProject('#process') }}>Process</a>
+            <a href={WORKS_HASH} onClick={(e) => { e.preventDefault(); openWorks() }}>Work</a>
             <a href={ABOUT_HASH} onClick={(e) => { e.preventDefault(); openAbout() }}>About</a>
             <a href="#connect" onClick={(e) => { e.preventDefault(); closeProject('#connect') }}>Contact</a>
           </nav>
@@ -319,13 +314,15 @@ export default function App() {
 
         <nav className={`menu${menu ? ' open' : ''}`} aria-label="Primary" aria-hidden={!menu}>
           <a href="#top" onClick={(e) => { e.preventDefault(); closeProject('#top') }}>Home</a>
-          <a href="#work" onClick={(e) => { e.preventDefault(); closeProject('#work') }}>Work</a>
+          <a href={WORKS_HASH} onClick={(e) => { e.preventDefault(); openWorks() }}>Work</a>
           <a href={ABOUT_HASH} onClick={(e) => { e.preventDefault(); openAbout() }}>About</a>
           <a href="#connect" onClick={(e) => { e.preventDefault(); closeProject('#connect') }}>Contact</a>
         </nav>
 
         {activeProject ? (
           <ProjectDetail project={activeProject} />
+        ) : works !== null ? (
+          <WorksPage kind={works || null} onPick={openWorks} onOpen={openProject} />
         ) : (
           <AboutPage useful={useful} steps={steps as [string, string, string][]} />
         )}
@@ -336,9 +333,11 @@ export default function App() {
             <p className="foot-copy">All rights reserved © {new Date().getFullYear()}</p>
           </div>
           <div className="footer-links">
-            <a href="#">LinkedIn</a>
+            <a href="https://www.linkedin.com/in/nova-b-john" target="_blank" rel="noopener noreferrer">LinkedIn</a>
             <a href="#">Instagram</a>
-            <button type="button" className="foot-top" onClick={() => closeProject('#work')}>Back to work</button>
+            {works === null && (
+              <button type="button" className="foot-top" onClick={() => openWorks(activeProject?.kind ?? '')}>Back to work</button>
+            )}
           </div>
         </footer>
       </>
@@ -353,8 +352,7 @@ export default function App() {
         <a className="logo" href="#top">nova.</a>
         <nav className="topnav" aria-label="Primary">
           <a href="#top">Home</a>
-          <a href="#work">Work</a>
-          <a href="#process">Process</a>
+          <a href={WORKS_HASH} onClick={(e) => { e.preventDefault(); openWorks() }}>Work</a>
           <a href={ABOUT_HASH} onClick={(e) => { e.preventDefault(); openAbout() }}>About</a>
           <a href="#connect">Contact</a>
         </nav>
@@ -365,8 +363,7 @@ export default function App() {
 
       <nav className={`menu${menu ? ' open' : ''}`} aria-label="Primary" aria-hidden={!menu}>
         <a href="#top" onClick={go}>Home</a>
-        <a href="#work" onClick={go}>Work</a>
-        <a href="#process" onClick={go}>Process</a>
+        <a href={WORKS_HASH} onClick={(e) => { e.preventDefault(); openWorks() }}>Work</a>
         <a href={ABOUT_HASH} onClick={(e) => { e.preventDefault(); openAbout() }}>About</a>
         <a href="#connect" onClick={go}>Contact</a>
       </nav>
@@ -417,50 +414,7 @@ export default function App() {
 
       {/* ----------------------------------------------------------- work */}
       <section className="work" id="work" data-nav="dark">
-        <div className="work-grid" style={{ '--work-cols': workCols } as CSSProperties}>
-          {workCells(workCols).map((cell, idx, all) => {
-            const wide = workCols === 4 && all.length % 4 === 2 && idx >= all.length - 2
-            return cell.kind === 'text' ? (
-              <a
-                key={cell.key}
-                className={`work-cell work-cell-text${wide ? ' work-cell-wide' : ''}`}
-                href={`#work/${cell.project.slug}`}
-                data-cursor-label="View"
-                aria-label={cell.project.title}
-                onClick={(e) => {
-                  e.preventDefault()
-                  openProject(cell.project.slug)
-                }}
-              >
-                <p className="work-lines">
-                  {cell.project.lines.map((line) => (
-                    <span key={line}>{line}</span>
-                  ))}
-                </p>
-                <p className="work-lines work-lines-2" aria-hidden="true">
-                  {twoLines(cell.project.lines).map((line) => (
-                    <span key={line}>{line}</span>
-                  ))}
-                </p>
-                <span className="work-arrow" aria-hidden="true">→</span>
-              </a>
-            ) : (
-              <a
-                key={cell.key}
-                className={`work-cell work-cell-art${wide ? ' work-cell-wide' : ''}`}
-                href={`#work/${cell.project.slug}`}
-                data-cursor-label="View"
-                aria-label={cell.project.title}
-                onClick={(e) => {
-                  e.preventDefault()
-                  openProject(cell.project.slug)
-                }}
-              >
-                <img src={cell.project.card ?? cell.project.cover} alt="" />
-              </a>
-            )
-          })}
-        </div>
+        <WorkGrid projects={projects.slice(0, WORK_LIMIT)} cols={workCols} onOpen={openProject} />
       </section>
 
       {/* --------------------------------------------------------- about */}
@@ -548,7 +502,7 @@ export default function App() {
           <p className="foot-copy">All rights reserved © {new Date().getFullYear()}</p>
         </div>
         <div className="footer-links">
-          <a href="#">LinkedIn</a>
+          <a href="https://www.linkedin.com/in/nova-b-john" target="_blank" rel="noopener noreferrer">LinkedIn</a>
           <a href="#">Instagram</a>
           <a className="foot-top" href="#top">Back to top</a>
         </div>

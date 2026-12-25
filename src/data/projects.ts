@@ -6,8 +6,11 @@ import romanceBookish from '../assets/work/romance-bookish.png'
 import goCompare from '../assets/work/go-compare.jpg'
 import groovyClub from '../assets/work/groovy-club.png'
 
+export type WorkKind = 'software' | 'creative'
+
 export type Project = {
   slug: string
+  kind: WorkKind
   title: string
   /** Card headline, one string per line (two or three lines). */
   lines: readonly string[]
@@ -30,6 +33,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: 'pharmacy-delivery',
+    kind: 'software',
     title: 'Pharmacy Delivery Platform',
     lines: ['One order,', 'five roles,', 'three surfaces'] as const,
     cover: pharmacyDelivery,
@@ -52,6 +56,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'laundry-management',
+    kind: 'software',
     title: 'Laundry Management System',
     lines: ['From counter', 'to doorstep'] as const,
     cover: laundryManagement,
@@ -73,6 +78,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'soft-launch',
+    kind: 'creative',
     title: 'Soft Launch',
     lines: ['A collective', 'of emerging', 'artists'] as const,
     cover: softLaunch,
@@ -95,6 +101,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'romance-bookish',
+    kind: 'creative',
     title: 'Romance Bookish',
     lines: ['For the stories', "you can't", 'shut up about'] as const,
     cover: romanceBookish,
@@ -117,6 +124,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'go-compare',
+    kind: 'software',
     title: 'Go.Compare',
     lines: ['Travel insurance', 'without the', 'turmoil'] as const,
     cover: goCompare,
@@ -139,6 +147,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'groovy-club',
+    kind: 'creative',
     title: 'Groovy Club',
     lines: ['Keep it cool', 'let the good', 'music roll'] as const,
     cover: groovyClub,
