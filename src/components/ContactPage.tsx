@@ -54,20 +54,6 @@ export default function ContactPage() {
           </ul>
         </div>
 
-        <svg className="ct-stamp" viewBox="0 0 120 120" aria-hidden="true">
-          <defs>
-            <path id="ct-stamp-path" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0" />
-          </defs>
-          <circle cx="60" cy="60" r="58" className="ct-stamp-disc" />
-          <text className="ct-stamp-text">
-            <textPath href="#ct-stamp-path" textLength="286" lengthAdjust="spacing">
-              open to new work · say hi · open to new work · say hi ·
-            </textPath>
-          </text>
-          <text x="60" y="61" textAnchor="middle" dominantBaseline="central" className="ct-stamp-star">
-            ✶
-          </text>
-        </svg>
       </section>
 
       <div className="ct-bricks ct-bricks-bottom" aria-hidden="true" />

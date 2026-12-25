@@ -287,11 +287,6 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 .ct-tag-2 a { background: #a9c7fb; color: #1d2a55; transform: rotate(3deg); }
 .ct-tag-3 a { background: #fdf9b5; color: var(--wine); transform: rotate(-1deg); }
 .ct-tag a:hover { transform: rotate(0) translateY(-3px); }
-.ct-stamp { position: absolute; right: clamp(16px, 5vw, 80px); top: clamp(20px, 5vw, 64px); width: clamp(96px, 9vw, 132px); z-index: 1; animation: ct-spin 18s linear infinite; }
-.ct-stamp-disc { fill: #f5522a; }
-.ct-stamp-text { font-family: var(--sans); font-size: 9.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; fill: #fff3e5; }
-.ct-stamp-star { font-size: 30px; fill: #fff3e5; }
-@keyframes ct-spin { to { transform: rotate(360deg); } }
 /* Counter-scrolling brick marquee */
 .ct-bricks {
   height: calc(var(--brick-h) * 2);
@@ -305,10 +300,9 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 @media (max-width: 700px) {
   .ct-script { margin-left: 0; }
   .ct-l1, .ct-l3 { justify-self: center; }
-  .ct-stamp { top: auto; bottom: 16px; right: 16px; width: 84px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ct-bricks, .ct-stamp, .ct-title span { animation: none; }
+  .ct-bricks, .ct-title span { animation: none; }
 }
 
 /* ---------- works page: card grid + floating software / creative switch ---------- */
