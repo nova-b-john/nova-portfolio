@@ -308,7 +308,6 @@ export default function App() {
           <nav className="topnav" aria-label="Primary">
             <a href="#top" onClick={(e) => { e.preventDefault(); closeProject('#top') }}>Home</a>
             <a href="#work" onClick={(e) => { e.preventDefault(); closeProject('#work') }}>Work</a>
-            <a href="#process" onClick={(e) => { e.preventDefault(); closeProject('#process') }}>Process</a>
             <a href={ABOUT_HASH} onClick={(e) => { e.preventDefault(); openAbout() }}>About</a>
             <a href="#connect" onClick={(e) => { e.preventDefault(); closeProject('#connect') }}>Contact</a>
           </nav>
@@ -354,7 +353,6 @@ export default function App() {
         <nav className="topnav" aria-label="Primary">
           <a href="#top">Home</a>
           <a href="#work">Work</a>
-          <a href="#process">Process</a>
           <a href={ABOUT_HASH} onClick={(e) => { e.preventDefault(); openAbout() }}>About</a>
           <a href="#connect">Contact</a>
         </nav>
@@ -366,7 +364,6 @@ export default function App() {
       <nav className={`menu${menu ? ' open' : ''}`} aria-label="Primary" aria-hidden={!menu}>
         <a href="#top" onClick={go}>Home</a>
         <a href="#work" onClick={go}>Work</a>
-        <a href="#process" onClick={go}>Process</a>
         <a href={ABOUT_HASH} onClick={(e) => { e.preventDefault(); openAbout() }}>About</a>
         <a href="#connect" onClick={go}>Contact</a>
       </nav>
