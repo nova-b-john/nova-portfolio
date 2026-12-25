@@ -247,6 +247,27 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 
 /* ---------- work ---------- */
 .work { background: #541623; padding: 0; position: relative; z-index: 3; }
+.work-switch-wrap { display: flex; justify-content: center; padding: clamp(40px, 6vw, 88px) var(--pad); }
+.work-switch {
+  --h: clamp(64px, 8vw, 112px);
+  position: relative; display: grid; grid-template-columns: 1fr 1fr;
+  width: min(760px, 100%); height: var(--h); border-radius: 999px;
+  background: rgba(255, 243, 229, .1);
+}
+.work-switch-knob {
+  position: absolute; top: 0; left: 0; width: 50%; height: 100%; border-radius: 999px;
+  background: #d0e0f6; transition: transform .45s cubic-bezier(.65, 0, .25, 1);
+}
+.work-switch-opt {
+  position: relative; z-index: 1; border-radius: 999px;
+  font-family: var(--serif); font-size: clamp(28px, 4vw, 56px); line-height: 1; letter-spacing: -.01em;
+  color: var(--cream); transition: color .35s ease;
+}
+.work-switch-opt.is-on { color: var(--wine); }
+.work-switch-opt:focus-visible { outline: 2px solid var(--cream); outline-offset: 4px; }
+.work-grid { animation: work-in .5s ease both; }
+@keyframes work-in { from { opacity: 0; transform: translateY(16px); } }
+@media (prefers-reduced-motion: reduce) { .work-switch-knob { transition: none; } .work-grid { animation: none; } }
 .work-grid { display: grid; grid-template-columns: repeat(var(--work-cols, 4), 1fr); gap: 0; }
 .work-cell { position: relative; aspect-ratio: 1; min-height: 0; overflow: hidden; }
 /* 4-col grid with an odd project count: last pair splits the final row evenly */

@@ -5,7 +5,7 @@ import watchlist from './assets/aside/watchlist-friends.jpg'
 import vibeCoding from './assets/aside/vibe-coding.png'
 import linkedin from './assets/aside/linkedin.jpg'
 import tabsShot from './assets/aside/tabs.png'
-import { projects, projectBySlug, type Project } from './data/projects'
+import { projects, projectBySlug, type Project, type WorkKind } from './data/projects'
 import Flow from './components/Flow'
 import Cursor from './components/Cursor'
 import ProjectDetail from './components/ProjectDetail'
@@ -153,6 +153,36 @@ function AsideVisual({ kind }: { kind: (typeof asideCards)[number]['visual'] }) 
       <text x="22" y="112" fill="#a9c7fb" fontSize="15" fontFamily="ui-monospace, monospace">const vibe = true</text>
       <text x="22" y="146" fill="#f5522a" fontSize="16" fontFamily="ui-monospace, monospace">ship()</text>
     </svg>
+  )
+}
+
+const WORK_KINDS: { id: WorkKind; label: string }[] = [
+  { id: 'software', label: 'software' },
+  { id: 'creative', label: 'creative' },
+]
+
+function WorkSwitch({ value, onChange }: { value: WorkKind; onChange: (kind: WorkKind) => void }) {
+  const [hover, setHover] = useState<WorkKind | null>(null)
+  const at = WORK_KINDS.findIndex((k) => k.id === (hover ?? value))
+  return (
+    <div className="work-switch" role="tablist" aria-label="Type of work" onMouseLeave={() => setHover(null)}>
+      <span className="work-switch-knob" style={{ transform: `translateX(${at * 100}%)` }} aria-hidden="true" />
+      {WORK_KINDS.map((k, i) => (
+        <button
+          key={k.id}
+          type="button"
+          role="tab"
+          aria-selected={value === k.id}
+          className={`work-switch-opt${at === i ? ' is-on' : ''}`}
+          onMouseEnter={() => setHover(k.id)}
+          onFocus={() => setHover(k.id)}
+          onBlur={() => setHover(null)}
+          onClick={() => onChange(k.id)}
+        >
+          {k.label}
+        </button>
+      ))}
+    </div>
   )
 }
 
