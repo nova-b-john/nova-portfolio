@@ -333,7 +333,7 @@ export default function App() {
             <p className="foot-copy">All rights reserved © {new Date().getFullYear()}</p>
           </div>
           <div className="footer-links">
-            <a href="#">LinkedIn</a>
+            <a href="https://www.linkedin.com/in/nova-b-john" target="_blank" rel="noopener noreferrer">LinkedIn</a>
             <a href="#">Instagram</a>
             {works === null && (
               <button type="button" className="foot-top" onClick={() => openWorks(activeProject?.kind ?? '')}>Back to work</button>
@@ -502,7 +502,7 @@ export default function App() {
           <p className="foot-copy">All rights reserved © {new Date().getFullYear()}</p>
         </div>
         <div className="footer-links">
-          <a href="#">LinkedIn</a>
+          <a href="https://www.linkedin.com/in/nova-b-john" target="_blank" rel="noopener noreferrer">LinkedIn</a>
           <a href="#">Instagram</a>
           <a className="foot-top" href="#top">Back to top</a>
         </div>
