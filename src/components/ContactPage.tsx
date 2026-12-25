@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import lilies from '../assets/lilies.jpg'
 
-const EMAIL = 'hello@example.com'
+const EMAIL = 'hello.novab@gmail.com'
 
 export default function ContactPage() {
   useEffect(() => {

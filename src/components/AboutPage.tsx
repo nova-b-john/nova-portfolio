@@ -149,7 +149,7 @@ export default function AboutPage({ useful, steps }: Props) {
       <section className="ab-cta" aria-label="Call to action" data-nav="light">
         <p className="ab-script">got a problem worth solving?</p>
         <p className="ab-lead">{hl("I'm always up for ==a good product conversation==.")}</p>
-        <a className="pill" href="mailto:hello@example.com">
+        <a className="pill" href="mailto:hello.novab@gmail.com">
           Let&rsquo;s Connect
         </a>
       </section>
@@ -175,7 +175,7 @@ export default function AboutPage({ useful, steps }: Props) {
           </p>
         </header>
         <div className="ab-actions">
-          <a className="ab-btn" href="mailto:hello@example.com">
+          <a className="ab-btn" href="mailto:hello.novab@gmail.com">
             Start a conversation
           </a>
           <a className="ab-btn ab-btn-ghost" href="/resume.pdf" download="Nova-B-John-Resume.pdf">

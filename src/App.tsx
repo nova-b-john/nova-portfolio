@@ -517,7 +517,7 @@ export default function App() {
             Let&rsquo;s <span>connect</span>
           </h2>
           <p>Got an idea, a half-built product or a process that lives in spreadsheets? Tell me what&rsquo;s getting in the way.</p>
-          <Ticket href="mailto:hello@example.com" tone="cream">Start a conversation</Ticket>
+          <Ticket href="mailto:hello.novab@gmail.com" tone="cream">Start a conversation</Ticket>
         </div>
       </section>
 
