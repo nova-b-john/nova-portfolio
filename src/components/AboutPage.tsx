@@ -1,5 +1,6 @@
 import { useEffect, type CSSProperties } from 'react'
 import lilies from '../assets/lilies.jpg'
+import Flow from './Flow'
 import expLaptop from '../assets/about/exp-laptop.png'
 import expNotebook from '../assets/about/exp-notebook.png'
 import expMug from '../assets/about/exp-mug.png'
@@ -153,19 +154,7 @@ export default function AboutPage({ useful, steps }: Props) {
         </a>
       </section>
 
-      <section className="cs-section" aria-label="How a project flows">
-        <header className="cs-head">
-          <h2>How a project flows</h2>
-        </header>
-        <ol className="cs-numbered">
-          {steps.map(([label, text]) => (
-            <li key={label}>
-              <h3>{label}</h3>
-              <p>{text}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
+      <Flow steps={steps} />
 
       <section className="cs-section" aria-label="After hours">
         <header className="cs-head">
