@@ -57,9 +57,9 @@ function twoLines(lines: readonly string[]): [string, string] {
 }
 
 /** Checkerboard cells: text | art on even rows, art | text on odd rows. */
-function workCells(cols: number) {
+function workCells(cols: number, kind: WorkKind) {
   const cells: { key: string; kind: 'text' | 'art'; project: Project }[] = []
-  projects.slice(0, WORK_LIMIT).forEach((project, i) => {
+  projects.filter((p) => p.kind === kind).slice(0, WORK_LIMIT).forEach((project, i) => {
     let textFirst = true
     if (cols <= 1) textFirst = true
     else if (cols === 2) textFirst = i % 2 === 0
@@ -169,6 +169,7 @@ export default function App() {
   const [theme, setTheme] = useState<'dark' | 'light'>('dark')
   const [navHidden, setNavHidden] = useState(false)
   const [workCols, setWorkCols] = useState(4)
+  const [workKind, setWorkKind] = useState<WorkKind>('software')
   const [activeSlug, setActiveSlug] = useState<string | null>(() =>
     typeof window !== 'undefined' ? slugFromHash() : null,
   )
@@ -414,8 +415,11 @@ export default function App() {
 
       {/* ----------------------------------------------------------- work */}
       <section className="work" id="work" data-nav="dark">
-        <div className="work-grid" style={{ '--work-cols': workCols } as CSSProperties}>
-          {workCells(workCols).map((cell, idx, all) => {
+        <div className="work-switch-wrap">
+          <WorkSwitch value={workKind} onChange={setWorkKind} />
+        </div>
+        <div className="work-grid" key={workKind} style={{ '--work-cols': workCols } as CSSProperties}>
+          {workCells(workCols, workKind).map((cell, idx, all) => {
             const wide = workCols === 4 && all.length % 4 === 2 && idx >= all.length - 2
             return cell.kind === 'text' ? (
               <a
