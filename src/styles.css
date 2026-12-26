@@ -249,6 +249,88 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 .work { background: #541623; padding: 0; position: relative; z-index: 3; }
 .work-grid { display: grid; grid-template-columns: repeat(var(--work-cols, 4), 1fr); gap: 0; }
 
+/* ---------- contact page ---------- */
+.ct {
+  --brick-w: clamp(30px, 4.2vw, 44px); --brick-h: clamp(11px, 1.4vw, 15px);
+  background: #541623; color: var(--cream); padding-top: 76px;
+}
+.ct-stage {
+  position: relative; overflow: hidden; min-height: calc(100svh - 76px - var(--brick-h) * 4);
+  display: grid; place-items: center; padding: clamp(56px, 8vw, 110px) var(--pad); background: #0f2a2e;
+}
+.ct-art { position: absolute; inset: 0; }
+.ct-art img { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(.8); }
+.ct-art::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(26, 13, 15, .55), rgba(26, 13, 15, .82) 70%); }
+.ct-copy { position: relative; z-index: 1; display: grid; justify-items: center; text-align: center; }
+.ct-script { font-family: 'Nothing You Could Do', cursive; font-size: clamp(20px, 2vw, 28px); color: #f2a9bc; transform: rotate(-4deg); margin: 0 0 6px -12em; }
+.ct-title { font-family: var(--serif); font-weight: 400; line-height: .98; letter-spacing: -.015em; font-size: clamp(48px, 7.4vw, 124px); display: grid; }
+.ct-title span { display: block; animation: ct-rise .9s cubic-bezier(.2, .7, .2, 1) both; }
+.ct-l1 { justify-self: start; }
+.ct-l2 { animation-delay: .1s !important; }
+.ct-l3 { justify-self: end; animation-delay: .2s !important; }
+@keyframes ct-rise { from { opacity: 0; transform: translateY(30px); } }
+/* Scrapbook link cards */
+.ct-cards { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(14px, 2vw, 28px); margin-top: clamp(30px, 3.4vw, 48px); }
+.ct-card { width: clamp(158px, 15vw, 200px); transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
+.ct-card-1 { transform: rotate(-4deg); }
+.ct-card-2 { transform: rotate(2deg) translateY(10px); }
+.ct-card-3 { transform: rotate(-2deg); }
+.ct-card-4 { transform: rotate(3deg) translateY(6px); }
+.ct-card-mint .ct-tape { background: rgba(176, 224, 190, .85); transform: translateX(-50%) rotate(-5deg); }
+.ct-card-mint .ct-card-tag { background: #2e6b4a; }
+.ct-card-mint .ct-card-note { font-size: 8.8px; letter-spacing: 0; white-space: nowrap; }
+.ct-card:hover { transform: rotate(0) translateY(-8px); z-index: 2; }
+.ct-card a {
+  position: relative; display: grid; gap: 6px; padding: 26px 16px 14px; text-align: left; color: #3a1a1c;
+  background: #f3ead8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .2 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+  clip-path: polygon(0 3%, 6% 0, 14% 2%, 24% 0, 36% 2%, 48% 0, 60% 2%, 72% 0, 84% 2%, 94% 0, 100% 3%, 99% 30%, 100% 55%, 98% 80%, 100% 100%, 90% 98%, 78% 100%, 64% 98%, 50% 100%, 36% 98%, 22% 100%, 10% 98%, 0 100%, 1% 70%, 0 45%, 2% 20%);
+  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, .35));
+}
+.ct-tape { position: absolute; top: -2px; left: 50%; width: 70px; height: 20px; transform: translateX(-50%) rotate(-3deg); background: rgba(253, 249, 181, .85); }
+.ct-card-blue .ct-tape { background: rgba(169, 199, 251, .85); transform: translateX(-50%) rotate(4deg); }
+.ct-card-pink .ct-tape { background: rgba(244, 130, 181, .8); }
+.ct-card-tag { position: absolute; top: 14px; right: 10px; padding: 2px 8px; font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 9px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #fff3e5; background: #541623; transform: rotate(3deg); }
+.ct-card-pink .ct-card-tag { background: #f482b5; color: #541623; }
+.ct-card-blue .ct-card-tag { background: #2f6396; }
+.ct-card-yellow .ct-card-tag { background: #1a0d0f; }
+.ct-card-icon { width: 44px; height: 44px; }
+.ct-card-icon svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.ct-card-icon .ct-fill { fill: currentColor; stroke: none; }
+.ct-card-title { font-family: 'Nothing You Could Do', cursive; font-size: clamp(20px, 1.9vw, 25px); line-height: 1.1; margin-top: 4px; }
+.ct-card-note { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 10.5px; letter-spacing: .02em; opacity: .7; }
+.ct-card-line { display: block; width: 46px; height: 2px; margin-top: 4px; background: currentColor; transition: width .3s ease; }
+.ct-card:hover .ct-card-line { width: 100%; }
+/* Counter-scrolling brick marquee */
+.ct-bricks {
+  height: calc(var(--brick-h) * 2);
+  background:
+    linear-gradient(90deg, var(--brick-alt) 50%, var(--brick) 0) 0 0 / calc(var(--brick-w) * 2) var(--brick-h) repeat-x,
+    linear-gradient(90deg, var(--brick) 50%, var(--brick-alt) 0) 0 100% / calc(var(--brick-w) * 2) var(--brick-h) repeat-x;
+  animation: ab-bricks 2.4s linear infinite;
+}
+.ct-bricks-bottom { --brick: #f2a9bc; --brick-alt: #c8323c; animation-direction: reverse; }
+@media (max-width: 700px) {
+  .ct-script { margin-left: 0; }
+  .ct-l1, .ct-l3 { justify-self: center; }
+  .ct-stage { align-content: center; padding: 40px 20px 56px; }
+  .ct-title { font-size: clamp(40px, 13vw, 56px); }
+  /* Minimal: flat rows, icon left, no tape or tags */
+  .ct-cards { display: grid; width: min(100%, 360px); gap: 10px; margin-top: 28px; }
+  .ct-card, .ct-card:hover { width: 100%; transform: none; }
+  .ct-card a {
+    grid-template-columns: 34px 1fr; grid-template-areas: 'icon title' 'icon note'; column-gap: 14px; row-gap: 0;
+    align-items: center; padding: 14px 16px; clip-path: none; border-radius: 12px; filter: none; background-image: none;
+  }
+  .ct-tape, .ct-card-tag, .ct-card-line { display: none; }
+  .ct-card-icon { grid-area: icon; width: 30px; height: 30px; }
+  .ct-card-title { grid-area: title; margin: 0; font-size: 19px; }
+  .ct-card-note { grid-area: note; font-size: 10px; }
+  .ct-card-mint .ct-card-note { font-size: 10px; white-space: normal; overflow-wrap: anywhere; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ct-bricks, .ct-title span { animation: none; }
+}
+
 /* ---------- works page: card grid + floating software / creative switch ---------- */
 .works { background: #541623; min-height: 100svh; padding: clamp(72px, 7vw, 92px) 8px 120px; }
 .works-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
