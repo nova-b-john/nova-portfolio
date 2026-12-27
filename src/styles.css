@@ -365,12 +365,17 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 /* Creative work opens as a split modal: image, quote panel, gold star on the seam */
 .works-modal { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: clamp(16px, 4vw, 40px); }
 .works:has(.works-modal) .works-switch { visibility: hidden; }
-.works-modal-scrim { position: absolute; inset: 0; background: rgba(18, 6, 10, .62); }
+.works-modal-scrim { position: absolute; inset: 0; background: rgba(18, 6, 10, .62); animation: works-modal-fade .35s ease both; }
 .works-modal-card {
   position: relative; z-index: 1; width: min(1040px, 100%); height: min(585px, calc(100svh - 80px));
   display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); grid-template-rows: minmax(0, 1fr); overflow: hidden;
-  border: 3px solid #f3a0bf; border-radius: 18px; background: #1b3324;
+  border-radius: 18px; background: #1b3324;
   box-shadow: 0 24px 60px rgba(10, 2, 6, .45);
+  animation: works-modal-in .48s cubic-bezier(.2, .7, .2, 1) both;
+}
+@keyframes works-modal-fade { from { opacity: 0; } }
+@keyframes works-modal-in {
+  from { opacity: 0; transform: translateY(22px) scale(.96); }
 }
 .works-modal-card img { width: 100%; height: 100%; min-width: 0; min-height: 0; object-fit: cover; display: block; }
 .works-modal-copy {
@@ -408,7 +413,10 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
   .works-switch { height: 56px; }
   .works-opt { font-size: 22px; }
 }
-@media (prefers-reduced-motion: reduce) { .works-knob { transition: none; } .works-grid { animation: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .works-knob { transition: none; }
+  .works-grid, .works-modal-scrim, .works-modal-card { animation: none; }
+}
 .work-cell { position: relative; aspect-ratio: 1; min-height: 0; overflow: hidden; }
 /* 4-col grid with an odd project count: last pair splits the final row evenly */
 .work-cell-wide { grid-column: span 2; aspect-ratio: 2 / 1; }
