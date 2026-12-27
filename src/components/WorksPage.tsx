@@ -94,7 +94,7 @@ export default function WorksPage({ kind, onPick, onOpen }: Props) {
                 {open.modalPull ?? open.pull}
               </h2>
               <p className="works-modal-body">{open.modalSummary ?? open.summary}</p>
-              <p className="works-modal-by">— {open.modalBy ?? open.role}</p>
+              {(open.modalBy ?? open.role) && <p className="works-modal-by">— {open.modalBy ?? open.role}</p>}
               {open.modalHref && (
                 <a className="works-modal-link" href={open.modalHref} target="_blank" rel="noopener noreferrer">
                   Open the forest

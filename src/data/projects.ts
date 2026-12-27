@@ -96,7 +96,7 @@ export const projects: Project[] = [
     modalPull: 'A forest you can turn, and weather you can set.',
     modalSummary:
       'An interactive 3D forest. Drag to rotate, right-click to pan, and scroll to zoom. Climate controls change the time of day, temperature, season, weather, fog, wind, and lightning.',
-    modalBy: 'Interactive 3D environment',
+    modalBy: '',
     modalHref: 'https://fit-lapel-77653426.figma.site/',
     services: ['Brand', 'Product', 'Art direction'],
     role: 'Product & brand design',
