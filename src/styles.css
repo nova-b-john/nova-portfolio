@@ -378,7 +378,7 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
   from { opacity: 0; transform: translateY(22px) scale(.96); }
 }
 .works-modal-card img, .works-modal-card video { width: 100%; height: 100%; min-width: 0; min-height: 0; object-fit: cover; display: block; background: #0d1a12; }
-.works-modal-card video { object-fit: contain; }
+.works-modal-card video { object-fit: cover; object-position: 40% center; }
 .works-modal-copy {
   display: flex; flex-direction: column; justify-content: center; gap: 14px;
   min-height: 0; overflow: auto;
