@@ -90,7 +90,6 @@ export default function WorksPage({ kind, onPick, onOpen }: Props) {
               <img src={open.card ?? open.cover} alt="" />
             )}
             <div className="works-modal-copy">
-              <p className="works-modal-kicker">{open.title}</p>
               <h2 id="works-modal-title" className="works-modal-quote">
                 {open.pull}
               </h2>
