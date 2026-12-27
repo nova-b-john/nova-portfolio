@@ -84,7 +84,11 @@ export default function WorksPage({ kind, onPick, onOpen }: Props) {
         <div className="works-modal" role="dialog" aria-modal="true" aria-labelledby="works-modal-title">
           <button type="button" className="works-modal-scrim" aria-label="Close" onClick={() => setOpen(null)} />
           <div className="works-modal-card">
-            <img src={open.card ?? open.cover} alt="" />
+            {open.demo ? (
+              <video src={open.demo} autoPlay muted loop playsInline aria-label="Screen recording of the forest exploration" />
+            ) : (
+              <img src={open.card ?? open.cover} alt="" />
+            )}
             <div className="works-modal-copy">
               <p className="works-modal-kicker">{open.title}</p>
               <h2 id="works-modal-title" className="works-modal-quote">
