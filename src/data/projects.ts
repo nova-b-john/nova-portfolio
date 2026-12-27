@@ -20,6 +20,11 @@ export type Project = {
   card?: string
   /** Optional screen recording shown in the creative modal. */
   demo?: string
+  /** Modal copy, when it should differ from the case study. */
+  modalPull?: string
+  modalSummary?: string
+  modalBy?: string
+  modalHref?: string
   services: string[]
   role: string
   year?: string
@@ -88,6 +93,11 @@ export const projects: Project[] = [
     cover: softLaunch,
     card: softLaunchCard,
     demo: forestDemo,
+    modalPull: 'A forest you can turn, and weather you can set.',
+    modalSummary:
+      'An interactive 3D forest. Drag to rotate, right-click to pan, and scroll to zoom. Climate controls change the time of day, temperature, season, weather, fog, wind, and lightning.',
+    modalBy: 'Interactive 3D environment',
+    modalHref: 'https://fit-lapel-77653426.figma.site/',
     services: ['Brand', 'Product', 'Art direction'],
     role: 'Product & brand design',
     year: '2024',

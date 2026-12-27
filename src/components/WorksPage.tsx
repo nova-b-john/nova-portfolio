@@ -91,10 +91,15 @@ export default function WorksPage({ kind, onPick, onOpen }: Props) {
             )}
             <div className="works-modal-copy">
               <h2 id="works-modal-title" className="works-modal-quote">
-                {open.pull}
+                {open.modalPull ?? open.pull}
               </h2>
-              <p className="works-modal-body">{open.summary}</p>
-              <p className="works-modal-by">— {open.role}</p>
+              <p className="works-modal-body">{open.modalSummary ?? open.summary}</p>
+              <p className="works-modal-by">— {open.modalBy ?? open.role}</p>
+              {open.modalHref && (
+                <a className="works-modal-link" href={open.modalHref} target="_blank" rel="noopener noreferrer">
+                  Open the forest
+                </a>
+              )}
             </div>
             <button type="button" className="works-modal-close" onClick={() => setOpen(null)}>
               Close
