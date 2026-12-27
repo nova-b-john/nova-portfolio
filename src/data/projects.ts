@@ -2,6 +2,7 @@ import pharmacyDelivery from '../assets/work/pharmacy-delivery.png'
 import pharmacyDeliveryCard from '../assets/work/pharmacy-delivery-card.jpg'
 import laundryManagement from '../assets/work/laundry-management.jpg'
 import softLaunch from '../assets/work/soft-launch.png'
+import softLaunchCard from '../assets/work/soft-launch-card.jpg'
 import romanceBookish from '../assets/work/romance-bookish.png'
 import goCompare from '../assets/work/go-compare.jpg'
 import groovyClub from '../assets/work/groovy-club.png'
@@ -82,6 +83,7 @@ export const projects: Project[] = [
     title: 'Soft Launch',
     lines: ['A collective', 'of emerging', 'artists'] as const,
     cover: softLaunch,
+    card: softLaunchCard,
     services: ['Brand', 'Product', 'Art direction'],
     role: 'Product & brand design',
     year: '2024',

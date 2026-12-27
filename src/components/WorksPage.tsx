@@ -84,7 +84,7 @@ export default function WorksPage({ kind, onPick, onOpen }: Props) {
         <div className="works-modal" role="dialog" aria-modal="true" aria-labelledby="works-modal-title">
           <button type="button" className="works-modal-scrim" aria-label="Close" onClick={() => setOpen(null)} />
           <div className="works-modal-card">
-            <img src={open.cover} alt="" />
+            <img src={open.card ?? open.cover} alt="" />
             <div className="works-modal-copy">
               <p className="works-modal-kicker">{open.title}</p>
               <h2 id="works-modal-title" className="works-modal-quote">
@@ -93,11 +93,6 @@ export default function WorksPage({ kind, onPick, onOpen }: Props) {
               <p className="works-modal-body">{open.summary}</p>
               <p className="works-modal-by">— {open.role}</p>
             </div>
-            <span className="works-modal-star" aria-hidden="true">
-              <svg viewBox="0 0 64 64">
-                <path d="M32 3.5 39.6 22l19.4 1.8-14.6 13.2 4.4 19.2L32 46.4 15.2 56.2l4.4-19.2L5 23.8 24.4 22z" />
-              </svg>
-            </span>
             <button type="button" className="works-modal-close" onClick={() => setOpen(null)}>
               Close
             </button>

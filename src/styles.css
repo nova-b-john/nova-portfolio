@@ -390,11 +390,6 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 }
 .works-modal-body { margin: 0; font-family: var(--sans); font-size: clamp(13px, 1.15vw, 15px); line-height: 1.45; opacity: .88; }
 .works-modal-by { margin: 4px 0 0; font-family: 'Nothing You Could Do', cursive; font-size: 22px; }
-.works-modal-star {
-  position: absolute; left: 52.5%; top: 16%; width: clamp(42px, 5vw, 68px); transform: translate(-50%, -20%) rotate(-12deg);
-  filter: drop-shadow(0 2px 0 rgba(90, 50, 10, .25));
-}
-.works-modal-star svg { display: block; width: 100%; height: auto; fill: #e2b13a; }
 .works-modal-close {
   position: absolute; top: 12px; right: 12px; padding: 6px 12px; border-radius: 999px;
   background: rgba(255, 243, 229, .92); color: #541623; font-family: var(--sans); font-size: 12px; letter-spacing: .06em; text-transform: uppercase;
@@ -404,7 +399,6 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
     height: calc(100svh - 24px); grid-template-columns: 1fr; grid-template-rows: minmax(0, .4fr) minmax(0, .6fr); overflow: hidden;
   }
   .works-modal-card img { aspect-ratio: auto; height: 100%; }
-  .works-modal-star { left: auto; right: 16px; top: 36%; transform: rotate(-12deg); }
 }
 @media (max-width: 600px) {
   .works-grid { grid-template-columns: 1fr; }
