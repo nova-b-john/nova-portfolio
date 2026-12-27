@@ -1,6 +1,12 @@
 import { useEffect, type CSSProperties } from 'react'
 import { type Project } from '../data/projects'
-import { NextCase, Pending, SHOW_PENDING, Section } from './CaseStudyKit'
+import { NextCase, Section } from './CaseStudyKit'
+
+/** Drop images in here. Leave src empty until the file is ready. */
+const finals = [
+  { src: '', alt: 'Laundry admin screen' },
+  { src: '', alt: 'Customer tracking screen' },
+] as const
 
 const pains = [
   ['Counter staff', 'Lose time billing every walk-in at a busy counter'],
@@ -58,7 +64,7 @@ export default function LaundryCaseStudy({ project }: { project: Project }) {
       </header>
 
       <figure className="pd-cover cs-cover">
-        <img src={project.cover} alt="" />
+        <img src={project.cover} alt="Harbor Laundry dashboard on a laptop" />
       </figure>
 
       <Section
@@ -95,11 +101,19 @@ export default function LaundryCaseStudy({ project }: { project: Project }) {
         <p className="cs-para">The system also covers stock, purchasing, deliveries, ledgers and GST reports.</p>
       </Section>
 
-      {SHOW_PENDING && (
-        <Section title="Final designs">
-          <Pending block>Insert 3 to 5 annotated screens: billing, baskets, order detail, customer tracking, finance.</Pending>
-        </Section>
-      )}
+      <Section title="Final designs">
+        <div className="cs-final-row">
+          {finals.map((item) => (
+            <figure key={item.alt} className="cs-final">
+              {item.src ? (
+                <img src={item.src} alt={item.alt} />
+              ) : (
+                <div className="cs-final-slot">Add image</div>
+              )}
+            </figure>
+          ))}
+        </div>
+      </Section>
 
       <Section title="Outcome" lead="Success is measured by how fast the counter bills, how few customers need to call, and how many enquiries become orders.">
         <div className="cs-cards cs-cards-3">
