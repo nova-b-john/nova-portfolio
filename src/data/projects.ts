@@ -1,6 +1,6 @@
 import pharmacyDelivery from '../assets/work/pharmacy-delivery.png'
 import pharmacyDeliveryCard from '../assets/work/pharmacy-delivery-card.jpg'
-import laundryManagement from '../assets/work/laundry-management.svg'
+import laundryManagement from '../assets/work/laundry-management.jpg'
 import softLaunch from '../assets/work/soft-launch.png'
 import romanceBookish from '../assets/work/romance-bookish.png'
 import goCompare from '../assets/work/go-compare.jpg'
