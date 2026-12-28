@@ -32,7 +32,31 @@ export default function Cursor() {
       y: gsap.quickTo(el, 'y', { duration: 0.6, ease: 'elastic.out(1, 0.45)' }),
     }))
 
+    const hover = (t: Element | null) => {
+      const hit = t?.closest('a, button, [data-cursor-label]') as HTMLElement | null
+      const pill = (t?.closest('[data-cursor-pill]') as HTMLElement | null)?.dataset.cursorPill || ''
+      const text = pill || (t?.closest('[data-cursor-label]') as HTMLElement | null)?.dataset.cursorLabel || ''
+      r.classList.toggle('is-hover', !!hit)
+      r.classList.toggle('has-label', !!text && !pill)
+      r.classList.toggle('is-pill', !!pill)
+      d.classList.toggle('is-pill', !!pill)
+      l.textContent = text
+    }
+    // Re-check what sits under the pointer when the page changes beneath it
+    let px = -1
+    let py = -1
+    const refresh = () => {
+      if (px < 0) return
+      window.setTimeout(() => hover(document.elementFromPoint(px, py)), 60)
+    }
+    const onScroll = () => {
+      if (px < 0) return
+      if (r.classList.contains('is-pill') || document.querySelector('[data-cursor-pill]')) hover(document.elementFromPoint(px, py))
+    }
+
     const move = (e: PointerEvent) => {
+      px = e.clientX
+      py = e.clientY
       d.style.opacity = r.style.opacity = '1'
       dx(e.clientX)
       dy(e.clientY)
@@ -58,13 +82,7 @@ export default function Cursor() {
         }
       }
 
-      // hover state
-      const t = e.target as Element | null
-      const hit = t?.closest('a, button, [data-cursor-label]') as HTMLElement | null
-      const text = (t?.closest('[data-cursor-label]') as HTMLElement | null)?.dataset.cursorLabel || ''
-      r.classList.toggle('is-hover', !!hit)
-      r.classList.toggle('has-label', !!text)
-      l.textContent = text
+      hover(e.target as Element | null)
     }
     const down = () => r.classList.add('is-down')
     const up = () => r.classList.remove('is-down')
@@ -75,8 +93,12 @@ export default function Cursor() {
     window.addEventListener('pointermove', move)
     window.addEventListener('pointerdown', down)
     window.addEventListener('pointerup', up)
+    window.addEventListener('click', refresh)
+    window.addEventListener('scroll', onScroll, { passive: true })
     document.documentElement.addEventListener('mouseleave', leave)
     return () => {
+      window.removeEventListener('click', refresh)
+      window.removeEventListener('scroll', onScroll)
       window.removeEventListener('pointermove', move)
       window.removeEventListener('pointerdown', down)
       window.removeEventListener('pointerup', up)

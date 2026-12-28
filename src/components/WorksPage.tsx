@@ -48,7 +48,7 @@ export default function WorksPage({ kind, onPick, onOpen }: Props) {
             key={p.slug}
             className="works-card"
             href={`#work/${p.slug}`}
-            data-cursor-label="View"
+            data-cursor-pill={p.title}
             onClick={(e) => {
               e.preventDefault()
               if (p.kind === 'creative') setOpen(p)

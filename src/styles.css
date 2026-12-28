@@ -343,7 +343,11 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
   background: rgba(255, 243, 229, .9); color: var(--wine); font-family: var(--serif); font-size: 18px; line-height: 1;
   opacity: 0; transform: translateY(6px); transition: opacity .25s ease, transform .25s ease;
 }
+.works-card-title { text-transform: lowercase; }
 .works-card:hover .works-card-title, .works-card:focus-visible .works-card-title { opacity: 1; transform: none; }
+@media (min-width: 601px) {
+  .has-cursor .works-card:hover:not(:focus-visible) .works-card-title { opacity: 0; }
+}
 .works-switch {
   position: fixed; left: 50%; bottom: clamp(16px, 3vw, 28px); z-index: 40; transform: translateX(-50%);
   display: grid; grid-template-columns: 1fr 1fr; width: min(360px, calc(100% - 32px)); height: 64px; border-radius: 999px;
@@ -1123,6 +1127,20 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
 .cursor-ring.is-hover { width: 72px; height: 72px; background: #fff; }
 .cursor-ring.has-label { width: 96px; height: 96px; }
 .cursor-ring.is-down { width: 26px; height: 26px; }
+.cursor-ring.is-pill {
+  width: auto; height: auto; padding: 12px 22px; border: 0; border-radius: 999px;
+  mix-blend-mode: normal; background: rgba(255, 243, 229, .82);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  box-shadow: 0 8px 24px rgba(20, 4, 8, .22);
+  transition: opacity .25s ease;
+  animation: cursor-pill-in .28s cubic-bezier(.2, .7, .2, 1);
+}
+.cursor-ring.is-pill span {
+  font-family: var(--serif); font-weight: 400; font-size: 22px; line-height: 1; letter-spacing: -.01em;
+  text-transform: lowercase; white-space: nowrap; color: var(--wine);
+}
+.cursor-dot.is-pill { visibility: hidden; }
+@keyframes cursor-pill-in { from { opacity: 0; scale: .8; } to { opacity: 1; scale: 1; } }
 @media (pointer: coarse) { .cursor-dot, .cursor-ring { display: none; } }
 
 /* ---------- mobile: 16px side margins ---------- */
