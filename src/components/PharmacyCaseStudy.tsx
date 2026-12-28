@@ -2,7 +2,7 @@ import { useEffect, type CSSProperties } from 'react'
 import { type Project } from '../data/projects'
 import { NextCase, Section } from './CaseStudyKit'
 import finalDesign from '../assets/work/pharmacy-final-design.jpg'
-import driverApp from '../assets/work/pharmacy-driver-app.jpg'
+import driverApp from '../assets/work/pharmacy-driver-home.jpg'
 
 const pains = [
   ['Pharmacies', 'No reliable way to book, see status or reconcile what they owe'],
