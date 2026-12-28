@@ -1,6 +1,7 @@
 import pharmacyDelivery from '../assets/work/pharmacy-delivery.png'
 import pharmacyDeliveryCard from '../assets/work/pharmacy-delivery-card.jpg'
 import laundryManagement from '../assets/work/laundry-management.jpg'
+import laundryManagementCard from '../assets/work/laundry-management-card.jpg'
 import softLaunch from '../assets/work/soft-launch.png'
 import softLaunchCard from '../assets/work/soft-launch-card.jpg'
 import forestDemo from '../assets/work/forest-demo-smooth.mp4'
@@ -69,6 +70,7 @@ export const projects: Project[] = [
     title: 'Laundry Management System',
     lines: ['From counter', 'to doorstep'] as const,
     cover: laundryManagement,
+    card: laundryManagementCard,
     services: ['Product design', 'Admin system', 'Customer web app'],
     role: 'Product designer',
     scope: 'Admin system + customer web app',
