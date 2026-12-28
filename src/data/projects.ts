@@ -1,5 +1,5 @@
 import pharmacyDelivery from '../assets/work/pharmacy-delivery.png'
-import pharmacyDeliveryCard from '../assets/work/pharmacy-delivery-card.jpg'
+import pharmacyDeliveryCard from '../assets/work/pharmacy-delivery-cover.jpg'
 import laundryManagement from '../assets/work/laundry-management.jpg'
 import laundryManagementCard from '../assets/work/laundry-management-card.jpg'
 import softLaunch from '../assets/work/soft-launch.png'
