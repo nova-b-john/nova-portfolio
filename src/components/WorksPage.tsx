@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import gsap from 'gsap'
 import { projects, type Project, type WorkKind } from '../data/projects'
 
 const KINDS: { id: WorkKind; label: string }[] = [
@@ -18,6 +19,63 @@ export default function WorksPage({ kind, onPick, onOpen }: Props) {
   const [open, setOpen] = useState<Project | null>(null)
   const at = KINDS.findIndex((k) => k.id === (hover ?? current))
   const list = projects.filter((p) => p.kind === current)
+  const grid = useRef<HTMLDivElement>(null)
+  const tag = useRef<HTMLDivElement>(null)
+
+  /* Project name pill that trails the pointer across the cards. */
+  useEffect(() => {
+    const g = grid.current
+    const t = tag.current
+    const pill = t?.firstElementChild as HTMLElement | null | undefined
+    if (!g || !t || !pill) return
+    const mq = window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 601px)')
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    gsap.set(t, { xPercent: -50, yPercent: -50 })
+    const duration = reduce ? 0.01 : 0.35
+    const tx = gsap.quickTo(t, 'x', { duration, ease: 'power3' })
+    const ty = gsap.quickTo(t, 'y', { duration, ease: 'power3' })
+    let shown = false
+    let px = -1
+    let py = -1
+
+    const hide = () => {
+      shown = false
+      t.classList.remove('is-on')
+    }
+    const update = (target: Element | null) => {
+      const card = mq.matches ? (target?.closest('.works-card') as HTMLElement | null) : null
+      if (!card || !g.contains(card)) return hide()
+      const name = card.dataset.title ?? ''
+      if (pill.textContent !== name) pill.textContent = name
+      if (shown) {
+        tx(px)
+        ty(py)
+      } else {
+        tx(px, px)
+        ty(py, py)
+        shown = true
+        t.classList.add('is-on')
+      }
+    }
+    const move = (e: PointerEvent) => {
+      px = e.clientX
+      py = e.clientY
+      update(e.target as Element | null)
+    }
+    const scroll = () => {
+      if (px >= 0) update(document.elementFromPoint(px, py))
+    }
+    window.addEventListener('pointermove', move)
+    window.addEventListener('scroll', scroll, { passive: true })
+    document.documentElement.addEventListener('mouseleave', hide)
+    return () => {
+      hide()
+      window.removeEventListener('pointermove', move)
+      window.removeEventListener('scroll', scroll)
+      document.documentElement.removeEventListener('mouseleave', hide)
+      gsap.killTweensOf(t)
+    }
+  }, [current])
 
   useEffect(() => {
     window.scrollTo(0, 0)
@@ -42,13 +100,14 @@ export default function WorksPage({ kind, onPick, onOpen }: Props) {
     <main className="works" data-nav="dark">
       <h1 className="works-sr">Work</h1>
 
-      <div className="works-grid" key={current}>
+      <div className="works-grid" key={current} ref={grid}>
         {list.map((p) => (
           <a
             key={p.slug}
             className="works-card"
             href={`#work/${p.slug}`}
-            data-cursor-pill={p.title}
+            data-title={p.title}
+            data-cursor-hide=""
             onClick={(e) => {
               e.preventDefault()
               if (p.kind === 'creative') setOpen(p)
@@ -59,6 +118,10 @@ export default function WorksPage({ kind, onPick, onOpen }: Props) {
             <span className="works-card-title">{p.title}</span>
           </a>
         ))}
+      </div>
+
+      <div className="works-tag" ref={tag} aria-hidden="true">
+        <span />
       </div>
 
       <div className="works-switch" role="tablist" aria-label="Type of work" onMouseLeave={() => setHover(null)}>
