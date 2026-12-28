@@ -359,7 +359,6 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 }
 .works-tag span { position: relative; display: flex; justify-content: center; overflow: hidden; }
 .works-tag em { display: block; flex: none; font-style: normal; }
-.works-tag em.is-out { position: absolute; top: 11px; left: 0; right: 0; width: max-content; margin-inline: auto; }
 .works-tag.is-on span { opacity: 1; transform: none; }
 .works:has(.works-modal) .works-tag span { opacity: 0; }
 .works-switch {

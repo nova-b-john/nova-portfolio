@@ -27,7 +27,8 @@ export default function WorksPage({ kind, onPick, onOpen }: Props) {
     const g = grid.current
     const t = tag.current
     const pill = t?.firstElementChild as HTMLElement | null | undefined
-    if (!g || !t || !pill) return
+    const label = pill?.firstElementChild as HTMLElement | null | undefined
+    if (!g || !t || !pill || !label) return
     const mq = window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 601px)')
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     gsap.set(t, { xPercent: -50, yPercent: -50 })
@@ -46,28 +47,33 @@ export default function WorksPage({ kind, onPick, onOpen }: Props) {
       shown = false
       t.classList.remove('is-on')
     }
+    let swap: gsap.core.Timeline | null = null
     const setName = (name: string, animate: boolean) => {
       if (name === current) return
       current = name
+      swap?.kill()
       const from = pill.offsetWidth
-      gsap.killTweensOf(pill)
+      const prev = label.textContent
       gsap.set(pill, { clearProps: 'width' })
-      const old = Array.from(pill.children) as HTMLElement[]
-      const label = document.createElement('em')
       label.textContent = name
-      pill.appendChild(label)
       if (!animate || reduce) {
-        old.forEach((o) => o.remove())
+        gsap.set(label, { opacity: 1, y: 0 })
         return
       }
-      old.forEach((o) => {
-        gsap.killTweensOf(o)
-        o.classList.add('is-out')
-        gsap.to(o, { opacity: 0, y: -8, duration: 0.22, ease: 'power2.out', onComplete: () => o.remove() })
-      })
       const to = pill.offsetWidth
-      gsap.fromTo(pill, { width: from }, { width: to, duration: 0.4, ease: 'power3.out', clearProps: 'width' })
-      gsap.fromTo(label, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.35, delay: 0.06, ease: 'power2.out' })
+      label.textContent = prev
+      swap = gsap
+        .timeline()
+        .fromTo(pill, { width: from }, { width: to, duration: 0.4, ease: 'power3.out', clearProps: 'width' }, 0)
+        .to(label, { opacity: 0, y: -6, duration: 0.12, ease: 'power1.in' }, 0)
+        .call(
+          () => {
+            label.textContent = name
+          },
+          [],
+          0.12,
+        )
+        .fromTo(label, { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.24, ease: 'power2.out', immediateRender: false }, 0.12)
     }
     const update = (target: Element | null) => {
       const card = mq.matches ? (target?.closest('.works-card') as HTMLElement | null) : null
@@ -111,9 +117,11 @@ export default function WorksPage({ kind, onPick, onOpen }: Props) {
       window.removeEventListener('pointermove', move)
       window.removeEventListener('scroll', scroll)
       document.documentElement.removeEventListener('mouseleave', hide)
-      gsap.killTweensOf([t, pill, ...Array.from(pill.children)])
+      swap?.kill()
+      gsap.killTweensOf(t)
       gsap.set(pill, { clearProps: 'width' })
-      pill.replaceChildren()
+      gsap.set(label, { clearProps: 'opacity,transform' })
+      label.textContent = ''
     }
   }, [current])
 
@@ -161,7 +169,9 @@ export default function WorksPage({ kind, onPick, onOpen }: Props) {
       </div>
 
       <div className="works-tag" ref={tag} aria-hidden="true">
-        <span />
+        <span>
+          <em />
+        </span>
       </div>
 
       <div className="works-switch" role="tablist" aria-label="Type of work" onMouseLeave={() => setHover(null)}>
