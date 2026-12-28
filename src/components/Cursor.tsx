@@ -60,6 +60,7 @@ export default function Cursor() {
 
       // hover state
       const t = e.target as Element | null
+      if (t?.closest('[data-cursor-hide]') && window.innerWidth > 600) d.style.opacity = r.style.opacity = '0'
       const hit = t?.closest('a, button, [data-cursor-label]') as HTMLElement | null
       const text = (t?.closest('[data-cursor-label]') as HTMLElement | null)?.dataset.cursorLabel || ''
       r.classList.toggle('is-hover', !!hit)
@@ -67,7 +68,10 @@ export default function Cursor() {
       l.textContent = text
     }
     const down = () => r.classList.add('is-down')
-    const up = () => r.classList.remove('is-down')
+    const up = () => {
+      r.classList.remove('is-down')
+      d.style.opacity = r.style.opacity = '1'
+    }
     const leave = () => {
       d.style.opacity = r.style.opacity = '0'
     }

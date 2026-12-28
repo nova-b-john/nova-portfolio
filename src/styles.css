@@ -343,7 +343,24 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
   background: rgba(255, 243, 229, .9); color: var(--wine); font-family: var(--serif); font-size: 18px; line-height: 1;
   opacity: 0; transform: translateY(6px); transition: opacity .25s ease, transform .25s ease;
 }
-.works-card:hover .works-card-title, .works-card:focus-visible .works-card-title { opacity: 1; transform: none; }
+.works-card:focus-visible .works-card-title { opacity: 1; transform: none; }
+.works-card-title { text-transform: lowercase; }
+@media (hover: none), (pointer: coarse) {
+  .works-card-title { opacity: 1; transform: none; }
+}
+.works-tag { position: fixed; left: 0; top: 0; z-index: 80; pointer-events: none; white-space: nowrap; }
+.works-tag span {
+  display: block; padding: 11px 20px 12px; border-radius: 999px;
+  background: linear-gradient(135deg, rgba(255, 243, 229, .55), rgba(255, 243, 229, .28));
+  -webkit-backdrop-filter: blur(16px) saturate(160%) brightness(1.15); backdrop-filter: blur(16px) saturate(160%) brightness(1.15);
+  color: var(--wine); font-family: var(--serif); font-size: 22px; line-height: 1; letter-spacing: -.01em; text-transform: lowercase;
+  box-shadow: 0 8px 24px rgba(20, 4, 8, .14);
+  opacity: 0; transform: scale(.6); transition: opacity .2s ease, transform .3s cubic-bezier(.2, .7, .2, 1);
+}
+.works-tag span { position: relative; display: flex; justify-content: center; overflow: hidden; }
+.works-tag em { display: block; flex: none; font-style: normal; }
+.works-tag.is-on span { opacity: 1; transform: none; }
+.works:has(.works-modal) .works-tag span { opacity: 0; }
 .works-switch {
   position: fixed; left: 50%; bottom: clamp(16px, 3vw, 28px); z-index: 40; transform: translateX(-50%);
   display: grid; grid-template-columns: 1fr 1fr; width: min(360px, calc(100% - 32px)); height: 64px; border-radius: 999px;
@@ -412,7 +429,7 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
   .works-opt { font-size: 22px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .works-knob { transition: none; }
+  .works-knob, .works-tag span { transition: none; }
   .works-grid, .works-modal-scrim, .works-modal-card { animation: none; }
 }
 .work-cell { position: relative; aspect-ratio: 1; min-height: 0; overflow: hidden; }
@@ -851,6 +868,7 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 .cs-final-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 2vw, 20px); }
 .cs-final { margin: 0; border-radius: 20px; overflow: hidden; }
 .cs-final img { width: 100%; height: auto; aspect-ratio: 819 / 940; object-fit: cover; display: block; }
+.cs-final-left { object-position: 15% center; }
 .cs-final-zoom { transform: translate(-0.8%, -7.7%) scale(1.35); }
 .cs-final-slot {
   aspect-ratio: 819 / 940; display: grid; place-items: center;
