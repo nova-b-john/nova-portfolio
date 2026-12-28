@@ -2,7 +2,7 @@ import { useEffect, type CSSProperties } from 'react'
 import { type Project } from '../data/projects'
 import { NextCase, Section } from './CaseStudyKit'
 import finalDesign from '../assets/work/pharmacy-driver-detail-hd.jpg'
-import driverApp from '../assets/work/pharmacy-driver-home.jpg'
+import delivery2 from '../assets/work/pharmacy-delivery-2.jpg'
 
 const pains = [
   ['Pharmacies', 'No reliable way to book, see status or reconcile what they owe'],
@@ -137,7 +137,7 @@ export default function PharmacyCaseStudy({ project }: { project: Project }) {
       <Section title="Final designs">
         <div className="cs-final-row">
           <figure className="cs-final">
-            <img src={driverApp} alt="Driver app home screen with deliveries and pending orders on a phone" />
+            <img className="cs-final-left" src={delivery2} alt="CareRun pharmacy details page on a laptop" />
           </figure>
           <figure className="cs-final">
             <img src={finalDesign} alt="CareRun driver details page on a laptop" />

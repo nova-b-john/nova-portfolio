@@ -851,6 +851,7 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 .cs-final-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 2vw, 20px); }
 .cs-final { margin: 0; border-radius: 20px; overflow: hidden; }
 .cs-final img { width: 100%; height: auto; aspect-ratio: 819 / 940; object-fit: cover; display: block; }
+.cs-final-left { object-position: 15% center; }
 .cs-final-zoom { transform: translate(-0.8%, -7.7%) scale(1.35); }
 .cs-final-slot {
   aspect-ratio: 819 / 940; display: grid; place-items: center;
