@@ -137,10 +137,10 @@ export default function PharmacyCaseStudy({ project }: { project: Project }) {
       <Section title="Final designs">
         <div className="cs-final-row">
           <figure className="cs-final">
-            <img src={finalDesign} alt="Admin dashboard of the pharmacy delivery platform on a laptop" />
+            <img src={driverApp} alt="Driver app home screen with deliveries and pending orders on a phone" />
           </figure>
           <figure className="cs-final">
-            <img src={driverApp} alt="Driver app home screen with deliveries and pending orders on a phone" />
+            <img src={finalDesign} alt="Admin dashboard of the pharmacy delivery platform on a laptop" />
           </figure>
         </div>
       </Section>
