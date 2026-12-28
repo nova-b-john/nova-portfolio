@@ -157,14 +157,14 @@ export default function AboutPage({ useful, steps }: Props) {
 
       <Flow steps={steps} />
 
-      <section className="cs-section ab-hours" aria-label="After hours">
-        <header className="cs-head">
-          <h2>After hours</h2>
-        </header>
-        <p className="cs-para">
-          A little obsessed with play. It&rsquo;s how the work people remember starts &mdash; late tabs, Figma jams,
-          anime stills, and prototypes that only make sense after midnight.
-        </p>
+      <section className="aside ab-hours" aria-label="After hours" data-nav="dark">
+        <div className="aside-intro">
+          <h2 className="aside-title">Things I do&hellip; ah&hellip; after hours</h2>
+          <p className="aside-lead">
+            A little obsessed with play. It&rsquo;s how the work people remember starts — late tabs, Figma jams, anime
+            stills, and prototypes that only make sense after midnight.
+          </p>
+        </div>
         <AfterHoursDeck />
       </section>
 
