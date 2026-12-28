@@ -1,4 +1,4 @@
-import pharmacyDelivery from '../assets/work/pharmacy-delivery.png'
+import pharmacyDelivery from '../assets/work/pharmacy-delivery-hero.jpg'
 import pharmacyDeliveryCard from '../assets/work/pharmacy-delivery-cover.jpg'
 import laundryManagement from '../assets/work/laundry-management.jpg'
 import laundryManagementCard from '../assets/work/laundry-management-card.jpg'

@@ -92,7 +92,7 @@ export default function PharmacyCaseStudy({ project }: { project: Project }) {
       </header>
 
       <figure className="pd-cover cs-cover">
-        <img src={project.cover} alt="" />
+        <img src={project.cover} alt="CareRun admin dashboard on a laptop" />
       </figure>
 
       <Section
