@@ -5,10 +5,10 @@ import baskets from '../assets/work/laundry-baskets.jpg'
 import orders from '../assets/work/laundry-orders.jpg'
 
 /** Drop images in here. Leave src empty until the file is ready. */
-const finals = [
+const finals: { src: string; alt: string; className?: string }[] = [
   { src: baskets, alt: 'Harbor Laundry baskets screen on a tablet' },
-  { src: orders, alt: 'Harbor Laundry order management screen on a laptop' },
-] as const
+  { src: orders, alt: 'Harbor Laundry order management screen on a laptop', className: 'cs-final-zoom' },
+]
 
 const pains = [
   ['Counter staff', 'Lose time billing every walk-in at a busy counter'],
@@ -108,7 +108,7 @@ export default function LaundryCaseStudy({ project }: { project: Project }) {
           {finals.map((item) => (
             <figure key={item.alt} className="cs-final">
               {item.src ? (
-                <img src={item.src} alt={item.alt} />
+                <img className={item.className} src={item.src} alt={item.alt} />
               ) : (
                 <div className="cs-final-slot">Add image</div>
               )}
