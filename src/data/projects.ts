@@ -1,7 +1,10 @@
-import pharmacyDelivery from '../assets/work/pharmacy-delivery.png'
-import pharmacyDeliveryCard from '../assets/work/pharmacy-delivery-card.jpg'
+import pharmacyDelivery from '../assets/work/pharmacy-delivery-hero.jpg'
+import pharmacyDeliveryCard from '../assets/work/pharmacy-delivery-cover.jpg'
 import laundryManagement from '../assets/work/laundry-management.jpg'
+import laundryManagementCard from '../assets/work/laundry-management-card.jpg'
 import softLaunch from '../assets/work/soft-launch.png'
+import softLaunchCard from '../assets/work/soft-launch-card.jpg'
+import forestDemo from '../assets/work/forest-demo-smooth.mp4'
 import romanceBookish from '../assets/work/romance-bookish.png'
 import goCompare from '../assets/work/go-compare.jpg'
 import groovyClub from '../assets/work/groovy-club.png'
@@ -16,6 +19,13 @@ export type Project = {
   lines: readonly string[]
   cover: string
   card?: string
+  /** Optional screen recording shown in the creative modal. */
+  demo?: string
+  /** Modal copy, when it should differ from the case study. */
+  modalPull?: string
+  modalSummary?: string
+  modalBy?: string
+  modalHref?: string
   services: string[]
   role: string
   year?: string
@@ -60,6 +70,7 @@ export const projects: Project[] = [
     title: 'Laundry Management System',
     lines: ['From counter', 'to doorstep'] as const,
     cover: laundryManagement,
+    card: laundryManagementCard,
     services: ['Product design', 'Admin system', 'Customer web app'],
     role: 'Product designer',
     scope: 'Admin system + customer web app',
@@ -82,6 +93,13 @@ export const projects: Project[] = [
     title: 'Soft Launch',
     lines: ['A collective', 'of emerging', 'artists'] as const,
     cover: softLaunch,
+    card: softLaunchCard,
+    demo: forestDemo,
+    modalPull: 'A forest you can turn, and weather you can set.',
+    modalSummary:
+      'An interactive 3D forest. Drag to rotate, right-click to pan, and scroll to zoom. Climate controls change the time of day, temperature, season, weather, fog, wind, and lightning.',
+    modalBy: '',
+    modalHref: 'https://fit-lapel-77653426.figma.site/',
     services: ['Brand', 'Product', 'Art direction'],
     role: 'Product & brand design',
     year: '2024',

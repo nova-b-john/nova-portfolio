@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { projects, type WorkKind } from '../data/projects'
+import { projects, type Project, type WorkKind } from '../data/projects'
 
 const KINDS: { id: WorkKind; label: string }[] = [
   { id: 'software', label: 'software' },
@@ -15,12 +15,28 @@ type Props = {
 export default function WorksPage({ kind, onPick, onOpen }: Props) {
   const current = kind ?? 'software'
   const [hover, setHover] = useState<WorkKind | null>(null)
+  const [open, setOpen] = useState<Project | null>(null)
   const at = KINDS.findIndex((k) => k.id === (hover ?? current))
   const list = projects.filter((p) => p.kind === current)
 
   useEffect(() => {
     window.scrollTo(0, 0)
+    setOpen(null)
   }, [current])
+
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(null)
+    }
+    const prev = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    window.addEventListener('keydown', onKey)
+    return () => {
+      document.body.style.overflow = prev
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [open])
 
   return (
     <main className="works" data-nav="dark">
@@ -35,7 +51,8 @@ export default function WorksPage({ kind, onPick, onOpen }: Props) {
             data-cursor-label="View"
             onClick={(e) => {
               e.preventDefault()
-              onOpen(p.slug)
+              if (p.kind === 'creative') setOpen(p)
+              else onOpen(p.slug)
             }}
           >
             <img src={p.card ?? p.cover} alt="" />
@@ -62,6 +79,34 @@ export default function WorksPage({ kind, onPick, onOpen }: Props) {
           </button>
         ))}
       </div>
+
+      {open && (
+        <div className="works-modal" role="dialog" aria-modal="true" aria-labelledby="works-modal-title">
+          <button type="button" className="works-modal-scrim" aria-label="Close" onClick={() => setOpen(null)} />
+          <div className="works-modal-card">
+            {open.demo ? (
+              <video src={open.demo} autoPlay muted loop playsInline aria-label="Screen recording of the forest exploration" />
+            ) : (
+              <img src={open.card ?? open.cover} alt="" />
+            )}
+            <div className="works-modal-copy">
+              <h2 id="works-modal-title" className="works-modal-quote">
+                {open.modalPull ?? open.pull}
+              </h2>
+              <p className="works-modal-body">{open.modalSummary ?? open.summary}</p>
+              {(open.modalBy ?? open.role) && <p className="works-modal-by">— {open.modalBy ?? open.role}</p>}
+              {open.modalHref && (
+                <a className="works-modal-link" href={open.modalHref} target="_blank" rel="noopener noreferrer">
+                  Open the forest
+                </a>
+              )}
+            </div>
+            <button type="button" className="works-modal-close" onClick={() => setOpen(null)}>
+              Close
+            </button>
+          </div>
+        </div>
+      )}
     </main>
   )
 }
