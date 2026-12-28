@@ -64,7 +64,7 @@ export default function LaundryCaseStudy({ project }: { project: Project }) {
       </header>
 
       <figure className="pd-cover cs-cover">
-        <img src={project.cover} alt="Harbor Laundry dashboard on a laptop" />
+        <img className="cs-cover-laptop" src={project.cover} alt="Harbor Laundry dashboard on a laptop" />
       </figure>
 
       <Section
