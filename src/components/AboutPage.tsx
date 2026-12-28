@@ -1,6 +1,7 @@
 import { useEffect, type CSSProperties } from 'react'
 import lilies from '../assets/lilies.jpg'
 import Flow from './Flow'
+import AfterHoursDeck from './AfterHoursDeck'
 import expLaptop from '../assets/about/exp-laptop.png'
 import expNotebook from '../assets/about/exp-notebook.png'
 import expMug from '../assets/about/exp-mug.png'
@@ -156,7 +157,7 @@ export default function AboutPage({ useful, steps }: Props) {
 
       <Flow steps={steps} />
 
-      <section className="cs-section" aria-label="After hours">
+      <section className="cs-section ab-hours" aria-label="After hours">
         <header className="cs-head">
           <h2>After hours</h2>
         </header>
@@ -164,6 +165,7 @@ export default function AboutPage({ useful, steps }: Props) {
           A little obsessed with play. It&rsquo;s how the work people remember starts &mdash; late tabs, Figma jams,
           anime stills, and prototypes that only make sense after midnight.
         </p>
+        <AfterHoursDeck />
       </section>
 
       <section className="cs-section" aria-label="Let's connect">

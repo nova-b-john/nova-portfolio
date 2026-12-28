@@ -848,6 +848,14 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 .ab-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .ab-chips li { border: 1px solid rgba(255, 243, 230, .5); border-radius: 999px; padding: 7px 15px; font-size: 13px; color: #fff3e5; }
 .ab-groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(22px, 3vw, 40px); }
+.cs > .ab-hours {
+  max-width: none;
+  overflow-x: clip;
+  overflow-y: visible;
+}
+.ab-hours .cs-head, .ab-hours .cs-para { max-width: var(--cs-w); margin-inline: auto; }
+.ab-hours .cs-para { margin-bottom: clamp(8px, 1.4vw, 18px); }
+.ab-hours .aside-deck { margin-inline: calc(-1 * var(--pad)); padding-inline: var(--pad); }
 .cs > .ab-cta {
   max-width: none; margin: clamp(56px, 7vw, 96px) calc(-1 * var(--pad)) 0; text-align: center; color: var(--wine);
   padding: clamp(56px, 8vw, 110px) var(--pad);
