@@ -611,7 +611,10 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 
 .cs-section { padding: clamp(44px, 6vw, 80px) 0 0; }
 .cs-head { padding-bottom: clamp(18px, 2.2vw, 24px); margin-bottom: clamp(22px, 2.8vw, 32px); border-bottom: 1px solid var(--cs-line); }
+.cs-section[aria-label='How did we solve it?'] .cs-head,
+.cs-section[aria-label='Final designs'] .cs-head,
 .cs-section[aria-label='Outcome'] .cs-head { border-bottom: 0; padding-bottom: 0; }
+.cs-section[aria-label='How did we solve it?'] .cs-head { margin-bottom: clamp(4px, 1vw, 14px); }
 .cs-head h2 {
   font-family: var(--serif); font-style: italic; font-weight: 400; color: var(--cs-accent);
   font-size: clamp(36px, 4.6vw, 60px); line-height: 1; margin: 0 0 14px;
