@@ -1,7 +1,7 @@
 import { useEffect, type CSSProperties } from 'react'
 import { type Project } from '../data/projects'
 import { NextCase, Section } from './CaseStudyKit'
-import finalDesign from '../assets/work/pharmacy-final-design.jpg'
+import finalDesign from '../assets/work/pharmacy-driver-detail-hd.jpg'
 import driverApp from '../assets/work/pharmacy-driver-home.jpg'
 
 const pains = [
@@ -140,7 +140,7 @@ export default function PharmacyCaseStudy({ project }: { project: Project }) {
             <img src={driverApp} alt="Driver app home screen with deliveries and pending orders on a phone" />
           </figure>
           <figure className="cs-final">
-            <img src={finalDesign} alt="Admin dashboard of the pharmacy delivery platform on a laptop" />
+            <img src={finalDesign} alt="CareRun driver details page on a laptop" />
           </figure>
         </div>
       </Section>
