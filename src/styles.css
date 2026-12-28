@@ -680,6 +680,7 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
 }
 .cs-numbered-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(24px, 4vw, 56px); }
 .cs-numbered-2 li { grid-template-columns: 44px minmax(0, 1fr); }
+.cs-numbered-2 li:nth-last-child(-n + 2) { border-bottom: 0; }
 .cs-numbered h3 {
   font-family: var(--serif); font-weight: 400; color: #fff3e5;
   font-size: clamp(22px, 2vw, 28px); line-height: 1.1; margin: 0;
@@ -861,6 +862,7 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
   .cs-next p { display: none; }
   .cs-title { font-size: clamp(30px, 9.6vw, 48px); max-width: none; text-wrap: wrap; }
   .cs-numbered-2 { grid-template-columns: 1fr; }
+  .cs-numbered-2 li:nth-last-child(2) { border-bottom: 1px solid var(--cs-line); }
   .cs-final-row { grid-template-columns: 1fr; }
   .cs-numbered li, .cs-numbered-2 li { grid-template-columns: 24px minmax(0, 1fr); column-gap: 8px; }
   .cs-numbered li::before { font-size: 26px; }
