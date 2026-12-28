@@ -1,10 +1,11 @@
 import { useEffect, type CSSProperties } from 'react'
 import { type Project } from '../data/projects'
 import { NextCase, Section } from './CaseStudyKit'
+import baskets from '../assets/work/laundry-baskets.jpg'
 
 /** Drop images in here. Leave src empty until the file is ready. */
 const finals = [
-  { src: '', alt: 'Laundry admin screen' },
+  { src: baskets, alt: 'Harbor Laundry baskets screen on a tablet' },
   { src: '', alt: 'Customer tracking screen' },
 ] as const
 
