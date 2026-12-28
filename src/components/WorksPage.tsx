@@ -37,16 +37,54 @@ export default function WorksPage({ kind, onPick, onOpen }: Props) {
     let shown = false
     let px = -1
     let py = -1
+    let current = ''
+    let hideTimer = 0
 
     const hide = () => {
+      window.clearTimeout(hideTimer)
+      hideTimer = 0
       shown = false
       t.classList.remove('is-on')
     }
+    const setName = (name: string, animate: boolean) => {
+      if (name === current) return
+      current = name
+      const from = pill.offsetWidth
+      gsap.killTweensOf(pill)
+      gsap.set(pill, { clearProps: 'width' })
+      const old = Array.from(pill.children) as HTMLElement[]
+      const label = document.createElement('em')
+      label.textContent = name
+      pill.appendChild(label)
+      if (!animate || reduce) {
+        old.forEach((o) => o.remove())
+        return
+      }
+      old.forEach((o) => {
+        gsap.killTweensOf(o)
+        o.classList.add('is-out')
+        gsap.to(o, { opacity: 0, y: -8, duration: 0.22, ease: 'power2.out', onComplete: () => o.remove() })
+      })
+      const to = pill.offsetWidth
+      gsap.fromTo(pill, { width: from }, { width: to, duration: 0.4, ease: 'power3.out', clearProps: 'width' })
+      gsap.fromTo(label, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.35, delay: 0.06, ease: 'power2.out' })
+    }
     const update = (target: Element | null) => {
       const card = mq.matches ? (target?.closest('.works-card') as HTMLElement | null) : null
-      if (!card || !g.contains(card)) return hide()
-      const name = card.dataset.title ?? ''
-      if (pill.textContent !== name) pill.textContent = name
+      if (!card || !g.contains(card)) {
+        if (!shown) return
+        if (target && g.contains(target)) {
+          // Crossing the gap between cards: keep the pill alive and trailing.
+          tx(px)
+          ty(py)
+          if (!hideTimer) hideTimer = window.setTimeout(hide, 160)
+          return
+        }
+        return hide()
+      }
+      window.clearTimeout(hideTimer)
+      hideTimer = 0
+      setName(card.dataset.title ?? '', shown)
       if (shown) {
         tx(px)
         ty(py)
@@ -73,7 +111,9 @@ export default function WorksPage({ kind, onPick, onOpen }: Props) {
       window.removeEventListener('pointermove', move)
       window.removeEventListener('scroll', scroll)
       document.documentElement.removeEventListener('mouseleave', hide)
-      gsap.killTweensOf(t)
+      gsap.killTweensOf([t, pill, ...Array.from(pill.children)])
+      gsap.set(pill, { clearProps: 'width' })
+      pill.replaceChildren()
     }
   }, [current])
 

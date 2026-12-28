@@ -357,6 +357,9 @@ button { font: inherit; border: 0; cursor: pointer; background: none; color: inh
   box-shadow: 0 8px 24px rgba(20, 4, 8, .14);
   opacity: 0; transform: scale(.6); transition: opacity .2s ease, transform .3s cubic-bezier(.2, .7, .2, 1);
 }
+.works-tag span { position: relative; display: flex; justify-content: center; overflow: hidden; }
+.works-tag em { display: block; flex: none; font-style: normal; }
+.works-tag em.is-out { position: absolute; top: 11px; left: 0; right: 0; width: max-content; margin-inline: auto; }
 .works-tag.is-on span { opacity: 1; transform: none; }
 .works:has(.works-modal) .works-tag span { opacity: 0; }
 .works-switch {
