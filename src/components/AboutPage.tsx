@@ -168,20 +168,19 @@ export default function AboutPage({ useful, steps }: Props) {
         <AfterHoursDeck />
       </section>
 
-      <section className="cs-section" aria-label="Let's connect">
-        <header className="cs-head">
-          <h2>Let&rsquo;s connect</h2>
-          <p className="cs-intro">
-            Got an idea, a half-built product or a process that lives in spreadsheets? Tell me what&rsquo;s getting in
-            the way.
-          </p>
-        </header>
-        <div className="ab-actions">
-          <a className="ab-btn" href="mailto:hello.novab@gmail.com">
-            Start a conversation
-          </a>
-          <a className="ab-btn ab-btn-ghost" href="/resume.pdf" download="Nova-B-John-Resume.pdf">
-            Download resume
+      <section className="ab-party" aria-label="Let's connect" data-nav="dark">
+        <div className="ab-party-bricks" aria-hidden="true" />
+        <div className="ab-party-stage">
+          <h2 className="ab-party-title">
+            <span>Let&rsquo;s get</span>
+            <span>the &mdash; party</span>
+            <span>started!</span>
+          </h2>
+          <a className="ab-party-go" href="mailto:hello.novab@gmail.com">
+            <svg viewBox="0 0 280 48" aria-hidden="true">
+              <path d="M16 7h188c3.4 0 5.4 1.6 6.6 4.2 4.2-6.4 11.2-9.2 20.2-9.6 2.4 6.2 12.4 13.2 28.2 22.4-15.8 9.2-25.8 16.2-28.2 22.4-9-.4-16-3.2-20.2-9.6-1.2 2.6-3.2 4.2-6.6 4.2H16L32 24Z" />
+            </svg>
+            <span>Get in touch</span>
           </a>
         </div>
       </section>
